@@ -17,13 +17,14 @@ struct cb2
 	float Param01_2_w;
 	float saturation;
 	float Param01_3_y;
+	float contrast;
+	float brightness;
 #ifdef FADE
 	float3 fade;
 	float fadeWeight;
 #endif
-	float contrast;
-	float brightness;
 	float3 tintColor;
 	float tintWeight;
 }
 ```
+Initial review of VR shows that `tintColor` and `tintWeight` appear to be 0.

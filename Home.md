@@ -35,7 +35,6 @@ Please ensure you match this to avoid compilation errors.
 | Volumetric Rays            | No         | Yes  |      |
 | Skin Specular              | WIP        | Yes  |      |
 | Cloud Shadows              | No         | Yes  |      |
-| Terrain Blending           | No         | Yes  | No   |
 | Procedural Sun             | WIP        | Yes  |      |
 | Terrain Blending           | WIP        | Yes  | WIP  |
 | Upscaling Technologies     | Compatible | Beta | Yes  |

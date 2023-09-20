@@ -37,4 +37,5 @@ Please ensure you match this to avoid compilation errors.
 | Cloud Shadows              | No         | Yes  |      |
 | Terrain Blending           | No         | Yes  | No   |
 | Procedural Sun             | WIP        | Yes  |      |
+| Terrain Blending           | WIP        | Yes  | WIP  |
 | Upscaling Technologies     | Compatible | Beta | Yes  |

@@ -57,8 +57,6 @@ To ensure addresses don't move, disable ASLR. This can be done with [CFF Explore
 
 ![image](https://github.com/doodlum/skyrim-community-shaders/assets/7086117/9a056a6b-0201-4e07-afa4-073f5bbf9e7f)
 
-
-
-
-
+# Resources
+* [HLSL Tutorial](http://rbwhitaker.wikidot.com/hlsl-tutorials)
 

@@ -18,6 +18,40 @@ To add a new feature, the DLL needs to be modified. See prior examples of adding
 * feature.cpp https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Feature.cpp
 
 The main features should live here: https://github.com/doodlum/skyrim-community-shaders/tree/dev/src/Features
+
+### Virtual functions
+
+#### Required functions:
+- GetName
+  - Used in ImGui feature list and json entry per feature
+- GetShortName
+  - Used for ini loading (No spaces usually)
+- SetupResources
+  - Called once in startup
+- Reset
+  - Called once per frame
+- DrawSettings
+  - Used for rendering imgui
+- Draw
+  - Normal rendering code here
+- Save
+  - Serialize settings to json
+
+#### Functions that should be defined
+- Load
+  - Deserialize settings from json, also need to call `Feature::Load` after loading
+
+#### Functions that can be overridden
+These are already default defined in Feature.h but can be overriden if you need to do something extra like defined below
+- DrawDeferred
+  - This one is not called yet, that is in the subsurface-scattering branch
+- DataLoaded
+  - Called by SKSE `kDataLoaded` event
+- PostPostLoad
+  - Called by SKSE `kPostPostLoad` event
+- ClearShaderCache
+  - Called by imgui clear shader cache button
+
 ## Shaders
 Shaders are stored in https://github.com/doodlum/skyrim-community-shaders/tree/dev/features
 

@@ -27,3 +27,4 @@ FlickerMovement = 0.0
 More examples.
 * https://github.com/doodlum/skyrim-community-shaders/tree/main/features/Light%20Limit%20Fix%20-%20Candle%20Glow/ParticleLights
 * https://github.com/doodlum/skyrim-community-shaders/tree/main/features/Light%20Limit%20Fix%20Particle%20Lights%20Example/ParticleLights
+* https://www.nexusmods.com/skyrimspecialedition/mods/99768

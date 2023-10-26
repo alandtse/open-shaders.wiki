@@ -29,7 +29,7 @@ Please ensure you match this to avoid compilation errors.
 | Screen-Space Shadows       | Yes        | Yes  | No   |
 | Distant Shadows            | Yes        | Yes  |      |
 | Water Blending             | Yes        | Yes  |      |
-| Dynamic Cubemaps           | WIP        | Yes  |      |
+| Dynamic Cubemaps           | WIP        | Yes  | Yes  |
 | Sun Rays                   | No         | Yes  |      |
 | Sun Glare                  | No         | Yes  |      |
 | Volumetric Rays            | No         | Yes  |      |
@@ -38,3 +38,12 @@ Please ensure you match this to avoid compilation errors.
 | Procedural Sun             | WIP        | Yes  |      |
 | Terrain Blending           | WIP        | Yes  | WIP  |
 | Upscaling Technologies     | Compatible | Beta | Yes  |
+
+# Testing
+
+## Dynamic Cubemaps
+There is a special test mode that can be activated to turn basically any cubemap surface into a maximum reflective surface. Examples are potions or wine bottles. 
+1. Under Advanced -> Shader Defines, enter `TESTCUBEMAP`.
+2. Clear Disk Cache, if disk cache enabled.
+3. Clear Shader Cache.
+4. Examine an object and the environment should be reflected in the item.

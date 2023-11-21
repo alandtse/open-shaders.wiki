@@ -95,19 +95,36 @@ To ensure addresses don't move, disable ASLR. This can be done with [CFF Explore
 
 It is possible to block individual shaders in game to find a faulty shader.
 
-1. Find the faulty mesh in game. Confirm the mesh is caused by CS by toggling CS using the `Toggle Effects Key` (default `Numpad *`). The faulty mesh should disappear. If it doesn't, it's a Vanilla bug.
+1. Find the faulty mesh in game. Confirm the mesh is caused by CS by toggling CS using the `Toggle Effects Key` (default `Numpad *`). The faulty mesh should disappear. If it doesn't, it's a Vanilla bug. This is an example with CS disabled on above.
+
+![image](https://github.com/doodlum/skyrim-community-shaders/assets/7086117/f0e3b88e-8f37-4fb3-a4d0-edcaa33c3d42)
+
+CS Enabled (note texture is missing in red circle):
+
+![image](https://github.com/doodlum/skyrim-community-shaders/assets/7086117/e1da72c7-c28d-4bfa-bb4e-b108580d5e6b)
+
 2. Enable Developer Mode. Developer Mode can be enabled by setting the `Advanced Settings` -> `Log Level` to `TRACE` or `DEBUG`.
 ![image](https://github.com/doodlum/skyrim-community-shaders/assets/7086117/afc3c2c4-9bce-4dfb-8f24-e683369cd971)
-3. Hit the `PageUp` or `PageDown` to cycle all active shaders until the faulty mesh is disappears.
+3. Hit the `PageUp` or `PageDown` to cycle all active shaders until the faulty mesh is disappears. This should match the vanilla shader.
+![image](https://github.com/doodlum/skyrim-community-shaders/assets/7086117/9ef81aa6-26e6-484d-ad3a-296b24df71d2)
+
 4. Stop blocking shaders by clicking on the `Advanced Settings` -> `Stop Blocking Shaders` button. This only appears when shaders are being blocked.
 ![image](https://github.com/doodlum/skyrim-community-shaders/assets/7086117/f70dccc0-8643-43ce-8115-7030ed522be9)
-5. Review the CommunityShaders.log file. The blocked shader should be the last entry before `Stopped blocking shaders`. In the example below, the ID is `12000004` and it is a Lighting/Vertex shader, with the compile options of `WETNESS_EFFECTS LIGHT_LIMIT_FIX COMPLEX_PARALLAX_MATERIALS DYNAMIC_CUBEMAPS LODLANDNOISE LODLANDSCAPE MODELSPACENORMALS SHADOWSPLITCOUNT=3`. With this information, we can look at `lighting.hlsl` to figure out what hlsl is active.
+5. Review the CommunityShaders.log file. The blocked shader should be the last entry before `Stopped blocking shaders`. In the example below, the ID/descriptor is `12000004` and it is a Lighting/Vertex shader, with the compile options of `WETNESS_EFFECTS LIGHT_LIMIT_FIX COMPLEX_PARALLAX_MATERIALS DYNAMIC_CUBEMAPS LODLANDNOISE LODLANDSCAPE MODELSPACENORMALS SHADOWSPLITCOUNT=3`. With this information, we can look at `lighting.hlsl` to figure out what hlsl is active.
 
 ```log
 [2023-11-20 19:09:59.451] [debug] [33112] [ShaderCache.cpp:1557] Blocking shader (6/93) Lighting:Vertex:WETNESS_EFFECTS LIGHT_LIMIT_FIX COMPLEX_PARALLAX_MATERIALS DYNAMIC_CUBEMAPS LODLANDNOISE LODLANDSCAPE MODELSPACENORMALS SHADOWSPLITCOUNT=3 
 [2023-11-20 19:09:59.451] [debug] [33112] [ShaderCache.cpp:1209] Skipping blocked shader 12000004:Lighting:Vertex:WETNESS_EFFECTS LIGHT_LIMIT_FIX COMPLEX_PARALLAX_MATERIALS DYNAMIC_CUBEMAPS LODLANDNOISE LODLANDSCAPE MODELSPACENORMALS SHADOWSPLITCOUNT=3  total: 1
 [2023-11-20 19:10:10.734] [debug] [33112] [ShaderCache.cpp:1568] Stopped blocking shaders
 ``` 
+
+For comparison, if we block the corresponding Pixel shader, the coloring will be distorted instead which is revealed to be ID/descriptor `12000005` which is the Lighting:Pixel shader.
+![image](https://github.com/doodlum/skyrim-community-shaders/assets/7086117/f40cc236-8a91-4400-8e77-cd463922461e)
+```
+[2023-11-20 23:07:17.546] [debug] [70860] [ShaderCache.cpp:1537] Blocking shader (24/97) Lighting:Pixel:WETNESS_EFFECTS LIGHT_LIMIT_FIX COMPLEX_PARALLAX_MATERIALS DYNAMIC_CUBEMAPS LODLANDNOISE LODLANDSCAPE MODELSPACENORMALS SHADOWSPLITCOUNT=3 VC 
+[2023-11-20 23:07:17.564] [debug] [74308] [ShaderCache.cpp:1243] Skipping blocked shader 12000005:Lighting:Pixel:WETNESS_EFFECTS LIGHT_LIMIT_FIX COMPLEX_PARALLAX_MATERIALS DYNAMIC_CUBEMAPS LODLANDNOISE LODLANDSCAPE MODELSPACENORMALS SHADOWSPLITCOUNT=3 VC  total: 1
+```
+
 # Resources
 * [HLSL Tutorial](http://rbwhitaker.wikidot.com/hlsl-tutorials)
 

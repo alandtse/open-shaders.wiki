@@ -93,7 +93,7 @@ To ensure addresses don't move, disable ASLR. This can be done with [CFF Explore
 
 # Debugging Individual Shaders
 
-It is possible to select block individual shaders in game to find a faulty shader.
+It is possible to block individual shaders in game to find a faulty shader.
 
 1. Find the faulty mesh in game. Confirm the mesh is caused by CS by toggling CS using the `Toggle Effects Key` (default `Numpad *`). The faulty mesh should disappear. If it doesn't, it's a Vanilla bug.
 2. Enable Developer Mode. Developer Mode can be enabled by setting the `Advanced Settings` -> `Log Level` to `TRACE` or `DEBUG`.

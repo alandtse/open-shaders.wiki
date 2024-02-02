@@ -78,8 +78,7 @@ graph LR;
     Sparkly-->Snow
     Post-->MB
     Post-->DOF
-    Post-->Bloom
-    VHDR-->Bloom
+    Post-->VHDR-->Bloom
     Post-->TOD
     WP-->Water
 ```

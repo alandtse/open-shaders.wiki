@@ -36,6 +36,8 @@ The main features should live here: https://github.com/doodlum/skyrim-community-
   - Normal rendering code here
 - Save
   - Serialize settings to json
+- RestoreDefaultSettings
+  - Set feature settings to default value
 
 #### Functions that should be defined
 - Load
@@ -43,6 +45,10 @@ The main features should live here: https://github.com/doodlum/skyrim-community-
 
 #### Functions that can be overridden
 These are already default defined in Feature.h but can be overriden if you need to do something extra like defined below
+- GetShaderDefineName
+  - Together  with HasShaderDefine, used as an additional macro defined in the specified shaders during compilation, if the feature is loaded
+- HasShaderDefine
+  - Together with GetShaderDefineName, if a shader type returns true, then an additional macro is added to its compilation, if the feature is loaded
 - DrawDeferred
   - This one is not called yet, that is in the subsurface-scattering branch
 - DataLoaded

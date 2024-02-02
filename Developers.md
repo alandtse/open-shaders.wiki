@@ -37,7 +37,7 @@ The main features should live here: https://github.com/doodlum/skyrim-community-
 - Save
   - Serialize settings to json
 - RestoreDefaultSettings
-  - Set feature settings to default value
+  - Reset feature settings to default value
 
 #### Functions that should be defined
 - Load

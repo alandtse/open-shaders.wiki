@@ -42,27 +42,27 @@ Please ensure you match this to avoid compilation errors.
 A graph of potential future features, no gaurantee:
 ```mermaid
 graph LR;
-	Def(Deferred)
-	Post(Postprocessing)
-	SSS(Subsurface Scattering)
-	SSIL(SSAO/IL)
+	Def[Deferred]
+	Post[Postprocessing]
+	SSS[Subsurface Scattering]
+	SSIL[SSAO/IL]
 	Skylighting
-	TOD(TOD/Weather)
-	VHDR(VHDR Revamp)
-	HFog(Simple Height Fog)
-	PhySky(Physical Sky)
-	MiscWeather(Misc. Weather Elements)
-	Vol(Volumetrics Fog/Clouds)
+	TOD[TOD/Weather]
+	VHDR[VHDR Revamp]
+	HFog[Simple Height Fog]
+	PhySky[Physical Sky]
+	MiscWeather[Misc. Weather Elements]
+	Vol[Volumetrics Fog/Clouds]
 	PBR
-	MB(Motion Blur)
-	Water(Better Water)
-	Sparkly(Sparkly Snow)
-	Snow(Better Snow)
-	RT(Full Ray Tracing)
-	DOF(Depth of Field)
-	Bloom(Better Bloom)
-	WP(Water Parallax)
-	SSR(Better SSR)
+	MB[Motion Blur]
+	Water[Better Water]
+	Sparkly[Sparkly Snow]
+	Snow[Better Snow]
+	RT[Full Ray Tracing]
+	DOF[Depth of Field]
+	Bloom[Better Bloom]
+	WP[Water Parallax]
+	SSR[Better SSR]
 	
     Def-->SSS;
     Def-->SSIL-->Skylighting

@@ -63,11 +63,13 @@ graph LR;
 	Bloom[Better Bloom]
 	WP[Water Parallax]
 	SSR[Better SSR]
+	TerraBlend[Terrain Blending]
 	
     Def-->SSS;
     Def-->SSIL-->Skylighting
     Def-->Water
     Def-->SSR
+    Def-->TerraBlend
     PBR-->Sparkly
     PBR-->Water
     TOD-->PhySky

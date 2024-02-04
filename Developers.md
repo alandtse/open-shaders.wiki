@@ -78,7 +78,7 @@ To ensure addresses don't move, disable ASLR. This can be done with [CFF Explore
 ### Renderdoc
 [Renderdoc](https://renderdoc.org/) can be used to debug shaders. 
 
-1. Disable [Skyrim Upscaler](https://www.nexusmods.com/skyrimspecialedition/mods/80343). They are not compatible.
+1. Disable [Skyrim Upscaler](https://www.nexusmods.com/skyrimspecialedition/mods/80343) and reshade. They are not compatible.
 2. Enable [Global Hooking](https://renderdoc.org/docs/window/capture_attach.html#global-process-hook)
 3. Set up `Launch Application` so it will find the exe when it launches. Make sure to `Enable Global Hook` which will grey out all settings. This also will prevent closing renderdoc until you disable the setting.
 

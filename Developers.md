@@ -64,7 +64,7 @@ Shaders are stored in https://github.com/doodlum/skyrim-community-shaders/tree/d
 # Register Usage
 > (`dev` branch, 5th Feb, 2024)
 
-t0-t15 are managed by game itself. They should not be edited in most case.
+t0-t15 are managed by the game itself. They should not be edited in most cases.
 
 | Register | Feature | Usage | Shader |
 | --- | --- | --- | --- |

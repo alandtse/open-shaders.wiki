@@ -68,21 +68,21 @@ t0-t15 are managed by game itself. They should not be edited in most case.
 
 | Register | Feature | Usage | Shader |
 | --- | --- | --- | --- |
-| t17 | Light Limit Fix | lights |
-| t18 | Light Limit Fix | lightList |
-| t19 | Light Limit Fix | lightGrid |
-| t20 | Light Limit Fix / Screen Space Shadow | TexDepthSampler |
-| t21 | Screen Space Shadow | TexOcclusionSampler |
-| t22 | Wetness Effects | perPassWetnessEffects |
-| t30 | Complex Parallax | perPassParallax |
-| t31 | Light Limit Fix | perPassLLF |
+| t17 | Light Limit Fix | lights | universial |
+| t18 | Light Limit Fix | lightList | universial |
+| t19 | Light Limit Fix | lightGrid | universial |
+| t20 | Light Limit Fix / Screen Space Shadow | TexDepthSampler | universial |
+| t21 | Screen Space Shadow | TexOcclusionSampler | Lighting RunGrass DistantTree |
+| t22 | Wetness Effects | perPassWetnessEffects | Lighting |
+| t30 | Complex Parallax | perPassParallax | Lighting |
+| t32 | Light Limit Fix | perPassLLF | universial |
 | t33 | Water Blending | SharedDepthTex | Water |
-| t34 | Water Blending | perPassWaterBlending |
-| t37 | Light Limit Fix | strictLightData |
-| t64 | Dynamic Cubemaps | specularTexture |
-| t65 | Dynamic Cubemaps | specularBRDF_LUT |
-| t126 | Common | lightingData |
-| t127 | Common (in `Permutation.hlsl`) | shaderDescriptors |
+| t34 | Water Blending | perPassWaterBlending | Lighting Water |
+| t37 | Light Limit Fix | strictLightData | about all |
+| t64 | Dynamic Cubemaps | specularTexture | Lighting RunGrass |
+| t65 | Dynamic Cubemaps | specularBRDF_LUT | Lighting RunGrass |
+| t126 | Common | lightingData | universial |
+| t127 | Common (in `Permutation.hlsl`) | shaderDescriptors | universial |
 
 # Debugging
 To debug CS you will need to be able to debug both the cpp dll and the hlsl shader files.

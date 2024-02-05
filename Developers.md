@@ -66,9 +66,7 @@ Shaders are stored in https://github.com/doodlum/skyrim-community-shaders/tree/d
 
 t0-t15 are managed by game itself. They should not be edited in most case.
 
-# Lighting PS
-
-| Register | Feature | Usage | Notes |
+| Register | Feature | Usage | Shader |
 | --- | --- | --- | --- |
 | t17 | Light Limit Fix | lights |
 | t18 | Light Limit Fix | lightList |
@@ -78,7 +76,7 @@ t0-t15 are managed by game itself. They should not be edited in most case.
 | t22 | Wetness Effects | perPassWetnessEffects |
 | t30 | Complex Parallax | perPassParallax |
 | t31 | Light Limit Fix | perPassLLF |
-| t33 | Water Blending | SharedDepthTex | #if defined(WATER) |
+| t33 | Water Blending | SharedDepthTex | Water |
 | t34 | Water Blending | perPassWaterBlending |
 | t37 | Light Limit Fix | strictLightData |
 | t64 | Dynamic Cubemaps | specularTexture |

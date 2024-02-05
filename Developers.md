@@ -62,7 +62,7 @@ These are already default defined in Feature.h but can be overriden if you need 
 Shaders are stored in https://github.com/doodlum/skyrim-community-shaders/tree/dev/features
 
 # Register Usage
-> (`dev` branch, 5th May, 2024)
+> (`dev` branch, 5th Feb, 2024)
 
 t0-t15 are managed by game itself. They should not be edited in most case.
 

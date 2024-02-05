@@ -69,7 +69,7 @@ t0-t15 are managed by game itself. They should not be edited in most case.
 # Lighting PS
 
 | Register | Feature | Usage | Notes |
-| --- | --- |
+| --- | --- | --- | --- |
 | t17 | Light Limit Fix | lights |
 | t18 | Light Limit Fix | lightList |
 | t19 | Light Limit Fix | lightGrid |

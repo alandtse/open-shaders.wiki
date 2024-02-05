@@ -61,6 +61,31 @@ These are already default defined in Feature.h but can be overriden if you need 
 ## Shaders
 Shaders are stored in https://github.com/doodlum/skyrim-community-shaders/tree/dev/features
 
+# Register Usage
+> (`dev` branch, 5th May, 2024)
+
+t0-t15 are managed by game itself. They should not be edited in most case.
+
+# Lighting PS
+
+| Register | Feature | Usage | Notes |
+| --- | --- |
+| t17 | Light Limit Fix | lights |
+| t18 | Light Limit Fix | lightList |
+| t19 | Light Limit Fix | lightGrid |
+| t20 | Light Limit Fix / Screen Space Shadow | TexDepthSampler |
+| t21 | Screen Space Shadow | TexOcclusionSampler |
+| t22 | Wetness Effects | perPassWetnessEffects |
+| t30 | Complex Parallax | perPassParallax |
+| t31 | Light Limit Fix | perPassLLF |
+| t33 | Water Blending | SharedDepthTex | #if defined(WATER) |
+| t34 | Water Blending | perPassWaterBlending |
+| t37 | Light Limit Fix | strictLightData |
+| t64 | Dynamic Cubemaps | specularTexture |
+| t65 | Dynamic Cubemaps | specularBRDF_LUT |
+| t126 | Common | lightingData |
+| t127 | Common (in `Permutation.hlsl`) | shaderDescriptors |
+
 # Debugging
 To debug CS you will need to be able to debug both the cpp dll and the hlsl shader files.
 

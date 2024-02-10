@@ -74,11 +74,13 @@ t0-t15 are managed by the game itself. They should not be edited in most cases.
 | t20 | Light Limit Fix / Screen Space Shadow | TexDepthSampler | universal |
 | t21 | Screen Space Shadow | TexOcclusionSampler | Lighting RunGrass DistantTree |
 | t22 | Wetness Effects | perPassWetnessEffects | Lighting |
+| t23 | Cloud Shadows | perPassCloudShadow | Lighting RunGrass DistantTree |
 | t30 | Complex Parallax | perPassParallax | Lighting |
 | t32 | Light Limit Fix | perPassLLF | universal |
 | t33 | Water Blending | SharedDepthTex | Water |
 | t34 | Water Blending | perPassWaterBlending | Lighting Water |
 | t37 | Light Limit Fix | strictLightData | universal |
+| t40 | Cloud Shadows | cloudShadows | Lighting RunGrass DistantTree |
 | t64 | Dynamic Cubemaps | specularTexture | Lighting RunGrass |
 | t65 | Dynamic Cubemaps | specularBRDF_LUT | Lighting RunGrass |
 | t126 | Common | lightingData | universal |

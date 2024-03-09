@@ -1,7 +1,7 @@
 <details>
   <summary>I get a strange/broken effect with CS</summary>
   <p>1. Check that the version you are using is supported. Test versions are only supported with 1.5.97<br>
-2. Make sure you deleted shadercache and let it regenerate newly<br>
+2. Make sure you deleted shadercache and disk cache (in CS menu) and let it regenerate newly<br>
 3. Make sure that all shaders are of the same version. You cannot mix parts of different CS versions<br>
 4. Check that the error is really coming from CS. Disable CS and check if the issue is gone.<br>
 5. Make sure that the issue is reproducable and not done how it can be reproduced.<br>
@@ -27,8 +27,26 @@ Either hide eyecubemap.dds from 'Dynamic Cubemaps - Metal' or get a mod like <a 
 </details>
 
 <details>
-  <summary>Do I still need ENB light</summary>
-  <p>With the latest CS beta ENB light is not needed anymore as LLF covers lights for those meshes
+  <summary>Do I still need ENB light, Cubemap Reflections or Capture Warmer with CS</summary>
+  <p>With the latest CS beta ENB light is not needed anymore as LLF covers lights for those meshes.<br>
+Also Cubemap Reflections and Capture Warmer are not required anymore.
 </p>
 </details>
+
+
+<details>
+  <summary>How can I open CS menu to change/activate/deactive some of the effects</summary>
+  <p>Press end key on your keyboard. <br>
+If playing in VR, virtual keyboard does not work and the menu is not shown in VR mode. Change to desktop mode and press the key on your physical keyboard.
+</p>
+</details>
+
+
+<details>
+  <summary>Will new feature X be supported on VR / AE version</summary>
+  <p>New features are usually explored and fleshed out for one version (mostly 1.5.97) in the initial phase. If the team is happy with it and it can be ported features are often enabled for other versions only. But there are no guarantees/commitments<br>
+Be patient and do not try to push
+</p>
+</details>
+
 

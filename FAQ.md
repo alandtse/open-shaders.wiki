@@ -57,7 +57,7 @@ Be patient and do not try to push
 
 <details>
   <summary>Does CS work together with Upscaler and Reshade?</summary>
-  <p>Yes, but only the upscaler version on Nexusmods
+  <p>Yes, but only the upscaler version on Nexus are supported. Other versions may or may not work.
 </p>
 </details>
 

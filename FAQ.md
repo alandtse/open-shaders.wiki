@@ -62,13 +62,13 @@ Be patient and do not try to push
 </details>
 
 <details>
-  <summary>In which order do I have to place CS mods</summary>
+  <summary>In which order do I have to place CS mods?</summary>
   <p>Does not matter for most part. Only 'CommunityShaders' should be first of the pack so that 'Grass Lighting' overwrites it.<br>
 </p>
 </details>
 
 <details>
-  <summary>Where can I find latest CS versions.</summary>
+  <summary>Where can I find latest CS versions?</summary>
   <p>The latest stable version is always on <a href='https://www.nexusmods.com/skyrimspecialedition/mods/86492'>Nexus</a>. If you want to play stable, use this.<br>
 If you are interested to try out the latest development versions, those are usually pinned in one channels on <a href='https://discord.gg/nkrQybAsyy'>CS discord</a>. The different channels reflect different development branches. Some are more experimental, some already further down the development road. Do some reading to find out which one is the one you would like to try.
 </p>

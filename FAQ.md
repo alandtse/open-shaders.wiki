@@ -4,8 +4,8 @@
 2. Make sure you deleted shadercache and disk cache (in CS menu) and let it regenerate newly<br>
 3. Make sure that all shaders are of the same version. You cannot mix parts of different CS versions<br>
 4. Check that the error is really coming from CS. Disable CS and check if the issue is gone.<br>
-5. Make sure that the issue is reproducable and not done how it can be reproduced.<br>
-6. Check that Shaders are loaded without issues when starting Skyrim. Otherwise, please save the log<br>
+5. Make sure that the issue is reproducable and note done how it can be reproduced.<br>
+6. Check that Shaders are loaded without issues when starting Skyrim. Otherwise, please save the shader log<br>
 7. If your game crashes, make sure that you use <a href='https://www.nexusmods.com/skyrimspecialedition/mods/59596'>Crashlogger</a>. Do not use Trainwreck. Save your crashlog. 
 Report the issue including the logs and steps to reproduce via <a href'https://discord.com/channels/1080142797870485606/1082470370902294600'>User Help</a> channel on discord
 </p>

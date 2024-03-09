@@ -55,4 +55,14 @@ Be patient and do not try to push
 </p>
 </details>
 
+<details>
+  <summary>Does CS work together with Upscaler?</summary>
+  <p>Yes, but only the version on Nexusmods
+</p>
+</details>
 
+<details>
+  <summary>In which order do I have to place CS mods</summary>
+  <p>Does not matter for most part. Only 'CommunityShaders' should be first of the pack so that 'Grass Lighting' overwrites it.<br>
+</p>
+</details>

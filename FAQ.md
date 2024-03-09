@@ -1,5 +1,5 @@
 <details>
-#  <summary>I get a strange/broken effect with CS</summary>
+  <summary>I get a strange/broken effect with CS</summary>
   <p>1. Check that the version you are using is supported. Test versions are only supported with 1.5.97<br>
 2. Make sure you deleted shadercache and let it regenerate newly<br>
 3. Make sure that all shaders are of the same version. You cannot mix parts of different CS versions<br>

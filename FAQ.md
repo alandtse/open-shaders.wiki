@@ -27,7 +27,7 @@ Either hide eyecubemap.dds from 'Dynamic Cubemaps - Metal' or get a mod like <a 
 </details>
 
 <details>
-  <summary>Do I still need ENB light, Cubemap Reflections or Capture Warmer with CS</summary>
+  <summary>Do I still need ENB light, Cubemap Reflections or Capture Warmer with CS?</summary>
   <p>With the latest CS beta ENB light is not needed anymore as LLF covers lights for those meshes.<br>
 Also Cubemap Reflections and Capture Warmer are not required anymore.
 </p>
@@ -35,7 +35,7 @@ Also Cubemap Reflections and Capture Warmer are not required anymore.
 
 
 <details>
-  <summary>How can I open CS menu to change/activate/deactive some of the effects</summary>
+  <summary>How can I open CS menu to change/activate/deactivate some of the effects?</summary>
   <p>Press end key on your keyboard. <br>
 If playing in VR, virtual keyboard does not work and the menu is not shown in VR mode. Change to desktop mode and press the key on your physical keyboard.
 </p>
@@ -43,7 +43,7 @@ If playing in VR, virtual keyboard does not work and the menu is not shown in VR
 
 
 <details>
-  <summary>Will new feature X be supported on VR / AE version</summary>
+  <summary>Will new feature X be supported on VR / AE version?</summary>
   <p>New features are usually explored and fleshed out for one version (mostly 1.5.97) in the initial phase. If the team is happy with it and it can be ported features are often enabled for other versions later. But there are no guarantees/commitments.<br>
 Be patient and do not try to push
 </p>
@@ -56,8 +56,8 @@ Be patient and do not try to push
 </details>
 
 <details>
-  <summary>Does CS work together with Upscaler?</summary>
-  <p>Yes, but only the version on Nexusmods
+  <summary>Does CS work together with Upscaler and Reshade?</summary>
+  <p>Yes, but only the upscaler version on Nexusmods
 </p>
 </details>
 

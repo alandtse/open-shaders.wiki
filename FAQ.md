@@ -49,4 +49,10 @@ Be patient and do not try to push
 </p>
 </details>
 
+<details>
+  <summary>Do I still need Lux split meshes / can I optimise draw calls here?</summary>
+  <p>Lux splits bigger meshes into smaller pieces to workaround the limit of allowing only 4 light sources per mesh/object. With smaller objects, chances are better that not too many light sources shed light on an object. However this  increases draw calls, because much more objects must be rendered. With CS it is better to install Lux without the mesh options in fomod.
+</p>
+</details>
+
 

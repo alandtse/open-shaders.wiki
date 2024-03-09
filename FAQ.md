@@ -44,7 +44,7 @@ If playing in VR, virtual keyboard does not work and the menu is not shown in VR
 
 <details>
   <summary>Will new feature X be supported on VR / AE version</summary>
-  <p>New features are usually explored and fleshed out for one version (mostly 1.5.97) in the initial phase. If the team is happy with it and it can be ported features are often enabled for other versions only. But there are no guarantees/commitments<br>
+  <p>New features are usually explored and fleshed out for one version (mostly 1.5.97) in the initial phase. If the team is happy with it and it can be ported features are often enabled for other versions later. But there are no guarantees/commitments<br>
 Be patient and do not try to push
 </p>
 </details>

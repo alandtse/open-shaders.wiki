@@ -44,14 +44,14 @@ If playing in VR, virtual keyboard does not work and the menu is not shown in VR
 
 <details>
   <summary>Will new feature X be supported on VR / AE version</summary>
-  <p>New features are usually explored and fleshed out for one version (mostly 1.5.97) in the initial phase. If the team is happy with it and it can be ported features are often enabled for other versions later. But there are no guarantees/commitments<br>
+  <p>New features are usually explored and fleshed out for one version (mostly 1.5.97) in the initial phase. If the team is happy with it and it can be ported features are often enabled for other versions later. But there are no guarantees/commitments.<br>
 Be patient and do not try to push
 </p>
 </details>
 
 <details>
   <summary>Do I still need Lux split meshes / can I optimise draw calls here?</summary>
-  <p>Lux splits bigger meshes into smaller pieces to workaround the limit of allowing only 4 light sources per mesh/object. With smaller objects, chances are better that not too many light sources shed light on an object. However this  increases draw calls, because much more objects must be rendered. With CS it is better to install Lux without the mesh options in fomod.
+  <p>Lux splits bigger meshes into smaller pieces to workaround the limit of allowing only 4 light sources per mesh/object. With smaller objects, chances are better that not too many light sources shed light on an object. However this  increases draw calls, because much more objects must be rendered. CS does not have this limit so it is better to install Lux without the mesh options in fomod.
 </p>
 </details>
 
@@ -64,5 +64,12 @@ Be patient and do not try to push
 <details>
   <summary>In which order do I have to place CS mods</summary>
   <p>Does not matter for most part. Only 'CommunityShaders' should be first of the pack so that 'Grass Lighting' overwrites it.<br>
+</p>
+</details>
+
+<details>
+  <summary>Where can I find latest CS versions.</summary>
+  <p>The latest stable version is always on <a href='https://www.nexusmods.com/skyrimspecialedition/mods/86492'>Nexus</a>. If you want to play stable, use this.<br>
+If you are interested to try out the latest development versions, those are usually pinned in one channels on <a href='https://discord.gg/nkrQybAsyy'>CS discord</a>. The different channels reflect different development branches. Some are more experimental, some already further down the development road. Do some reading to find out which one is the one you would like to try.
 </p>
 </details>

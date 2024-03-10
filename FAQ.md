@@ -1,12 +1,12 @@
 <details>
-  <summary>I get a strange/broken effect with CS</summary>
+  <summary>I get a strange/broken effect with CS!</summary>
   <p>1. Check that the version you are using is supported. Test versions are only supported with 1.5.97<br>
 2. Make sure you deleted shadercache and disk cache (in CS menu) and let it regenerate newly<br>
-3. Make sure that all shaders are of the same version. You cannot mix parts of different CS versions<br>
+3. Make sure that all Shaders are of the same version. You cannot mix parts of different CS versions<br>
 4. Check that the error is really coming from CS. Disable CS and check if the issue is gone.<br>
-5. Make sure that the issue is reproducable and note done how it can be reproduced.<br>
-6. Check that Shaders are loaded without issues when starting Skyrim. Otherwise, please save the shader log<br>
-7. If your game crashes, make sure that you use <a href='https://www.nexusmods.com/skyrimspecialedition/mods/59818'>Crashlogger</a>. Do not use Trainwreck. Save your crashlog. 
+5. Make sure that the issue is reproducible and note down how it can be reproduced.<br>
+6. Check that Shaders are loaded without issues when starting Skyrim. Otherwise, please save the CS log file.<br>
+7. If your game crashes, make sure that you use <a href='https://www.nexusmods.com/skyrimspecialedition/mods/59818'>Crash Logger</a>. Do not use Trainwreck. Save your crashlog. 
 Report the issue including the logs and steps to reproduce via <a href'https://discord.com/channels/1080142797870485606/1082470370902294600'>User Help</a> channel on discord
 </p>
 </details>
@@ -14,21 +14,21 @@ Report the issue including the logs and steps to reproduce via <a href'https://d
 
 <details>
   <summary>How can I fix if the eyes of some NPC look strange?</summary>
-  <p>You have two options to fix this.
-Either hide eyecubemap.dds from 'Dynamic Cubemaps - Metal' or get a mod like <a href='https://www.nexusmods.com/skyrimspecialedition/mods/21833'>Subtle eye cubmap</a> and overwrite 'Dynamic Cubemaps - Metal'</p>
+  <p>You have two options to fix this:<br>
+- Either hide eyecubemap.dds from 'Dynamic Cubemaps - Metal'<br>- Get a mod like <a href='https://www.nexusmods.com/skyrimspecialedition/mods/21833'>Subtle eye cubmap</a> and overwrite 'Dynamic Cubemaps - Metal'</p>
 </details>
 
 <details>
-  <summary>My terrain does not look parallaxed</summary>
-  <p>1. Use terrain textures with parallax support, like <a href='https://www.nexusmods.com/skyrimspecialedition/mods/89542'>Atlantean Landscapes</a><br>
-2. Take a look at CS config file. Where it says 'EnableTerrain' the value must be 1. If not change 0 -> 1 and save the file.<br>
-3. Check SkyrimVR.ini and make sure the following config is set bLandSpecular=1
+  <summary>My terrain does not look parallaxed!</summary>
+  <p>1. Make sure you're using terrain textures with parallax support, like <a href='https://www.nexusmods.com/skyrimspecialedition/mods/89542'>Atlantean Landscapes</a><br>
+2. Under the 'Complex Parallax Materials' tab in the CS menu, make sure 'Enable Terrain' is checked.<br>
+3. If on Skyrim VR, check if bLandSpecular is set to 1 in the SkyrimVR.ini file.
 </p>
 </details>
 
 <details>
-  <summary>Do I still need ENB light, Cubemap Reflections or Capture Warmer with CS?</summary>
-  <p>With the latest CS beta ENB light is not needed anymore as LLF covers lights for those meshes.<br>
+  <summary>Do I still need ENB Light, Cubemap Reflections or Capture Warmer with CS?</summary>
+  <p>As of the latest CS 0.7.5 beta, ENB Light is not needed anymore as LLF covers lights for those meshes.<br>
 Also Cubemap Reflections and Capture Warmer are not required anymore.
 </p>
 </details>
@@ -56,19 +56,19 @@ Be patient and do not try to push
 </details>
 
 <details>
-  <summary>Does CS work together with Upscaler and Reshade?</summary>
-  <p>Yes, but only the upscaler version on Nexus are supported. Other versions may or may not work.
+  <summary>Does CS work with the Skyrim Upscaler and Reshade?</summary>
+  <p>Yes, but only the <a href='https://www.nexusmods.com/skyrimspecialedition/mods/80343'>Nexus version</a> of the Upscaler is supported. Other versions may or may not work.
 </p>
 </details>
 
 <details>
   <summary>In which order do I have to place CS mods?</summary>
-  <p>Does not matter for most part. Only 'CommunityShaders' should be first of the pack so that 'Grass Lighting' overwrites it.<br>
+  <p>Does not matter for most part. Only 'Community Shaders' should be first of the pack so that 'Grass Lighting' and 'Tree LOD Lighting' overwrite it.<br>
 </p>
 </details>
 
 <details>
-  <summary>Where can I find latest CS versions?</summary>
+  <summary>Where can I find the latest CS version?</summary>
   <p>The latest stable version is always on <a href='https://www.nexusmods.com/skyrimspecialedition/mods/86492'>Nexus</a>. If you want to play stable, use this.<br>
 If you are interested to try out the latest development versions, those are usually pinned in one channels on <a href='https://discord.gg/nkrQybAsyy'>CS discord</a>. The different channels reflect different development branches. Some are more experimental, some already further down the development road. Do some reading to find out which one is the one you would like to try.
 </p>

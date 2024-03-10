@@ -73,3 +73,12 @@ Be patient and do not try to push
 If you are interested to try out the latest development versions, those are usually pinned in one channels on <a href='https://discord.gg/nkrQybAsyy'>CS discord</a>. The different channels reflect different development branches. Some are more experimental, some already further down the development road. Do some reading to find out which one is the one you would like to try.
 </p>
 </details>
+
+<details>
+  <summary>I get strange bright lights / glowing smoke and I am using <a href='https://www.nexusmods.com/skyrimspecialedition/mods/103219'>Extra Particle Lights Pack</a></summary>
+  <p>
+Delete smokeparticle01.ini from Extra Particle Lights Pack
+</p>
+</details>
+
+deleteing smokeparticle01.ini in that mod's particle lights folder

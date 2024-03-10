@@ -76,9 +76,6 @@ If you are interested to try out the latest development versions, those are usua
 
 <details>
   <summary>I get strange bright lights / glowing smoke and I am using <a href='https://www.nexusmods.com/skyrimspecialedition/mods/103219'>Extra Particle Lights Pack</a></summary>
-  <p>
-Delete smokeparticle01.ini from Extra Particle Lights Pack
-</p>
+  <p>Delete smokeparticle01.ini from Extra Particle Lights Pack</p>
 </details>
 
-deleteing smokeparticle01.ini in that mod's particle lights folder

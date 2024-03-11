@@ -14,7 +14,7 @@ Report the issue including the logs and steps to reproduce via <a href'https://d
 <details>
   <summary>Shaders failed to compile! Red colored errors!</summary>
 <p>
-You most likely combined incompatible versions of CS and its features, or the shader cache did not regenerate after update. Follow the steps in the previous answer. 
+You most likely combined incompatible versions of CS and its features, or the shader cache did not regenerate after update. Either use the newest Nexus releases or a single test build from Discord, never combine them. Delete CS, its features and shader cache (Overwrite folder in MO2) and install CS again without combining versions. If not fixed, follow the steps in the previous answer. 
 </p>
 </details>
 <details>

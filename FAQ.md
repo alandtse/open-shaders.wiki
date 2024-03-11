@@ -11,7 +11,12 @@ Report the issue including the logs and steps to reproduce via <a href'https://d
 </p>
 </details>
 
-
+<details>
+  <summary>Shaders failed to compile! Red colored errors!</summary>
+<p>
+You most likely combined incompatible versions of CS and its features, or the shader cache did not regenerate after update. Follow the steps in the previous answer. 
+</p>
+</details>
 <details>
   <summary>How can I fix if the eyes of some NPC look strange?</summary>
   <p>You have two options to fix this:<br>

@@ -14,7 +14,7 @@ Please ensure you match this to avoid compilation errors.
 | Object Parallax            | Yes        | Yes  | Yes  |
 | Water Parallax             | Beta       | Yes  | No   |
 | Normalmap Shadows          | No         | Yes  | No   |
-| Wet Surfaces               | Beta       | Yes  |      |
+| Wet Surfaces               | Beta       | Yes  | Beta |
 | Particle Lights            | Yes        | Yes  | Yes  |
 | Skylighting                | No         | Yes  | No   |
 | Subsurface Scattering      | Beta       | Yes  | Beta |
@@ -26,7 +26,7 @@ Please ensure you match this to avoid compilation errors.
 | HDR                        | VHDR       | Yes  |      |
 | Adaptation                 | VHDR       | Yes  |      |
 | Light Limit Fix            | Yes        | No   | Yes  |
-| Screen-Space Shadows       | Yes        | Yes  | No   |
+| Screen-Space Shadows       | Yes        | Yes  | Beta |
 | Distant Shadows            | Yes        | Yes  |      |
 | Water Blending             | Yes        | Yes  |      |
 | Dynamic Cubemaps           | WIP        | Yes  | Yes  |

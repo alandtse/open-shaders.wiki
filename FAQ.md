@@ -90,3 +90,9 @@ If you are interested to try out the latest development versions, those are usua
   <p>Delete smokeparticle01.ini from Extra Particle Lights Pack</p>
 </details>
 
+<details>
+  <summary>I have activated CS, but the effects do not come in effect / the shadercache is not being generated</summary>
+  <p>For beta versions of CS the version numbering does not change. So CS cannot really see when it needs to update the shadercache. 
+If you are unsure whether a new shadercache has been created open your 'overwrite' folder in MO2. There should be a folder Shadercache with subdirectories and many .pso/.vso files in there.
+To generate a new shadercache open the CS in-game menu by pressing the end key and chose 'Clear disk cache'. Then restart the game.</p>
+</details>

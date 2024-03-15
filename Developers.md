@@ -104,8 +104,8 @@ To ensure addresses don't move, disable ASLR. This can be done with [CFF Explore
 [Renderdoc](https://renderdoc.org/) can be used to debug shaders. 
 
 1. Disable [Skyrim Upscaler](https://www.nexusmods.com/skyrimspecialedition/mods/80343) and reshade. They are not compatible.
-2. Enable [Global Hooking](https://renderdoc.org/docs/window/capture_attach.html#global-process-hook)
-3. Set up `Launch Application` so it will find the exe when it launches. Make sure to `Enable Global Hook` which will grey out all settings. This also will prevent closing renderdoc until you disable the setting.
+2. **Optional** Enable [Global Hooking](https://renderdoc.org/docs/window/capture_attach.html#global-process-hook). Make sure to `Enable Global Hook` which will grey out all settings. This also will prevent closing renderdoc until you disable the setting.
+3. Set up `Launch Application` so it will find the skse.exe (or Skyrim.exe if global hooking) when it launches. 
 
 ![image](https://github.com/doodlum/skyrim-community-shaders/assets/7086117/601cf0ba-c6df-44af-b676-0c6619836668)
 
@@ -113,14 +113,24 @@ To ensure addresses don't move, disable ASLR. This can be done with [CFF Explore
 
 ![image](https://github.com/doodlum/skyrim-community-shaders/assets/7086117/1c0bad05-7adc-478b-bf09-ac78a8153ca5)
 
-5. In game, press `F12` to capture the scene.
-6. In Renderdoc, `File` -> `Attach to Running Instance`. Select Skyrim and `Connect to App`.
+5. Enable Developer Mode. Developer Mode can be enabled by setting the `Advanced Settings` -> `Log Level` to `TRACE` or `DEBUG`.
+
+![image](https://github.com/doodlum/skyrim-community-shaders/assets/7086117/afc3c2c4-9bce-4dfb-8f24-e683369cd971)
+
+6. Clear Shader Cache and Disk Cache. This is necessary to save debug information in the shaders to access named buffers/hlsl in renderdoc.
+
+7. In game, press `F12` to capture the scene.
+8. In Renderdoc, `File` -> `Attach to Running Instance`. Select Skyrim and `Connect to App`.
 
 ![image](https://github.com/doodlum/skyrim-community-shaders/assets/7086117/b0566fbe-bcbb-4b58-8184-13cfaf5a2c4a)
 
-7. Once attached, a new tab will appear. Double click any captures to load. 
+9. Once attached, a new tab will appear. Double click any captures to load. 
 
 ![image](https://github.com/doodlum/skyrim-community-shaders/assets/7086117/9a056a6b-0201-4e07-afa4-073f5bbf9e7f)
+
+10. You can verify you are seeing debug information by opening up the Pipeline tab and checking the Vertex or Pixel shaders. The resources should be named. In this case, we're getting `water.hlsl` data.
+
+![image](https://github.com/doodlum/skyrim-community-shaders/assets/7086117/5d47ce68-eec2-43d1-989e-f62acc09e866)
 
 # Debugging Individual Shaders
 

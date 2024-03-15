@@ -100,5 +100,5 @@ To generate a new shadercache open the CS in-game menu by pressing the end key a
 <details>
   <summary>Wetness effects look broken, have edgy areas and just completly wrong</summary>
   <p>Make sure that you have disabled Dynamic resolution in your Skyrim.ini [Display] section. It should be bEnableAutoDynamicResolution=0<br>
-For nVidia users also make sure that nVidia control panel the option 'Antialiasing - transparency' is set to off</p>
+For nVidia users also make sure that in nVidia control panel the option 'Antialiasing - transparency' is set to off</p>
 </details>

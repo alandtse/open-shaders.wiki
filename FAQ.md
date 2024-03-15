@@ -96,3 +96,9 @@ If you are interested to try out the latest development versions, those are usua
 If you are unsure whether a new shadercache has been created open your 'overwrite' folder in MO2. There should be a folder Shadercache with subdirectories and many .pso/.vso files in there.
 To generate a new shadercache open the CS in-game menu by pressing the end key and chose 'Clear disk cache'. Then restart the game.</p>
 </details>
+
+<details>
+  <summary>Wetness effects look broken / edgy areas and just completly wrong</summary>
+  <p>Make sure that you have disabled Dynamic resolution in your Skyrim.ini [Display] section. It should be bEnableAutoDynamicResolution=0<br>
+For nVidia users also make sure that nVidia control panel the option 'Antialiasing - transparency' is set to off</p>
+</details>

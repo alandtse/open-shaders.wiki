@@ -12,12 +12,12 @@ Please ensure you match this to avoid compilation errors.
 | Grass Lighting             | Yes        | Yes  | Yes  |
 | Terrain Parallax           | Yes        | Yes  | Yes  |
 | Object Parallax            | Yes        | Yes  | Yes  |
-| Water Parallax             | Beta       | Yes  | No   |
+| Water Parallax             | Yes        | Yes  | No   |
 | Normalmap Shadows          | No         | Yes  | No   |
-| Wet Surfaces               | Beta       | Yes  | Beta |
+| Wet Surfaces               | Yes        | Yes  | Yes  |
 | Particle Lights            | Yes        | Yes  | Yes  |
 | Skylighting                | No         | Yes  | No   |
-| Subsurface Scattering      | Beta       | Yes  | Beta |
+| Subsurface Scattering      | Yes        | Yes  | Yes  |
 | Image Based Lighting       | WIP        | Yes  |      |
 | Physically Based Rendering | Beta       | No   |      |
 | Ambient Occlusion          | Beta       | Yes  | Beta |
@@ -26,10 +26,10 @@ Please ensure you match this to avoid compilation errors.
 | HDR                        | VHDR       | Yes  |      |
 | Adaptation                 | VHDR       | Yes  |      |
 | Light Limit Fix            | Yes        | No   | Yes  |
-| Screen-Space Shadows       | Yes        | Yes  | Beta |
+| Screen-Space Shadows       | Yes        | Yes  | Yes  |
 | Distant Shadows            | Yes        | Yes  |      |
 | Water Blending             | Yes        | Yes  |      |
-| Dynamic Cubemaps           | WIP        | Yes  | Yes  |
+| Dynamic Cubemaps           | Yes        | Yes  | Yes  |
 | Sun Rays                   | No         | Yes  |      |
 | Sun Glare                  | No         | Yes  |      |
 | Volumetric Rays            | No         | Yes  |      |

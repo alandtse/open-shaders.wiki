@@ -12,7 +12,7 @@ If you are interested to try out the latest development versions, those are usua
 2. Install all necessary <b>Requirements</b> mentioned on the mod page<br>
 3. Install Community Shaders as any other mod<br>
 4. Check <b>Features</b> section on the mod page and install all those you would like to use (generally all). Yes, this is quite a number.<br>
-5. Check the <b>Compatibility</b> section on the mod page is disable the mods that are not compatible in case you use them.
+5. Check the <b>Compatibility</b> section on the mod page. Disable the mods that are not compatible in case you use them.
 </p>
 </details>
 

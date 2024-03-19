@@ -1,3 +1,68 @@
+
+
+# Installation & compatibility
+<details>
+  <summary>Do I still need ENB Light, Cubemap Reflections or Capture Warmer with CS?</summary>
+  <p>As of the latest CS 0.7.5 beta, ENB Light is not needed anymore as LLF covers lights for those meshes.<br>
+Also Cubemap Reflections and Capture Warmer are not required anymore.
+</p>
+</details>
+
+
+<details>
+  <summary>Do I still need Lux split meshes / can I optimise draw calls here?</summary>
+  <p>Lux splits bigger meshes into smaller pieces to workaround the limit of allowing only 4 light sources per mesh/object. With smaller objects, chances are better that not too many light sources shed light on an object. However this  increases draw calls, because much more objects must be rendered. CS does not have this limit so it is better to install Lux without the mesh options in fomod.
+</p>
+<p> Answer from author of Lux (03/11/2024): These meshes main purpose is to help with engine limitations indeed so using CS light limit fix makes them optional.
+I'm fixing a lot of vanilla meshes when optimizing them though so you won't have these fixes anymore if you're not installing them. I'm also reworking most mods texture sets because the new meshes have different trishape structures, thus keep in mind that you'll need to delete my own texture set edits on vanilla meshes or they'll be all over the place if not using my meshes.
+Split meshes increase drawcalls so it's up to you. I mean if you can survive that you can just keep them. If the performance issue is a priority then you should remove them.
+
+Be careful with injected meshes though, I'm replacing models here and there, so any mesh with non vanilla name should be kept unless you fix that directly in the patch plugin. They're often named Lux_xxx so they can't be missed. If I remember well I'm using these meshes in Blackreach (mountain stuff) and some floor I needed to replace in a player house (Skyfall Estate).</p>
+
+</details>
+
+<details>
+  <summary>Does CS work with the Skyrim Upscaler and Reshade?</summary>
+  <p>Yes, but only the <a href='https://www.nexusmods.com/skyrimspecialedition/mods/80343'>Nexus version</a> of the Upscaler is supported. Other versions may or may not work.
+</p>
+</details>
+
+<details>
+  <summary>In which order do I have to place CS mods?</summary>
+  <p>Does not matter for most part. Only 'Community Shaders' should be first of the pack so that 'Grass Lighting' and 'Tree LOD Lighting' overwrite it.<br>
+</p>
+</details>
+
+<details>
+  <summary>Where can I find the latest CS version?</summary>
+  <p>The latest stable version is always on <a href='https://www.nexusmods.com/skyrimspecialedition/mods/86492'>Nexus</a>. If you want to play stable, use this.<br>
+If you are interested to try out the latest development versions, those are usually pinned in one channels on <a href='https://discord.gg/nkrQybAsyy'>CS discord</a>. The different channels reflect different development branches. Some are more experimental, some already further down the development road. Do some reading to find out which one is the one you would like to try.
+</p>
+</details>
+
+# Configuration
+<details>
+  <summary>How can I open CS menu to change/activate/deactivate some of the effects?</summary>
+  <p>Press end key on your keyboard. <br>
+If playing in VR, virtual keyboard does not work and the menu is not shown in VR mode. Change to desktop mode and press the key on your physical keyboard.
+</p>
+</details>
+
+<details>
+  <summary>Can I also edit setting other than the CS menu?</summary>
+  <p>Yes, the first time you change any setting CS generates a settings file CommunityShadersUSER.json in your overwrite folder under SKSE\Plugins. You can edit this file. The default settings are stored in Community Shaders mod under SKSE\Plugins\CommunityShaders.json. It is not the suggested way to edit settings there, but technically possible.
+</p>
+</details>
+
+# Development of new features
+<details>
+  <summary>Will new feature X be supported on VR / AE version?</summary>
+  <p>New features are usually explored and fleshed out for one version (mostly 1.5.97) in the initial phase. If the team is happy with it and it can be ported features are often enabled for other versions later. But there are no guarantees/commitments.<br>
+Be patient and do not try to push
+</p>
+</details>
+
+# Errors
 <details>
   <summary>I get a strange/broken effect with CS!</summary>
   <p>1. Check that the version you are using is supported. Test versions are only supported with 1.5.97<br>
@@ -28,65 +93,6 @@ You most likely combined incompatible versions of CS and its features, or the sh
   <p>1. Make sure you're using terrain textures with parallax support, like <a href='https://www.nexusmods.com/skyrimspecialedition/mods/89542'>Atlantean Landscapes</a> and <a href='https://www.nexusmods.com/skyrimspecialedition/mods/88261'>Terrain Blending Fix</a><br>
 2. Under the 'Complex Parallax Materials' tab in the CS menu, make sure 'Enable Terrain' is checked.<br>
 3. If on Skyrim VR, check if bLandSpecular is set to 1 in the SkyrimVR.ini file.
-</p>
-</details>
-
-<details>
-  <summary>Do I still need ENB Light, Cubemap Reflections or Capture Warmer with CS?</summary>
-  <p>As of the latest CS 0.7.5 beta, ENB Light is not needed anymore as LLF covers lights for those meshes.<br>
-Also Cubemap Reflections and Capture Warmer are not required anymore.
-</p>
-</details>
-
-
-<details>
-  <summary>How can I open CS menu to change/activate/deactivate some of the effects?</summary>
-  <p>Press end key on your keyboard. <br>
-If playing in VR, virtual keyboard does not work and the menu is not shown in VR mode. Change to desktop mode and press the key on your physical keyboard.
-</p>
-</details>
-
-<details>
-  <summary>Can I also edit setting other than the CS menu?</summary>
-  <p>Yes, the first time you change any setting CS generates a settings file CommunityShadersUSER.json in your overwrite folder under SKSE\Plugins. You can edit this file. The default settings are stored in Community Shaders mod under SKSE\Plugins\CommunityShaders.json. It is not the suggested way to edit settings there, but technically possible.
-</p>
-</details>
-
-<details>
-  <summary>Will new feature X be supported on VR / AE version?</summary>
-  <p>New features are usually explored and fleshed out for one version (mostly 1.5.97) in the initial phase. If the team is happy with it and it can be ported features are often enabled for other versions later. But there are no guarantees/commitments.<br>
-Be patient and do not try to push
-</p>
-</details>
-
-<details>
-  <summary>Do I still need Lux split meshes / can I optimise draw calls here?</summary>
-  <p>Lux splits bigger meshes into smaller pieces to workaround the limit of allowing only 4 light sources per mesh/object. With smaller objects, chances are better that not too many light sources shed light on an object. However this  increases draw calls, because much more objects must be rendered. CS does not have this limit so it is better to install Lux without the mesh options in fomod.
-</p>
-<p> Answer from author of Lux (03/11/2024): These meshes main purpose is to help with engine limitations indeed so using CS light limit fix makes them optional.
-I'm fixing a lot of vanilla meshes when optimizing them though so you won't have these fixes anymore if you're not installing them. I'm also reworking most mods texture sets because the new meshes have different trishape structures, thus keep in mind that you'll need to delete my own texture set edits on vanilla meshes or they'll be all over the place if not using my meshes.
-Split meshes increase drawcalls so it's up to you. I mean if you can survive that you can just keep them. If the performance issue is a priority then you should remove them.
-
-Be careful with injected meshes though, I'm replacing models here and there, so any mesh with non vanilla name should be kept unless you fix that directly in the patch plugin. They're often named Lux_xxx so they can't be missed. If I remember well I'm using these meshes in Blackreach (mountain stuff) and some floor I needed to replace in a player house (Skyfall Estate).</p>
-
-</details>
-
-<details>
-  <summary>Does CS work with the Skyrim Upscaler and Reshade?</summary>
-  <p>Yes, but only the <a href='https://www.nexusmods.com/skyrimspecialedition/mods/80343'>Nexus version</a> of the Upscaler is supported. Other versions may or may not work.
-</p>
-</details>
-
-<details>
-  <summary>In which order do I have to place CS mods?</summary>
-  <p>Does not matter for most part. Only 'Community Shaders' should be first of the pack so that 'Grass Lighting' and 'Tree LOD Lighting' overwrite it.<br>
-</p>
-</details>
-
-<details>
-  <summary>Where can I find the latest CS version?</summary>
-  <p>The latest stable version is always on <a href='https://www.nexusmods.com/skyrimspecialedition/mods/86492'>Nexus</a>. If you want to play stable, use this.<br>
-If you are interested to try out the latest development versions, those are usually pinned in one channels on <a href='https://discord.gg/nkrQybAsyy'>CS discord</a>. The different channels reflect different development branches. Some are more experimental, some already further down the development road. Do some reading to find out which one is the one you would like to try.
 </p>
 </details>
 

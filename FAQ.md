@@ -25,7 +25,7 @@ You most likely combined incompatible versions of CS and its features, or the sh
 
 <details>
   <summary>My terrain does not look parallaxed!</summary>
-  <p>1. Make sure you're using terrain textures with parallax support, like <a href='https://www.nexusmods.com/skyrimspecialedition/mods/89542'>Atlantean Landscapes</a><br>
+  <p>1. Make sure you're using terrain textures with parallax support, like <a href='https://www.nexusmods.com/skyrimspecialedition/mods/89542'>Atlantean Landscapes</a> and <a href='https://www.nexusmods.com/skyrimspecialedition/mods/88261'>Terrain Blending Fix</a><br>
 2. Under the 'Complex Parallax Materials' tab in the CS menu, make sure 'Enable Terrain' is checked.<br>
 3. If on Skyrim VR, check if bLandSpecular is set to 1 in the SkyrimVR.ini file.
 </p>
@@ -46,6 +46,11 @@ If playing in VR, virtual keyboard does not work and the menu is not shown in VR
 </p>
 </details>
 
+<details>
+  <summary>Can I also edit setting other than the CS menu?</summary>
+  <p>Yes, the first time you change any setting CS generates a settings file CommunityShadersUSER.json in your overwrite folder under SKSE\Plugins. You can edit this file. The default settings are stored in Community Shaders mod under SKSE\Plugins\CommunityShaders.json. It is not the suggested way to edit settings there, but technically possible.
+</p>
+</details>
 
 <details>
   <summary>Will new feature X be supported on VR / AE version?</summary>

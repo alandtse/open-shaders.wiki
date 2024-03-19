@@ -8,7 +8,7 @@ If you are interested to try out the latest development versions, those are usua
 
 <details>
   <summary>How to install Community Shaders?</summary>
-  <p>1. Uninstall alternative shaders mods, e.g. remove enbseries folder and .ini files
+  <p>1. Uninstall alternative shaders mods, e.g. remove enbseries folder and .ini files<br>
 2. Read the instructions on the <a href='https://www.nexusmods.com/skyrimspecialedition/mods/86492'>mod page</a><br>
 3. Install all necessary <b>Requirements</b> mentioned on the mod page<br>
 4. Install Community Shaders as any other mod<br>

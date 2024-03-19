@@ -1,13 +1,33 @@
-
-
 # Installation & compatibility
+<details>
+  <summary>Where can I find the latest CS version?</summary>
+  <p>The latest stable version is always on <a href='https://www.nexusmods.com/skyrimspecialedition/mods/86492'>Nexus</a>. If you want to play stable, use this.<br>
+If you are interested to try out the latest development versions, those are usually pinned in one channels on <a href='https://discord.gg/nkrQybAsyy'>CS discord</a>. The different channels reflect different development branches. Some are more experimental, some already further down the development road. Do some reading to find out which one is the one you would like to try.
+</p>
+</details>
+
+<details>
+  <summary>How to install Community Shaders?</summary>
+  <p>1. Read the instructions on the <a href='https://www.nexusmods.com/skyrimspecialedition/mods/86492'>mod page</a><br>
+2. Install all necessary **Requirements** mentioned on the mod page
+3. Install Community Shaders as any other mod
+4. Check **Features** section on the mod page and install all those you would like to use (generally **all**). Yes, this is quite a number.
+5. Check the **Compatibility **section on the mod page is disable the mods that are not compatible in case you use them.
+</p>
+</details>
+
+<details>
+  <summary>In which order do I have to place CS mods?</summary>
+  <p>Does not matter for most part. Only 'Community Shaders' should be first of the pack so that 'Grass Lighting' and 'Tree LOD Lighting' overwrite it.<br>
+</p>
+</details>
+
 <details>
   <summary>Do I still need ENB Light, Cubemap Reflections or Capture Warmer with CS?</summary>
   <p>As of the latest CS 0.7.5 beta, ENB Light is not needed anymore as LLF covers lights for those meshes.<br>
 Also Cubemap Reflections and Capture Warmer are not required anymore.
 </p>
 </details>
-
 
 <details>
   <summary>Do I still need Lux split meshes / can I optimise draw calls here?</summary>
@@ -27,18 +47,6 @@ Be careful with injected meshes though, I'm replacing models here and there, so 
 </p>
 </details>
 
-<details>
-  <summary>In which order do I have to place CS mods?</summary>
-  <p>Does not matter for most part. Only 'Community Shaders' should be first of the pack so that 'Grass Lighting' and 'Tree LOD Lighting' overwrite it.<br>
-</p>
-</details>
-
-<details>
-  <summary>Where can I find the latest CS version?</summary>
-  <p>The latest stable version is always on <a href='https://www.nexusmods.com/skyrimspecialedition/mods/86492'>Nexus</a>. If you want to play stable, use this.<br>
-If you are interested to try out the latest development versions, those are usually pinned in one channels on <a href='https://discord.gg/nkrQybAsyy'>CS discord</a>. The different channels reflect different development branches. Some are more experimental, some already further down the development road. Do some reading to find out which one is the one you would like to try.
-</p>
-</details>
 
 # Configuration
 <details>
@@ -49,7 +57,7 @@ If playing in VR, virtual keyboard does not work and the menu is not shown in VR
 </details>
 
 <details>
-  <summary>Can I also edit setting other than the CS menu?</summary>
+  <summary>Can I also edit settings other than the CS menu?</summary>
   <p>Yes, the first time you change any setting CS generates a settings file CommunityShadersUSER.json in your overwrite folder under SKSE\Plugins. You can edit this file. The default settings are stored in Community Shaders mod under SKSE\Plugins\CommunityShaders.json. It is not the suggested way to edit settings there, but technically possible.
 </p>
 </details>

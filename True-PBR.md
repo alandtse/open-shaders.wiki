@@ -46,14 +46,34 @@ To get descriptions for PBR properties and correct rendering of PBR in Nifscope,
 
 Many programs can be used to work with PBR textures. To generate textures from scratch, you can use for example Substance Designer or Material Maker (free). To edit, mix and apply materials to meshes, you can use Quixel Mixer (free), ArmorPaint (free) or Substance Painter. In this short guide I will show the workflow I use to retexture vanilla meshes.
 
-TODO
-
+### Quixel Mixer and Chainner for Skyrim
+1. When installing, you can select the sample packs, which contain textures you can freely use. Do NOT select the Unlimited Megascans option - it is only free if your end product is in Unreal Engine. Though do inform yourself, I am not a lawyer.
+2. Get some free PBR textures for example from polyhaven.com or ambientcg.com, or make your own. Import them using Library -> Import Custom Asset.
+    * Make sure to fill out the correct albedo - one is for specular and one for metalness workflow. Most available textures use metalness workflow.
+    * Make sure to use the correct normal map - Mixer uses the OpenGL variant. If you use the DirectX variant, normals may look wrong in Mixer.
+    * You can add texture names to autofil in Edit -> Configure Autoload Map Names
+3. Edit and mix textures however you want. Mixer has official tutorials on Youtube.
+4. Export the PBR textures. You can create a preset that exports according to your needs.
+    * Pick image format according to preference. I use PNG.
+    * I usually export albedo, RMAOS, normal, and displacement textures.
+    * Take note if you export albedo in Gamma or Linear space. This will be important later.
+    * You can directly export a RMAOS (roughness, metallic, ambient occlusion, specular) texture. In most cases you won't need specular and can save as RGB. 
+    * If you indeed worked with opengl normal maps, set Normal Y (green channel) to be inverted. This transforms it into DirectX format which Skyrim uses.
+5. Use another program to convert the exported files to DDS format. This is the node setup to do it in Chainner (TODO link):
+    * Add a Directory node for selection of the exported textures directory
+    * Add Load Images nodes for each of your texture types, use expressions to select the file based on suffix set in Mixer, normal could be *_n.png
+    * Add Save Image node for each of your texture types, pick DDS format and pick a fitting compression based on the next chapter (About Texture Compression)
+    * If you exported your albedo as Gamma, you need to select compression with sRGB, if you exported Linear, select linear. Other textures than albedo should be always linear.
+    * Optionally add Resize nodes or similar to downscale or edit your textures before saving.
 </details>
 
 <details>
 <summary><b>About Texture Compression</b></summary>
+There is a number of compression format for DDS textures with various properties such as number of channels, quality and file size. Not all of them are supported by Skyrim. The following list should be sufficient in most situations:
 
-TODO
+* BC1: RGB colors + 1bit alpha (fully opaque or fully transparent). It has reasonable file size and quality. Use for opaque or cutout albedo textures, and RMAOS textures if you don't need specular. In case of visible banding or squarish artifacts, use BC7.
+* BC4: One channel (grayscale). Has the same file size as BC1, but only one channel with better quality. Use for parallax textures.
+* BC7: RGBA colors. Has good quality and twice the file size of BC1. Use for normal maps and albedo with full transparency.
 
 </details>
 

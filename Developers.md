@@ -174,4 +174,4 @@ For comparison, if we block the corresponding Pixel shader, the coloring will be
 
 # Resources
 * [HLSL Tutorial](http://rbwhitaker.wikidot.com/hlsl-tutorials)
-
+* [HLSL Development Cookbook](https://github.com/jjuiddong/HLSL-Development-Cookbook/tree/master)

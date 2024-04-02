@@ -1,6 +1,8 @@
 # Installation & compatibility
 <details>
-  <summary>Where can I find the latest CS version?</summary>
+  <summary>
+
+## Where can I find the latest CS version?</summary>
   <p>The latest stable version is always on <a href='https://www.nexusmods.com/skyrimspecialedition/mods/86492'>Nexus</a>. If you want to play stable, use this.<br>
 If you are interested to try out the latest development versions, those are usually pinned in one channels on <a href='https://discord.gg/nkrQybAsyy'>CS discord</a>. The different channels reflect different development branches. Some are more experimental, some already further down the development road. Do some reading to find out which one is the one you would like to try.
 </p>
@@ -92,7 +94,10 @@ You most likely combined incompatible versions of CS and its features, or the sh
 </p>
 </details>
 <details>
-  <summary>How can I fix if the eyes of some NPC look strange?</summary>
+  <summary>
+
+## How can I fix if the eyes of some NPC look strange?
+</summary>
   <p>You have two options to fix this:<br>
 - Either hide eyecubemap.dds from 'Dynamic Cubemaps - Metal'<br>- Get a mod like <a href='https://www.nexusmods.com/skyrimspecialedition/mods/21833'>Subtle eye cubmap</a> and overwrite 'Dynamic Cubemaps - Metal'</p>
 </details>

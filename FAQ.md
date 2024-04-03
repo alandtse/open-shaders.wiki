@@ -10,12 +10,14 @@ If you are interested to try out the latest development versions, those are usua
 
 <details>
   <summary>How to install Community Shaders?</summary>
-  <p>1. Uninstall alternative shaders mods, e.g. remove enbseries folder and .ini files<br>
-2. Read the instructions on the <a href='https://www.nexusmods.com/skyrimspecialedition/mods/86492'>mod page</a><br>
-3. Install all necessary <b>Requirements</b> mentioned on the mod page<br>
-4. Install Community Shaders as any other mod<br>
-5. Check <b>Features</b> section on the mod page and install all those you would like to use (generally all). Yes, this is quite a number.<br>
-6. Check the <b>Compatibility</b> section on the mod page. Disable the mods that are not compatible in case you use them.
+  <p>
+
+1. Uninstall alternative shaders mods, e.g. remove enbseries folder and .ini files<br>
+1. Read the instructions on the <a href='https://www.nexusmods.com/skyrimspecialedition/mods/86492'>mod page</a><br>
+1. Install all necessary <b>Requirements</b> mentioned on the mod page<br>
+1. Install Community Shaders as any other mod<br>
+1. Check <b>Features</b> section on the mod page and install all those you would like to use (generally all). Yes, this is quite a number.<br>
+1. Check the <b>Compatibility</b> section on the mod page. Disable the mods that are not compatible in case you use them.
 </p>
 </details>
 
@@ -76,13 +78,15 @@ Be patient and do not try to push
 # Errors
 <details>
   <summary>I get a strange/broken effect with CS!</summary>
-  <p>1. Check that the version you are using is supported. Test versions are only supported with 1.5.97<br>
-2. Make sure you deleted shadercache and disk cache (in CS menu) and let it regenerate newly<br>
-3. Make sure that all Shaders are of the same version. You cannot mix parts of different CS versions<br>
-4. Check that the error is really coming from CS. Disable CS and check if the issue is gone.<br>
-5. Make sure that the issue is reproducible and note down how it can be reproduced.<br>
-6. Check that Shaders are loaded without issues when starting Skyrim. Otherwise, please save the CS log file.<br>
-7. If your game crashes, make sure that you use <a href='https://www.nexusmods.com/skyrimspecialedition/mods/59818'>Crash Logger</a>. Do not use Trainwreck. Save your crashlog. 
+  <p>
+
+1. Check that the version you are using is supported. Test versions are only supported with 1.5.97<br>
+1. Make sure you deleted shadercache and disk cache (in CS menu) and let it regenerate newly<br>
+1. Make sure that all Shaders are of the same version. You cannot mix parts of different CS versions<br>
+1. Check that the error is really coming from CS. Disable CS and check if the issue is gone.<br>
+1. Make sure that the issue is reproducible and note down how it can be reproduced.<br>
+1. Check that Shaders are loaded without issues when starting Skyrim. Otherwise, please save the CS log file.<br>
+1. If your game crashes, make sure that you use <a href='https://www.nexusmods.com/skyrimspecialedition/mods/59818'>Crash Logger</a>. Do not use Trainwreck. Save your crashlog. 
 Report the issue including the logs and steps to reproduce via <a href'https://discord.com/channels/1080142797870485606/1082470370902294600'>User Help</a> channel on discord
 </p>
 </details>
@@ -104,9 +108,30 @@ You most likely combined incompatible versions of CS and its features, or the sh
 
 <details>
   <summary>My terrain does not look parallaxed!</summary>
-  <p>1. Make sure you're using terrain textures with parallax support, like <a href='https://www.nexusmods.com/skyrimspecialedition/mods/89542'>Atlantean Landscapes</a> and <a href='https://www.nexusmods.com/skyrimspecialedition/mods/88261'>Terrain Blending Fix</a><br>
-2. Under the 'Complex Parallax Materials' tab in the CS menu, make sure 'Enable Terrain' is checked.<br>
-3. If on Skyrim VR, check if bLandSpecular is set to 1 in the SkyrimVR.ini file.
+  <p>
+
+1. Make sure you're using terrain textures with parallax support, like <a href='https://www.nexusmods.com/skyrimspecialedition/mods/89542'>Atlantean Landscapes</a> and <a href='https://www.nexusmods.com/skyrimspecialedition/mods/88261'>Terrain Blending Fix</a><br>
+1. Under the 'Complex Parallax Materials' tab in the CS menu, make sure 'Enable Terrain' is checked.<br>
+1. If on Skyrim VR, check if bLandSpecular is set to 1 in the SkyrimVR.ini file.
+</p>
+</details>
+
+
+<details>
+  <summary>My parallaxed texture keeps enabling/disabling causing flickering!</summary>
+  <p>
+
+Make sure you have installed SSE Engine Fixes
+  <details>
+    <summary>SSE Engine Fixes crashes my game!</summary>
+    <p>
+
+1. Install (Part 1) SSE Engine Fixes
+1. Install (Part 2) Engine Fixes - skse64 Preloader and TBB Lib
+1. Navigate to the location where (Part 1) SSE Engine Fixes is located and go in the folder skse/plugins
+1. Open the file named "EngineFixes.toml" and set the following variables to false: _EnableAchievementsWithMods_, _SaveAddedSoundCategories_, _SaveScreenshots_, save and close the file
+    </p>
+  </details>
 </p>
 </details>
 

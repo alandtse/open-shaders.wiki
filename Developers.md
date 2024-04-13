@@ -62,29 +62,8 @@ These are already default defined in Feature.h but can be overriden if you need 
 Shaders are stored in https://github.com/doodlum/skyrim-community-shaders/tree/dev/features
 
 # Register Usage
-> (`dev` branch, 10th Feb, 2024)
+[(`dev` branch, 13th Apr, 2024)](https://github.com/doodlum/skyrim-community-shaders/wiki/Buffers)
 
-t0-t15 are managed by the game itself. They should not be edited in most cases.
-
-| Register | Feature | Usage | Shader |
-| --- | --- | --- | --- |
-| t17 | Light Limit Fix | lights | universal |
-| t18 | Light Limit Fix | lightList | universal |
-| t19 | Light Limit Fix | lightGrid | universal |
-| t20 | Light Limit Fix / Screen Space Shadow | TexDepthSampler | universal |
-| t21 | Screen Space Shadow | TexOcclusionSampler | Lighting RunGrass DistantTree |
-| t22 | Wetness Effects | perPassWetnessEffects | Lighting |
-| t23 | Cloud Shadows | perPassCloudShadow | Lighting RunGrass DistantTree |
-| t30 | Complex Parallax | perPassParallax | Lighting |
-| t32 | Light Limit Fix | perPassLLF | universal |
-| t33 | Water Blending | SharedDepthTex | Water |
-| t34 | Water Blending | perPassWaterBlending | Lighting Water |
-| t37 | Light Limit Fix | strictLightData | universal |
-| t40 | Cloud Shadows | cloudShadows | Lighting RunGrass DistantTree |
-| t64 | Dynamic Cubemaps | specularTexture | Lighting RunGrass |
-| t65 | Dynamic Cubemaps | specularBRDF_LUT | Lighting RunGrass |
-| t126 | Common | lightingData | universal |
-| t127 | Common (in `Permutation.hlsl`) | shaderDescriptors | universal |
 
 # Debugging
 To debug CS you will need to be able to debug both the cpp dll and the hlsl shader files.

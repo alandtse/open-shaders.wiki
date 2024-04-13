@@ -107,7 +107,10 @@ You most likely combined incompatible versions of CS and its features, or the sh
 </details>
 
 <details>
-  <summary>My terrain does not look parallaxed!</summary>
+  <summary>
+
+## My terrain does not look parallaxed!
+</summary>
   <p>
 
 1. Make sure you're using terrain textures with parallax support, like <a href='https://www.nexusmods.com/skyrimspecialedition/mods/89542'>Atlantean Landscapes</a> and <a href='https://www.nexusmods.com/skyrimspecialedition/mods/88261'>Terrain Blending Fix</a><br>

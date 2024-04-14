@@ -91,6 +91,16 @@ Be patient and do not try to push
 </p>
 </details>
 
+<details>
+  <summary>
+
+## I have a new idea and would like to have a special effect shader developed!</summary>
+  <p>Use this motivation to <a href='https://github.com/doodlum/skyrim-community-shaders/wiki/Developers'>read up on CS development</a> and start your first steps developing your first shader. Please spend some time reading an experimenting on your on to show your engagement and feel free to join the discord to discuss then.<br>
+You are also also free to mention your idea within <a href='https://discord.com/channels/1080142797870485606/1173059013261414440'>feature-request section</a> on discord, but please do not engage into discussions with CS adevelopers to analyse for you. They have a big backlog and even more own ideas. Also please do not excert pressure via donations as this is not intended for contract work, but to support overall CS development.
+</p>
+</details>
+
+
 # Errors
 <details>
   <summary>

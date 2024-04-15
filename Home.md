@@ -12,7 +12,7 @@ Please ensure you match this to avoid compilation errors.
 | Grass Lighting             | Yes        | Yes  | Yes  |
 | Terrain Parallax           | Yes        | Yes  | Yes  |
 | Object Parallax            | Yes        | Yes  | Yes  |
-| Water Parallax             | Yes        | Yes  | No   |
+| Water Parallax             | Yes        | Yes  | WIP  |
 | Normalmap Shadows          | No         | Yes  | No   |
 | Wet Surfaces               | Yes        | Yes  | Yes  |
 | Particle Lights            | Yes        | Yes  | Yes  |
@@ -23,7 +23,7 @@ Please ensure you match this to avoid compilation errors.
 | Ambient Occlusion          | Beta       | Yes  | Beta |
 | Depth of Field             | No         | Yes  |      |
 | Bloom                      | VHDR       | Yes  |      |
-| HDR                        | VHDR       | Yes  |      |
+| HDR                        | VHDR       | Yes  | VHDR |
 | Adaptation                 | VHDR       | Yes  |      |
 | Light Limit Fix            | Yes        | No   | Yes  |
 | Screen-Space Shadows       | Yes        | Yes  | Yes  |
@@ -38,6 +38,7 @@ Please ensure you match this to avoid compilation errors.
 | Procedural Sun             | WIP        | Yes  |      |
 | Terrain Blending           | WIP        | Yes  | WIP  |
 | Upscaling Technologies     | Compatible | Beta | Yes  |
+| Tree LoD Lighting          | Yes        | No   | WIP  |
 
 A graph of potential future features, no gaurantee:
 ```mermaid

@@ -22,9 +22,9 @@ Please ensure you match this to avoid compilation errors.
 | Physically Based Rendering | Beta       | No   |      |
 | Ambient Occlusion          | Beta       | Yes  | Beta |
 | Depth of Field             | No         | Yes  |      |
-| Bloom                      | VHDR       | Yes  |      |
+| Bloom                      | VHDR       | Yes  | VHDR |
 | HDR                        | VHDR       | Yes  | VHDR |
-| Adaptation                 | VHDR       | Yes  |      |
+| Adaptation                 | VHDR       | Yes  | VHDR |
 | Light Limit Fix            | Yes        | No   | Yes  |
 | Screen-Space Shadows       | Yes        | Yes  | Yes  |
 | Distant Shadows            | Yes        | Yes  |      |

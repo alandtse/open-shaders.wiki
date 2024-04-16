@@ -6,43 +6,6 @@ Please ensure you match this to avoid compilation errors.
 ![image](https://github.com/doodlum/skyrim-community-shaders/assets/7086117/50a3ac08-4063-4a91-9aed-feaf7f9f46d2)
 
 
-| Feature                    | [CS](https://www.nexusmods.com/skyrimspecialedition/mods/86492)         | [ENB](http://enbdev.com/download.html)  | [CS VR](https://www.nexusmods.com/skyrimspecialedition/mods/86492)   |
-|----------------------------|------------|------|------|
-| Grass Collisions           | Yes        | Yes  | Yes  |
-| Grass Lighting             | Yes        | Yes  | Yes  |
-| Terrain Parallax           | Yes        | Yes  | Yes  |
-| Object Parallax            | Yes        | Yes  | Yes  |
-| Water Parallax             | Yes        | Yes  | WIP  |
-| Normalmap Shadows          | No         | Yes  | No   |
-| Wet Surfaces               | Yes        | Yes  | Yes  |
-| Particle Lights            | Yes        | Yes  | Yes  |
-| Skylighting                | No         | Yes  | No   |
-| Subsurface Scattering      | Yes        | Yes  | Yes  |
-| Image Based Lighting       | WIP        | Yes  |      |
-| Physically Based Rendering | Beta       | No   |      |
-| Ambient Occlusion          | Beta       | Yes  | Beta |
-| Depth of Field             | No         | Yes  |      |
-| Bloom                      | VHDR       | Yes  | VHDR |
-| HDR                        | VHDR       | Yes  | VHDR |
-| Adaptation                 | VHDR       | Yes  | VHDR |
-| Light Limit Fix            | Yes        | No   | Yes  |
-| Screen-Space Shadows       | Yes        | Yes  | Yes  |
-| Distant Shadows            | Yes        | Yes  |      |
-| Water Blending             | Yes        | Yes  |      |
-| Dynamic Cubemaps           | Yes        | Yes  | Yes  |
-| Sun Rays                   | No         | Yes  |      |
-| Sun Glare                  | No         | Yes  |      |
-| Volumetric Rays            | No         | Yes  |      |
-| Skin Specular              | WIP        | Yes  |      |
-| Cloud Shadows              | WIP        | Yes  |      |
-| Procedural Sun             | WIP        | Yes  |      |
-| Terrain Blending           | WIP        | Yes  | WIP  |
-| Upscaling Technologies     | Compatible | Beta | Yes  |
-| Tree LoD Lighting          | Yes        | No   | WIP  |
-
-<details>
-
-<summary>New feature table</summary>
 
 | Object         | Feature                    | [CS](https://www.nexusmods.com/skyrimspecialedition/mods/86492)         | [ENB](http://enbdev.com/download.html)  | [CS VR](https://www.nexusmods.com/skyrimspecialedition/mods/86492)   | [ENB VR](http://enbdev.com/download.html)  |
 |----------------|----------------------------|------------|------|------|------|
@@ -81,7 +44,6 @@ Please ensure you match this to avoid compilation errors.
 | Performance    | Upscaling Technologies     | Compatible | Beta | Yes  | Yes  |
 |                | Variable rate shading /FFR | WIP        | No   | WIP  | No   |
 
-</details>
 
 
 A graph of potential future features, no gaurantee:

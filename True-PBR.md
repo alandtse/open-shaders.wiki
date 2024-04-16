@@ -43,7 +43,7 @@ Two additional shading models are implemented ([also following Unreal](https://d
 7. Unused.
 8. Subsurface color in RGB, subsurface opacity in A.
 
-Color maps are assumed to be in SRGB format.
+Color maps are assumed to be in ~~SRGB format~~. If the actual colors are sRGB (gamma in Mixer), use sRGB flagged dds. If the actual colors are linear, use linear dds. 
 ### Flags
 Three flags of BSShaderProperty are replaced:
 * Byte 55 (Unused01 in NifSkope) - enables PBR for this BSGeometry

@@ -10,6 +10,7 @@
   r2.xyzw = cb12[r0.z+16].wwww * float4(0,0,0,1);
 ```
 These are essentially the same buffer access of cb12. The addition order doesn't matter, and the additional index of `r0.z` is basically `eyeIndex`. The offset of `+ 16` shows that the variable at `packoffset(c8)` in flat is actually `packoffset(c16)` in VR. This is due to the fact we're in a set of arrays that use eyeIndex. Specifically https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Common/FrameBuffer.hlsl#L6.
+
 4. On identifying eyeIndex based cbuffers, edit the flat hlsl to now use the eyeIndex.
 5. Fix stereoUV coords. VR renders both left and right eye at the same time vs flat which is a single eye. So certain coords in flat UV space may need to be converted to stereoUV. `Depthtexture` is a prime example.
 

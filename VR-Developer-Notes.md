@@ -16,7 +16,7 @@ These are essentially the same buffer access of cb12. The addition order doesn't
 Update the CS flat hlsl to use the right VR cbuffers. Use the define `VR` for VR specific code.
 
 4. On identifying eyeIndex based cbuffers, edit the CS flat hlsl that you are porting to now use the eyeIndex.
-5. Fix stereoUV coords. VR renders both left and right eye at the same time vs flat which is a single eye. So certain coords in flat UV space may need to be converted to stereoUV. `Depthtexture` is a prime example. See other [examples](https://github.com/search?q=repo%3Adoodlum%2Fskyrim-community-shaders%20ConvertToStereoUV&type=code).
+5. Fix stereoUV coords. VR renders both left and right eye at the same time vs flat which is a single eye. So certain coords in flat UV space may need to be converted to stereoUV. `Depthtexture` is a prime example. See other [examples](https://github.com/search?q=repo%3Adoodlum%2Fskyrim-community-shaders%20ConvertToStereoUV&type=code). Keep track of the coordinate system acccessing the texture. For example UV or texcoord (in compute shaders) will need to be stereo.
 
 Helpful VR functions can be found in https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Common/VR.hlsli
 

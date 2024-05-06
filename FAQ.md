@@ -122,6 +122,16 @@ Report the issue including the logs and steps to reproduce via <a href'https://d
 <details>
   <summary>
 
+## Shaders compilation leads to CTD</summary>
+<p>
+Shader compiler comes from Microsoft and cannot be fixed by CS team. There are such cases known on weaker GPU if you max out the GPU during compiling. You can try reducing the shader compiler threads ("Background Compiler Threads" & "Compiler Threads"). Search for a file 'CommunityShadersUSER.json' and edit those config values. If you have not yet successfully ran CS and do not have an own config file open 'Community Shaders' mod go to SKSE\Plugins and edit 'CommunityShaders.json'. This is not best practice and you have to change those values again after your next CS update, but it may bring you past the compilation.
+</p>
+</details>
+
+
+<details>
+  <summary>
+
 ## Shaders failed to compile! Red colored errors!</summary>
 <p>
 You most likely combined incompatible versions of CS and its features, or the shader cache did not regenerate after update. Either use the newest Nexus releases or a single test build from Discord, never combine them. Delete CS, its features and shader cache (Overwrite folder in MO2) and install CS again without combining versions. If not fixed, follow the steps in the previous answer. 

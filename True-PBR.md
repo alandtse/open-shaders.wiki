@@ -37,12 +37,12 @@ Two additional shading models are implemented ([also following Unreal](https://d
 ### Textures
 1. Base color in RGB, opacity in A.
 2. Normal in RGB, A unused.
-3. Emissive color in RGB, A unused.
-4. Displacement in R, GBA unused.
+3. OPTIONAL Emissive color in RGB, A unused.
+4. OPTIONAL Displacement in R, GBA unused.
 5. Unused.
 6. RMAOS - Roughness in R, metallic in G, AO in B, specular in A.
-7. Unused.
-8. Subsurface color in RGB, subsurface opacity in A.
+7. OPTIONAL Multilayer coat color in RGB, roughness in A.
+8. OPTIONAL Subsurface color in RGB, subsurface opacity in A. Multilayer coat color in RGB, opacity/strength in A.
 
 Color maps are assumed to be in ~~SRGB format~~. If the actual colors are sRGB (gamma in Mixer), use sRGB flagged dds. If the actual colors are linear, use linear dds. 
 ### Flags

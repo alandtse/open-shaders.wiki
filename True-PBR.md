@@ -57,6 +57,19 @@ Some parameters of BSShaderProperty are reused:
 * Subsurface Opacity (replaces Lighting Effect 1) - used in Subsurface model. If subsurface map is provided it's used as linear multiplier for its alpha.
 * Displacement Scale (replaces Lighting Effect 2) - linear multiplier for displacement.
 
+### Multilayer Parallax (WIP)
+Enabled by: MultilayerParallax flag + MultilayerParallax shader type
+
+Base parameters:
+* Coat strength - strength of coat layer contribution from 0 to 1. Equals to subsurface opacity field * alpha of slot 8 texture (if present)
+* Coat roughness - roughness of coat layer. Equals to parallax inner layer thickness * alpha of slot 7 texture (if present)
+* Coat specular level - reflectance of coat layer. Equals to parallax refraction scale (just set to 0.04)
+
+Three more flags are used:
+* EffectLighting - enables diffuse contribution. Color of top layer is then taken from specular color field * rgb of slot 8 texture (if present)
+* SoftLighting - enables interlayer parallax. I.e. with it enabled displacement works as displacement between upper and lower layer to simulate vanilla multilayer parallax
+* BackLighting - enables own normal map for coat layer. It's then taken from rgb of slot 7 texture
+
 ## Landscape material
 ### Shader
 Landscape texture is assumed to be PBR if its record's EDID contains _PBR substring. Landscape material requires base color, normal, roughness, metalness, AO and nonmetal reflectance to be provided. 

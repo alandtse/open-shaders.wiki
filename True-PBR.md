@@ -31,8 +31,9 @@ There is many possibilities for this, I will list the common ones. If the materi
 ### Shader
 Shader implements roughness-metallic workflow closely following Unreal. In base version it requires base color, opacity, normal, roughness, metalness, AO and nonmetal reflectance (specular in Unreal) to be provided. Additionally it supports emission if emissive color map is provided and parallax occlusion mapping if displacement map is provided.
 Two additional shading models are implemented ([also following Unreal](https://docs.unrealengine.com/5.3/en-US/shading-models-in-unreal-engine/)):
-* **Two-sided foliage** which simulates transmission of light through foliage. Requires subsurface color to be provided.
+* ~~**Two-sided foliage** which simulates transmission of light through foliage. Requires subsurface color to be provided.~~
 * **Subsurface** which approximates subsurface scattering with provided subsurface color and opacity.
+* Multilayer Parallax which approximates a semitransparent surface above a hard surface.
 ### Textures
 1. Base color in RGB, opacity in A.
 2. Normal in RGB, A unused.

@@ -48,7 +48,7 @@ Color maps are assumed to be in ~~SRGB format~~. If the actual colors are sRGB (
 ### Flags
 Three flags of BSShaderProperty are replaced:
 * Byte 55 (Unused01 in NifSkope) - enables PBR for this BSGeometry
-* Byte 57 (Soft_Lighting in NifSkope) - enables two-sided foliage shading
+* ~~Byte 57 (Soft_Lighting in NifSkope) - enables two-sided foliage shading~~
 * Byte 58 (Rim_Lighting in Nifskope) - enables subsurface shading in NifSkope
 ## Parameters
 Some parameters of BSShaderProperty are reused:

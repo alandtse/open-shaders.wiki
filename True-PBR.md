@@ -55,7 +55,7 @@ Some parameters of BSShaderProperty are reused:
 * Specular Level (replaces Glossiness) - linear multiplier for nonmetal reflectance. Should be 0.04 for meshes which do not have specular map (and have 1 in alpha of RMAOS map) or 0.08 for meshes which have specular map created for Unreal.
 * Subsurface Color (replaces Specular Color) - used in Two-Sided Foliage and Subsurface models. If subsurface map is provided it's used as linear multiplier for its RGB.
 * Roughness Scale (replaces Specular Strength) - linear multiplier for roughness.
-* Subsurface Opacity (replaces Lighting Effect 1) - used in Subsurface model. If subsurface map is provided it's used as linear multiplier for its alpha.
+* Subsurface Opacity (replaces Lighting Effect 1) - used in Subsurface model. If subsurface map is provided it's used as linear multiplier for its alpha. **Higher opacity makes the effect weaker - lower opacity allows more light through the surface.**
 * Displacement Scale (replaces Lighting Effect 2) - linear multiplier for displacement.
 
 ### Multilayer Parallax (WIP)
@@ -142,8 +142,10 @@ Many programs can be used to work with PBR textures. To generate textures from s
 <summary><b>About Texture Compression</b></summary>
 There is a number of compression format for DDS textures with various properties such as number of channels, quality and file size. Not all of them are supported by Skyrim. The following list should be sufficient in most situations:
 
-* BC1: RGB colors + 1bit alpha (fully opaque or fully transparent). It has reasonable file size and quality. Use for opaque or cutout albedo textures, and RMAOS textures if you don't need specular. In case of visible banding or squarish artifacts, use BC7.
+* BC1: RGB + 1bit alpha (fully opaque or fully transparent). It has reasonable file size and quality. Use for opaque or cutout albedo textures, and RMAOS textures if you don't need specular. In case of visible banding or squarish artifacts, use BC7.
 * BC4: One channel (grayscale). Has the same file size as BC1, but only one channel with better quality. Use for parallax textures.
-* BC7: RGBA colors. Has good quality and twice the file size of BC1. Use for normal maps and albedo with full transparency.
+* BC7: RGBA. Has good quality and twice the file size of BC1. Use for normal maps and albedo with full transparency.
+* BC3: RGBA. The RGB part uses BC1, alpha uses BC4. The file size is the same as BC7. This can be useful when you need to preserve a quality alpha channel, for example in complex materials.
 
+For more details I recommend [this article.](https://www.reedbeta.com/blog/understanding-bcn-texture-compression-formats)
 </details>

@@ -145,7 +145,7 @@ There is a number of compression format for DDS textures with various properties
 * BC1: RGB + 1bit alpha (fully opaque or fully transparent). It has reasonable file size and quality. Use for opaque or cutout albedo textures, and RMAOS textures if you don't need specular. In case of visible banding or squarish artifacts, use BC7.
 * BC4: One channel (grayscale). Has the same file size as BC1, but only one channel with better quality. Use for parallax textures.
 * BC7: RGBA. Has good quality and twice the file size of BC1. Use for normal maps and albedo with full transparency.
-* BC3: RGBA. The RGB part uses BC1, alpha uses BC4. The file size is the same as BC7. This can be useful when you need to preserve a quality alpha channel, for example in complex materials.
+* BC3: RGBA. The RGB part uses BC1, alpha uses BC4. The file size is the same as BC7. This can be useful when you need to preserve a quality alpha channel, for example in complex materials or landscape textures with parallax in alpha channel.
 
 For more details I recommend [this article.](https://www.reedbeta.com/blog/understanding-bcn-texture-compression-formats)
 </details>

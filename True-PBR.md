@@ -72,25 +72,36 @@ Three more flags are used:
 * BackLighting - enables own normal map for coat layer. It's then taken from rgb of slot 7 texture
 
 ## Landscape material
-### Shader
-Landscape texture is assumed to be PBR if its record's EDID contains _PBR substring. Landscape material requires base color, normal, roughness, metalness, AO and nonmetal reflectance to be provided. 
+Landscape texture is assumed to be PBR if a json file with the same name as the texture set record's EDID is found in 'data\PBRTextureSets'. For 'LandscapeDirt02 [TXST:00000C0F]' it would be 'LandscapeDirt02.json'
+The texture paths are defined in the texture set record:
+   * TX00: 'PBR\Landscape\Dirt02.dds' Base color in RGB (assumed to be in SRGB format), transparency in A.
+   * TX01: 'PBR\Landscape\Dirt02_n.dds' Normal in RGB, A unused.
+   * TX02: 'PBR\Landscape\Dirt02_rmaos.dds' RMAOS - Roughness in R, metallic in G, AO in B, specular in A.
+   * TX03: 'PBR\Landscape\Dirt02_g.dds' Glow in RGB, A unused. (assumed to be in SRGB format) (unused for landscape)
+   * TX04: 'PBR\Landscape\Dirt02_p.dds' Displacement in R, GBA unused. (use a greyscale image and save as BC4)
+   * TX05: Unused
+   * TX06: 'PBR\Landscape\Dirt02_crn.dds' Coat normal in RGB, coat roughness in A. (only used for multilayer parallax - not used for landscape)
+   * TX07: 'PBR\Landscape\Dirt02_s.dds' Subsurface colour in RGB, subsurface opacity in A (assumed to be in SRGB format); OR coat colour in RBG, coat strength in A (assumed to be in SRGB format) (both unused for landscape)
+	
+Usually, your record will look like this for landscape:
+* TX00: 'PBR\Landscape\Dirt02.dds'
+* TX01: 'PBR\Landscape\Dirt02_n.dds'
+* TX02: 'PBR\Landscape\Dirt02_rmaos.dds'
+* TX03: -
+* TX04: 'PBR\Landscape\Dirt02_p.dds'
 
-If any of textures in quad is PBR quad is rendered as PBR so in order to avoid issues with blending between PBR and non-PBR textures all land textures in worldspace need to be converted to PBR together. That seems to be okay since mods replacing land textures usually replace them all. Also land LOD also need to be rendered as PBR to avoid issues with blending with non-LOD textures (that could be made optional).
-### Textures
-1. Base color in RGB (assumed to be in SRGB format), displacement in A.
-2. Normal in RGB, A unused.
-3. RMAOS - Roughness in R, metallic in G, AO in B, specular in A.
-4. Unused.
-5. Unused.
-6. ~~RMAOS - Roughness in R, metallic in G, AO in B, specular in A.~~
-7. Unused.
-8. Unused.
-### Parameters
-Some parameters of TXST record are reused:
-* Roughness Scale (replaces Shininess) - linear multiplier for roughness.
-* Displacement Scale (replaces Parallax Scale) - linear multiplier for displacement.
-* Specular Level (replaces Decal Min Width) - linear multiplier for nonmetal reflectance. Should be 0.04 for textures which do not have specular map (and have 1 in alpha of RMAOS map) or 0.08 for textures which have specular map created for Unreal.
+The json file contains the values that are normally defined in the mesh:
 
+    {
+        '"roughnessScale" : 1.0,'
+        '"displacementScale" : 0.25,'
+        '"specularLevel" : 0.04,'
+        '"subsurfaceColor" : [1.0, 1.0, 1.0],' (currently unused)
+        '"subsurfaceOpacity" : "0.1"' (currently unused)
+    }
+You can tweak the values to your needs, but be aware that landscape textures get also applied to a lot of meshes via texture set swaps - dirtcliffs, for example. In those cases, the settings in the mesh are used (and it also needs to be set up for PBR). But because many different textures are used on these meshes, your landscape textures should use similar values for parallax scale for your landscape textures. A texture that's made for a scale of 0.1 being applied to a mesh with a scale of 0.25 will have much stronger parallax than you intended.
+
+If any of the textures in a quad is PBR, then the entire quad is rendered as PBR. So in order to avoid issues with blending between PBR and non-PBR textures, all landscape textures in a worldspace need to be converted to PBR together. That is to be okay since mods replacing land textures usually replace them all. Also, landscape LOD will not be rendered as PBR (blends together in the distance).
 </details>
 
 <details>

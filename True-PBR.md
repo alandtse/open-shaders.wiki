@@ -107,7 +107,7 @@ If any of the textures in a quad is PBR, then the entire quad is rendered as PBR
 
 Many programs can be used to work with PBR textures. To generate textures from scratch, you can use for example Substance Designer or Material Maker (free). To edit, mix and apply materials to meshes, you can use Quixel Mixer (free), ArmorPaint (free) or Substance Painter. In this short guide I will show the workflow I use to retexture vanilla meshes.
 The following workflow is based on [Quixel Mixer](https://quixel.com/mixer) and [Chainner](https://github.com/chaiNNer-org/chaiNNer/releases):
-1. When installing, you can select the sample packs, which contain textures you can freely use. Do NOT select the Unlimited Megascans option - it is only free if your end product is in Unreal Engine. Though do inform yourself, I am not a lawyer.
+1. When installing Mixer, you can select the sample packs, which contain textures you can freely use. Do NOT select the Unlimited Megascans option - it is only free if your end product is in Unreal Engine. Though do inform yourself, I am not a lawyer.
 2. Get some free PBR textures for example from polyhaven.com or ambientcg.com, or make your own. Import them using Library -> Import Custom Asset.
     * Make sure to fill out the correct albedo - one is for specular and one for metalness workflow. Most available textures use metalness workflow.
     * Make sure to use the correct normal map - Mixer uses the OpenGL variant. If you use the DirectX variant, normals may look wrong in Mixer.

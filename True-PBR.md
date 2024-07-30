@@ -119,9 +119,9 @@ The following workflow is based on [Quixel Mixer](https://quixel.com/mixer) and 
     * Take note if you export albedo in Gamma or Linear space. This will be important later.
     * You can directly export a RMAOS (roughness, metallic, ambient occlusion, specular) texture. In most cases you won't need specular and can save as RGB. 
     * If you indeed worked with opengl normal maps, set Normal Y (green channel) to be inverted. This transforms it into DirectX format which Skyrim uses.
-5. Use Chainner and load the following [workflow](https://drive.google.com/file/d/1S3XEIvxdIhfwHSiIg3ZdylpIZdhhVbWx) to automatically convert the textures towards the structure Skyrim needs them.
-Please note, if you exported your albedo as Gamma, you need to select compression with sRGB. This is the 'Save Image' node in the topright corner of the workflow
-* Optionally change percentages of Resize nodes to downscale your textures before saving.
+5. Use Chainner and load the following [workflow](https://drive.google.com/file/d/1S3XEIvxdIhfwHSiIg3ZdylpIZdhhVbWx) to automatically convert the textures towards the structure Skyrim needs them.\
+Please note, if you exported your albedo as Gamma, you need to select compression with sRGB. This is the 'Save Image' node in the topright corner of the workflow.\
+Optionally change percentages of Resize nodes to downscale your textures before saving.
 
 
 

@@ -68,7 +68,7 @@ To get descriptions for PBR properties and correct rendering of PBR in Nifscope,
 6. RMAOS - Roughness in R, metallic in G, AO in B, specular in A.
 7. OPTIONAL Multilayer normal in RGB, roughness in A.
 8. OPTIONAL Subsurface color in RGB, subsurface opacity in A. Multilayer coat color in RGB, opacity/strength in A.
-An overview for PBR and non-PBR textures can be found [here](https://docs.google.com/spreadsheets/d/1WJaqIXpk44ISA2bFxi1a054JQD26tFqF-thDC7mHesc).
+An overview for PBR and non-PBR textures can be found [here](https://docs.google.com/spreadsheets/d/1WJaqIXpk44ISA2bFxi1a054JQD26tFqF-thDC7mHesc).\
 If the actual colors are sRGB (gamma in Mixer), use sRGB flagged dds. If the actual colors are linear, use linear dds. 
 
 ### Landscape textures

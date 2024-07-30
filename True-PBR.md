@@ -170,3 +170,26 @@ For more details I recommend [this article.](https://www.reedbeta.com/blog/under
 * BUT WAIT! That applies to True PBR. If you are making textures for vanilla Skyrim... make sure your data is sRGB and use the linear flag. WHAT? Skyrim uses linear-flagged dds that actually contain sRGB data. I'm not sure if they convert the colors to linear manually in shaders or just calculate lighting in sRGB space. So yes, it is weird but it works this way (blame Bethesda).
 
 </details>
+
+
+<details>
+<summary><b>Do I use rmaos or rmao textures?</b></summary>
+
+You use the specular layer for surfaces like glass, gems, perhaps snow. If there is only one type of surface in your texture you can use rmao and set the specular scale in the nif/json configuration. If you have different surfaces with specular properties, only then it makes sense to use rmaos with a specular map in the alpha channel.
+
+</details>
+
+
+<details>
+<summary><b>What is the best way to adjust parallax scale?</b></summary>
+
+If you want to change the parallax scale of your texture because it looks to flat instead of changing the displacement map better try to adjust parallax scale in the json for the nif patcher. This usually creates good results.
+
+</details>
+
+
+<details>
+<summary><b>Is there any best practice how to define the specular maps and strength?</b></summary>
+
+Most materials should use the default value of 0.04 (in the mesh & json settings). That means your alpha would be white and you can save the texture as BC1. Snow has half the specular strength of most other stuff, so you could use a full 128 grey image for the alpha channel or reduce the specular strength in the json & patcher files to 0.02
+</details>

@@ -55,8 +55,8 @@ To set up PBR meshes in batch, you can use [PbrNifPatcher](https://github.com/Th
 
 [ParallxGen](https://www.nexusmods.com/skyrimspecialedition/mods/120946) now includes PBR patching functionality! The configs are the same as in the previous patcher. This is now the recommended tool.
 
-### Viewing PBR properties in Nifscope (PBR Add-on)
-To get descriptions for PBR properties and correct rendering of PBR in Nifscope, add [these files](https://drive.google.com/file/d/1iTUGfGgy-_f4bSPxrJHyUnz-CxvM7cJM) into your Nifscope folder
+### Viewing PBR properties in Nifskope (PBR Add-on)
+To get descriptions for PBR properties and correct rendering of PBR in Nifscope, add [these files](https://drive.google.com/file/d/1iTUGfGgy-_f4bSPxrJHyUnz-CxvM7cJM) into your Nifscope folder. Requires Nifskope 7, not the newer fork!
 
 
 

@@ -1,5 +1,6 @@
 # True PBR for modders
 PBR (physically based rendering) approximates how real materials react to light and is used in most modern games. True PBR is a (work in progress) part of Community Shaders that has several benefits:
+* More realistic lighting than in vanilla and complex material is possible, and more effects such as sss, glow or multilayer can be combined.
 * It allows the usage of PBR materials which are widely available online, many for free
 * Those materials can be used easily in standard tools like Blender and exported in a simple way
 * The materials will look the same way in Skyrim as in those tools so it is easy to create consistent visuals. There is no need to experiment and adjust brightness according to Skyrim's very unique levels

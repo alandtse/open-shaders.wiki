@@ -97,11 +97,11 @@ Usually, your record will look like this for landscape:
 The json file contains the values that are normally defined in the mesh:
 
     {
-        '"roughnessScale" : 1.0,'
-        '"displacementScale" : 0.25,'
-        '"specularLevel" : 0.04,'
-        '"subsurfaceColor" : [1.0, 1.0, 1.0],' (currently unused)
-        '"subsurfaceOpacity" : "0.1"' (currently unused)
+        "roughnessScale" : 1.0,
+        "displacementScale" : 0.25,
+        "specularLevel" : 0.04,
+        "subsurfaceColor" : [1.0, 1.0, 1.0], (currently unused)
+        "subsurfaceOpacity" : "0.1" (currently unused)
     }
 You can tweak the values to your needs, but be aware that landscape textures get also applied to a lot of meshes via texture set swaps - dirtcliffs, for example. In those cases, the settings in the mesh are used (and it also needs to be set up for PBR). But because many different textures are used on these meshes, your landscape textures should use similar values for parallax scale for your landscape textures. A texture that's made for a scale of 0.1 being applied to a mesh with a scale of 0.25 will have much stronger parallax than you intended.
 

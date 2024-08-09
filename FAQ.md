@@ -81,6 +81,17 @@ If playing in VR, virtual keyboard does not work and the menu is not shown in VR
 </p>
 </details>
 
+<details>
+  <summary>
+
+## Do I need to change ini for PP as I did for Vanilla HDR?</summary>
+  <p> No, these are not used anymore. (_fLightingOutputColourClampPostSpec_, _fLightingOutputColourClampPostEnv_, _fLightingOutputColourClampPostLit_)
+</p>
+</details>
+
+<details>
+  <summary>
+
 # Development of new features
 <details>
   <summary>

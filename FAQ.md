@@ -89,9 +89,6 @@ If playing in VR, virtual keyboard does not work and the menu is not shown in VR
 </p>
 </details>
 
-<details>
-  <summary>
-
 # Development of new features
 <details>
   <summary>

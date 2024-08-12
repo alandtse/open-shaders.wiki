@@ -51,9 +51,8 @@ Three more flags are used:
 
 ### Batch mesh patching
 
-To set up PBR meshes in batch, you can use [PbrNifPatcher](https://github.com/ThePagi/PBRNifPatcher). It is useful especially when remaking vanilla textures that are used in many meshes. Make sure to read the description on the Github page on how to use it.
+To set up PBR meshes in batch, you can use [ParallxGen](https://www.nexusmods.com/skyrimspecialedition/mods/120946). Patching is useful when retexturing vanilla meshes because there are thousands of them and users might have custom mesh additions or mesh fixes using the same textures. ParallaxGen now includes functionality of PbrNifPatcher and development will continue there. Read the original [PbrNifPatcher](https://github.com/ThePagi/PBRNifPatcher) page for the description of all available properties for patching.
 
-[ParallxGen](https://www.nexusmods.com/skyrimspecialedition/mods/120946) now includes PBR patching functionality! The configs are the same as in the previous patcher. This is now the recommended tool.
 
 ### Viewing PBR properties in Nifskope (PBR Add-on)
 To get descriptions for PBR properties and correct rendering of PBR in Nifscope, add [these files](https://drive.google.com/file/d/1iTUGfGgy-_f4bSPxrJHyUnz-CxvM7cJM) into your Nifscope folder. Requires Nifskope 7, not the newer fork!

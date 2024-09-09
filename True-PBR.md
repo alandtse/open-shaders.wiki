@@ -84,7 +84,7 @@ The texture paths are defined in the texture set record:
    * TX04: 'PBR\Landscape\Dirt02_p.dds' Displacement in R, GBA unused. (use a greyscale image and save as BC4)
    * TX05: Unused
    * TX06: 'PBR\Landscape\Dirt02_crn.dds' Coat normal in RGB, coat roughness in A. (only used for multilayer parallax - not used for landscape)
-   * TX07: 'PBR\Landscape\Dirt02_s.dds' Subsurface colour in RGB, subsurface opacity in A (assumed to be in SRGB format); OR coat colour in RBG, coat strength in A (assumed to be in SRGB format) (both unused for landscape)
+   * TX07: 'PBR\Landscape\Dirt02_s.dds' Subsurface colour in RGB, subsurface opacity in A (assumed to be in SRGB format); OR coat colour in RBG, coat strength in A (assumed to be in SRGB format) (both unused for landscape). Only used if the mesh has flag set "subsurface": true. Otherwise the texture is not needed.
 	
 Usually, your record will look like this for landscape:
 * TX00: 'PBR\Landscape\Dirt02.dds'

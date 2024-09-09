@@ -41,7 +41,7 @@ To set up PBR meshes in batch, you can use [ParallxGen](https://www.nexusmods.co
 
 
 ### Viewing PBR properties in Nifskope (PBR Add-on)
-To get descriptions for PBR properties and correct rendering of PBR in Nifscope, add [these files](https://drive.google.com/file/d/1iTUGfGgy-_f4bSPxrJHyUnz-CxvM7cJM) into your Nifscope folder. Requires Nifskope 7, not the newer fork!
+To get descriptions for PBR properties and correct rendering of PBR in Nifscope, add [Nifskope addon for PBR](https://drive.google.com/file/d/1EjHnaV3p440eVkUaJaHgPOYFkluT3DTq/view?usp=sharing) into your Nifscope folder. Requires Nifskope 7, not the newer fork!
 
 
 ## Special rendering techniques
@@ -56,7 +56,7 @@ Parameters:
 * log microfacet density is in parallax refraction scale  
 * microfacet roughness is in parallax uv x  
 * density randomization is in parallax uv y 
-* latest nif.xml has proper naming for parameters  
+* nif.xml in [Nifskope addon for PBR](https://drive.google.com/file/d/1EjHnaV3p440eVkUaJaHgPOYFkluT3DTq/view?usp=sharing) has proper naming for parameters  
 
 Glint is incompatible with coat or fuzz, but compatible with subsurface  effects.
 
@@ -70,7 +70,7 @@ Parameters:
 * fuzz texture goes into slot 7 (right after rmaos). It has fuzz color in rgb (which is specular color of fuzz) and fuzz mask in alpha (0 for usual specular, 1 for fuzz specular)  
 * fuzz color parameter is used as a specular color for fuzz if texture is not provided or as multiplier for color from texture. It's stored in first three parameters of MLP  
 * fuzz weight parameter is used as fuzz mask if texture is not provided or as multiplier for fuzz mask for texture. It's stored in fourth parameter of MLP  
-* nif.xml contains proper naming for parameters  
+* nif.xml in [Nifskope addon for PBR](https://drive.google.com/file/d/1EjHnaV3p440eVkUaJaHgPOYFkluT3DTq/view?usp=sharing)contains proper naming for parameters  
 
 Fuzz is incompatible with coat or glint, but compatible with subsurface. 
 
@@ -81,7 +81,7 @@ CS PBR has hair model shading which is in experimental state.
 Parameters:
 - To enable hair model enable back lighting flag  
 - no special textures, no special parameters  
-- latest nif.xml contains proper naming for flag  
+- nif.xml in [Nifskope addon for PBR](https://drive.google.com/file/d/1EjHnaV3p440eVkUaJaHgPOYFkluT3DTq/view?usp=sharing) contains proper naming for flag  
 
 Hair model is a completely different shading model so incompatible with anything else. Actual character hair is still unsupported at the moment.
 

@@ -64,7 +64,7 @@ Glint is incompatible with coat or fuzz, but compatible with subsurface  effects
 Fuzz as a rendering technique is used to simulate the appearance of soft, fibrous materials, such as velvet, fur, peach fuzz, or certain types of cloth. This effect is crucial for rendering surfaces that have a fine layer of fibers or tiny hairs that interact with light in a distinctive way, producing a soft, diffuse reflection.
 For CS PBR fuzz is still considered experimental and replaces specular term with another one, better suited to model cloth (especially velvet).
 
-Parameters
+Parameters:
 * enable soft lighting flag  
 * to set fuzz parameters use MLP shader type  
 * fuzz texture goes into slot 7 (right after rmaos). It has fuzz color in rgb (which is specular color of fuzz) and fuzz mask in alpha (0 for usual specular, 1 for fuzz specular)  

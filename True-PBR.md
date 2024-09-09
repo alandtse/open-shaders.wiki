@@ -63,20 +63,22 @@ Glint is incompatible with coat or fuzz, but compatible with subsurface  effects
 <details>
   <summary>Sample json configuration for NifPatcher</summary>
 
-[<br>
-    {<br>
+``` 
+[
+    {
         "texture": "landscape\\glacierslab", "emissive": false, "parallax": true, "subsurface_foliage":false, "subsurface": true,
-		"emissive_scale": 0, "vertex_colors": false,<br>
-		"glint": <br>
-			{<br>
-				"screen_space_scale": 2.0,<br>
-				"log_microfacet_density": 18.0,<br>
-				"microfacet_roughness": 0.7,<br>
-				"density_randomization": 200.0<br>
-			},<br>
-        "specular_level" : 0.02, "subsurface_color": [1,1,1], "roughness_scale" : 1, "subsurface_opacity" : 1, "displacement_scale" : 0.2<br>
-    }<br>
+		"emissive_scale": 0, "vertex_colors": false,
+		"glint": 
+			{
+				"screen_space_scale": 2.0,
+				"log_microfacet_density": 18.0,
+				"microfacet_roughness": 0.7,
+				"density_randomization": 200.0
+			},
+        "specular_level" : 0.02, "subsurface_color": [1,1,1], "roughness_scale" : 1, "subsurface_opacity" : 1, "displacement_scale" : 0.2
+    }
 ]
+```
 
 </details>
 
@@ -97,40 +99,41 @@ Fuzz is incompatible with coat or glint, but compatible with subsurface.
 <details>
   <summary>Sample configuration</summary>
 
-{<br>
-    "coatColor": [<br>
-        1.0,<br>
-        1.0,<br>
-        1.0<br>
-    ],<br>
-    "coatRoughness": 1.0,<br>
-    "coatSpecularLevel": 0.04,<br>
-    "coatStrength": 1.0,<br>
-    "displacementScale": 0.1,<br>
-    "fuzzColor": [<br>
-        0.0,<br>
-        0.0,<br>
-        0.0<br>
-    ],<br>
-    "fuzzWeight": 0.0,<br>
-    "glintParameters": {<br>
-        "densityRandomization": 2.128,<br>
-        "enabled": true,<br>
-        "logMicrofacetDensity": 12.87,<br>
-        "microfacetRoughness": 0.063,<br>
-        "screenSpaceScale": 0.0<br>
-    },<br>
-    "innerLayerDisplacementOffset": 0.0,<br>
-    "roughnessScale": 1.0,<br>
-    "specularLevel": 0.02,<br>
-    "subsurfaceColor": [<br>
-        1.0,<br>
-        1.0,<br>
-        1.0<br>
-    ],<br>
-    "subsurfaceOpacity": 1.0<br>
+```
+{
+    "coatColor": [
+        1.0,
+        1.0,
+        1.0
+    ],
+    "coatRoughness": 1.0,
+    "coatSpecularLevel": 0.04,
+    "coatStrength": 1.0,
+    "displacementScale": 0.1,
+    "fuzzColor": [
+        0.0,
+        0.0,
+        0.0
+    ],
+    "fuzzWeight": 0.0,
+    "glintParameters": {
+        "densityRandomization": 2.128,
+        "enabled": true,
+        "logMicrofacetDensity": 12.87,
+        "microfacetRoughness": 0.063,
+        "screenSpaceScale": 0.0
+    },
+    "innerLayerDisplacementOffset": 0.0,
+    "roughnessScale": 1.0,
+    "specularLevel": 0.02,
+    "subsurfaceColor": [
+        1.0,
+        1.0,
+        1.0
+    ],
+    "subsurfaceOpacity": 1.0
 }
-
+```
 </details>
 
 ### Hair model
@@ -161,20 +164,21 @@ Parameters:
 <details>
   <summary>Sample json configuration for NifPatcher</summary>
 
-[<br>
-    {<br>
+```
+[
+    {
         "texture": "icicle", "emissive": false, "parallax": true, "subsurface_foliage":false, "subsurface": false, 
         "specular_level" : 0, "subsurface_color": [1,1,1], "roughness_scale" : 1, "subsurface_opacity" : 1, "displacement_scale" : 1.0,
-		"multilayer": true,<br>
-		"coat_strength": 1.1,<br>
-		"coat_roughness": 1.0,<br>
-		"coat_specular_level": 0.02,<br>
-		"coat_diffuse": true,<br>
-		"coat_parallax": true,<br>
-		"coat_normal": true<br>
-    }<br>
+		"multilayer": true,
+		"coat_strength": 1.1,
+		"coat_roughness": 1.0,
+		"coat_specular_level": 0.02,
+		"coat_diffuse": true,
+		"coat_parallax": true,
+		"coat_normal": true
+    }
 ]
-
+```
 </details>
 
 ## Texture changes

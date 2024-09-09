@@ -57,18 +57,21 @@ Parameters:
 * microfacet roughness is in parallax uv x  
 * density randomization is in parallax uv y 
 * latest nif.xml has proper naming for parameters  
+
 Glint is incompatible with coat or fuzz, but compatible with subsurface  effects.
 
 ### Fuzz 
 Fuzz as a rendering technique is used to simulate the appearance of soft, fibrous materials, such as velvet, fur, peach fuzz, or certain types of cloth. This effect is crucial for rendering surfaces that have a fine layer of fibers or tiny hairs that interact with light in a distinctive way, producing a soft, diffuse reflection.
-For CS PBR fuzz is still considered experimental and replaces specular term with another one, better suited to model cloth (especially velvet):
+For CS PBR fuzz is still considered experimental and replaces specular term with another one, better suited to model cloth (especially velvet).
+
 Parameters
 * enable soft lighting flag  
 * to set fuzz parameters use MLP shader type  
 * fuzz texture goes into slot 7 (right after rmaos). It has fuzz color in rgb (which is specular color of fuzz) and fuzz mask in alpha (0 for usual specular, 1 for fuzz specular)  
 * fuzz color parameter is used as a specular color for fuzz if texture is not provided or as multiplier for color from texture. It's stored in first three parameters of MLP  
 * fuzz weight parameter is used as fuzz mask if texture is not provided or as multiplier for fuzz mask for texture. It's stored in fourth parameter of MLP  
-* nif.xml contains proper naming for parameters
+* nif.xml contains proper naming for parameters  
+
 Fuzz is incompatible with coat or glint, but compatible with subsurface. 
 
 ### Hair model
@@ -79,7 +82,8 @@ Parameters:
 - To enable hair model enable back lighting flag  
 - no special textures, no special parameters  
 - latest nif.xml contains proper naming for flag  
-It's completely different shading model so incompatible with anything else. Actual character hair is still unsupported at the moment.
+
+Hair model is a completely different shading model so incompatible with anything else. Actual character hair is still unsupported at the moment.
 
 
 ### Multilayer Parallax (WIP)

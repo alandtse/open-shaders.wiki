@@ -60,6 +60,26 @@ Parameters:
 
 Glint is incompatible with coat or fuzz, but compatible with subsurface  effects.
 
+<details>
+  <summary>Sample json configuration for NifPatcher</summary>
+
+[<br>
+    {<br>
+        "texture": "landscape\\glacierslab", "emissive": false, "parallax": true, "subsurface_foliage":false, "subsurface": true,
+		"emissive_scale": 0, "vertex_colors": false,<br>
+		"glint": <br>
+			{<br>
+				"screen_space_scale": 2.0,<br>
+				"log_microfacet_density": 18.0,<br>
+				"microfacet_roughness": 0.7,<br>
+				"density_randomization": 200.0<br>
+			},<br>
+        "specular_level" : 0.02, "subsurface_color": [1,1,1], "roughness_scale" : 1, "subsurface_opacity" : 1, "displacement_scale" : 0.2<br>
+    }<br>
+]
+
+</details>
+
 ### Fuzz 
 Fuzz as a rendering technique is used to simulate the appearance of soft, fibrous materials, such as velvet, fur, peach fuzz, or certain types of cloth. This effect is crucial for rendering surfaces that have a fine layer of fibers or tiny hairs that interact with light in a distinctive way, producing a soft, diffuse reflection.
 For CS PBR fuzz is still considered experimental and replaces specular term with another one, better suited to model cloth (especially velvet).
@@ -73,6 +93,45 @@ Parameters:
 * nif.xml in [Nifskope addon for PBR](https://drive.google.com/file/d/1EjHnaV3p440eVkUaJaHgPOYFkluT3DTq/view?usp=sharing)contains proper naming for parameters  
 
 Fuzz is incompatible with coat or glint, but compatible with subsurface. 
+
+<details>
+  <summary>Sample configuration</summary>
+
+{<br>
+    "coatColor": [<br>
+        1.0,<br>
+        1.0,<br>
+        1.0<br>
+    ],<br>
+    "coatRoughness": 1.0,<br>
+    "coatSpecularLevel": 0.04,<br>
+    "coatStrength": 1.0,<br>
+    "displacementScale": 0.1,<br>
+    "fuzzColor": [<br>
+        0.0,<br>
+        0.0,<br>
+        0.0<br>
+    ],<br>
+    "fuzzWeight": 0.0,<br>
+    "glintParameters": {<br>
+        "densityRandomization": 2.128,<br>
+        "enabled": true,<br>
+        "logMicrofacetDensity": 12.87,<br>
+        "microfacetRoughness": 0.063,<br>
+        "screenSpaceScale": 0.0<br>
+    },<br>
+    "innerLayerDisplacementOffset": 0.0,<br>
+    "roughnessScale": 1.0,<br>
+    "specularLevel": 0.02,<br>
+    "subsurfaceColor": [<br>
+        1.0,<br>
+        1.0,<br>
+        1.0<br>
+    ],<br>
+    "subsurfaceOpacity": 1.0<br>
+}
+
+</details>
 
 ### Hair model
 Hair model shaders are specialized rendering techniques used to simulate the appearance and behavior of hair, fur, and other similar fibrous structures in 3D graphics.
@@ -98,6 +157,25 @@ Parameters:
 * SoftLighting - enables interlayer parallax. I.e. with it enabled displacement works as displacement between upper and lower layer to simulate vanilla multilayer parallax
 * BackLighting - enables own normal map for coat layer. It's then taken from rgb of slot 7 texture
 
+
+<details>
+  <summary>Sample json configuration for NifPatcher</summary>
+
+[<br>
+    {<br>
+        "texture": "icicle", "emissive": false, "parallax": true, "subsurface_foliage":false, "subsurface": false, 
+        "specular_level" : 0, "subsurface_color": [1,1,1], "roughness_scale" : 1, "subsurface_opacity" : 1, "displacement_scale" : 1.0,
+		"multilayer": true,<br>
+		"coat_strength": 1.1,<br>
+		"coat_roughness": 1.0,<br>
+		"coat_specular_level": 0.02,<br>
+		"coat_diffuse": true,<br>
+		"coat_parallax": true,<br>
+		"coat_normal": true<br>
+    }<br>
+]
+
+</details>
 
 ## Texture changes
 ### General textures

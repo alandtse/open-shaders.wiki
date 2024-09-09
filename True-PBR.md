@@ -26,27 +26,13 @@ For a mesh to be recognized as PBR, it must have in BSLightingShaderProperty:
 * Default shader type
 * In Shader Flags 2 have Unused01 (or PBR) flag set
 
-### Parameters
+### General Parameters
 To tweak PBR settings for the mesh the following parameters of BSShaderProperty can be used:
 * Specular Level (replaces Glossiness) - linear multiplier for nonmetal reflectance. Should be 0.04 for meshes which do not have specular map (and have 1 in alpha of RMAOS map) or 0.08 for meshes which have specular map created for Unreal.
 * Subsurface Color (replaces Specular Color) - used in Two-Sided Foliage and Subsurface models. If subsurface map is provided it's used as linear multiplier for its RGB.
 * Roughness Scale (replaces Specular Strength) - linear multiplier for roughness.
 * Subsurface Opacity (replaces Lighting Effect 1) - used in Subsurface model. If subsurface map is provided it's used as linear multiplier for its alpha. **Higher opacity makes the effect weaker - lower opacity allows more light through the surface.**
 * Displacement Scale (replaces Lighting Effect 2) - linear multiplier for displacement.
-
-### Special flags and parameters for Multilayer Parallax meshes (WIP)
-Enabled by: MultilayerParallax flag + MultilayerParallax shader type
-
-Base parameters:
-* Coat strength - strength of coat layer contribution from 0 to 1. Equals to subsurface opacity field * alpha of slot 8 texture (if present)
-* Coat roughness - roughness of coat layer. Equals to parallax inner layer thickness * alpha of slot 7 texture (if present)
-* Coat specular level - reflectance of coat layer. Equals to parallax refraction scale (just set to 0.04)
-
-Three more flags are used:
-* EffectLighting - enables diffuse contribution. Color of top layer is then taken from specular color field * rgb of slot 8 texture (if present)
-* SoftLighting - enables interlayer parallax. I.e. with it enabled displacement works as displacement between upper and lower layer to simulate vanilla multilayer parallax
-* BackLighting - enables own normal map for coat layer. It's then taken from rgb of slot 7 texture
-
 
 
 ### Batch mesh patching
@@ -58,6 +44,55 @@ To set up PBR meshes in batch, you can use [ParallxGen](https://www.nexusmods.co
 To get descriptions for PBR properties and correct rendering of PBR in Nifscope, add [these files](https://drive.google.com/file/d/1iTUGfGgy-_f4bSPxrJHyUnz-CxvM7cJM) into your Nifscope folder. Requires Nifskope 7, not the newer fork!
 
 
+## Special rendering techniques
+
+### Glint
+Glint as a rendering technique refers to the simulation of small, bright highlights or sparkles on a surface, typically due to the interaction of light with fine details or textures. These highlights are often seen on materials with very small, reflective features like glitter, polished metals, or certain fabrics. Glint effects are important in creating realistic materials in computer graphics, especially in cases where the surface has microscopic variations that cause light to scatter and reflect in a particular way.
+
+Parameters:
+* To activate Glint use FitSlope flag
+* to set glint parameters use MLP shader type  
+* screen space scale is then in parallax inner layer thickness  
+* log microfacet density is in parallax refraction scale  
+* microfacet roughness is in parallax uv x  
+* density randomization is in parallax uv y 
+* latest nif.xml has proper naming for parameters  
+Glint is incompatible with coat or fuzz, but compatible with subsurface  effects.
+
+### Fuzz 
+Fuzz as a rendering technique is used to simulate the appearance of soft, fibrous materials, such as velvet, fur, peach fuzz, or certain types of cloth. This effect is crucial for rendering surfaces that have a fine layer of fibers or tiny hairs that interact with light in a distinctive way, producing a soft, diffuse reflection.
+For CS PBR fuzz is still considered experimental and replaces specular term with another one, better suited to model cloth (especially velvet):
+Parameters
+* enable soft lighting flag  
+* to set fuzz parameters use MLP shader type  
+* fuzz texture goes into slot 7 (right after rmaos). It has fuzz color in rgb (which is specular color of fuzz) and fuzz mask in alpha (0 for usual specular, 1 for fuzz specular)  
+* fuzz color parameter is used as a specular color for fuzz if texture is not provided or as multiplier for color from texture. It's stored in first three parameters of MLP  
+* fuzz weight parameter is used as fuzz mask if texture is not provided or as multiplier for fuzz mask for texture. It's stored in fourth parameter of MLP  
+* nif.xml contains proper naming for parameters
+Fuzz is incompatible with coat or glint, but compatible with subsurface. 
+
+### Hair model
+Hair model shaders are specialized rendering techniques used to simulate the appearance and behavior of hair, fur, and other similar fibrous structures in 3D graphics.
+CS PBR has hair model shading which is in experimental state.
+
+Parameters:
+- To enable hair model enable back lighting flag  
+- no special textures, no special parameters  
+- latest nif.xml contains proper naming for flag  
+It's completely different shading model so incompatible with anything else. Actual character hair is still unsupported at the moment.
+
+
+### Multilayer Parallax (WIP)
+Multilayer Parallax (MLP) is an advanced texturing technique used in 3D rendering to create the illusion of depth on a surface without the need for complex geometry. It enhances the standard parallax mapping technique by layering multiple textures, giving the impression of a detailed 3D surface with rich depth, such as the inside of a brick wall, deep cracks, or layered materials like soil or rock.
+
+Parameters:
+* Enabled by MultilayerParallax flag + MultilayerParallax shader type
+* Coat strength - strength of coat layer contribution from 0 to 1. Equals to subsurface opacity field * alpha of slot 8 texture (if present)
+* Coat roughness - roughness of coat layer. Equals to parallax inner layer thickness * alpha of slot 7 texture (if present)
+* Coat specular level - reflectance of coat layer. Equals to parallax refraction scale (just set to 0.04)
+* EffectLighting - enables diffuse contribution. Color of top layer is then taken from specular color field * rgb of slot 8 texture (if present)
+* SoftLighting - enables interlayer parallax. I.e. with it enabled displacement works as displacement between upper and lower layer to simulate vanilla multilayer parallax
+* BackLighting - enables own normal map for coat layer. It's then taken from rgb of slot 7 texture
 
 
 ## Texture changes

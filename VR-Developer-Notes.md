@@ -40,4 +40,4 @@ VR disabled SSR. It can be forced enable at PostPostLoad with:
 	}
 ```
 
-However, as implemented in VR it is currently broken and will float up and down with HMD movement.
+Latest [work](https://github.com/doodlum/skyrim-community-shaders/pull/502) (near release)

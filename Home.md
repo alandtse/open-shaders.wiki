@@ -96,10 +96,16 @@ graph LR;
 
 ## A/B Testing
 For those who want to compare visuals with different settings, there is a mode to automatically switch between two modes on an interval.
-1. Set up A environment by selecting "Save Settings". This is your default settings under `CommunityShadersUSER.json`.
-2. Change settings for the B environment for whatever features you want.
+1. Set up A environment by selecting "Save Settings". This is your default settings under `CommunityShadersUSER.json` and will display as `User Mode`.
+2. Change settings for the B environment for whatever features you want. This will display as `Test Mode`.
 3. Under the `Advanced` menu, find the slider for `Test Interval`.
-4. Set the interval to any non-zero value. This is the number of seconds to stay in any mode before switching. This will create a new config file, `CommunityShadersTEST.json`.
+
+![image](https://github.com/user-attachments/assets/36405f9c-f650-4d1a-9d0c-15708aa065da)
+
+4. Set the interval to any non-zero value. This is the number of seconds to stay in any mode before switching. This will create a new config file, `CommunityShadersTEST.json`. In the desktop window, you should see a countdown in the top left. You can also monitor the settings changed in 2 to confirm they are changing back and forth.
+
+![image](https://github.com/user-attachments/assets/908967ba-e62f-4653-9126-0de7d5131ff4)
+
 5. To exit the A/B test, set `Test Interval` to 0. You will still have your settings from step 2.
 6. To restore your default settings, select "Load Settings".
 

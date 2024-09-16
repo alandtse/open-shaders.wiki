@@ -12,8 +12,9 @@ Please ensure you match this to avoid compilation errors.
 | Grass          | Grass Collisions           | Yes        | Yes  | Yes  | No   |
 |                | Grass Lighting             | Yes        | Yes  | Yes  | No   |
 | Water          | Water Parallax             | Yes        | Yes  | Beta |      |
-|                | Water Blending             | Yes        | Yes  |      |      |
+|                | Water Blending             | Yes        | Yes  | Beta |      |
 |                | Water caustic              | Yes        | No   | Yes  | No   |
+|                | Screen Space Reflections.  | Yes        | Yes  | Beta | No   |
 | Lights         | Particle Lights            | Yes        | Yes  | Yes  | Yes  |
 |                | Light Limit Fix            | Yes        | No   | Yes  | No   |
 |                | Image Based Lighting       | WIP        | Yes  |      |      |
@@ -43,6 +44,7 @@ Please ensure you match this to avoid compilation errors.
 |                | Adaptation                 | Yes (VHDR) | Yes  | Yes  | Yes  |
 | Performance    | Upscaling Technologies     | Compatible | Beta | Yes  | Yes  |
 |                | Variable rate shading /FFR | WIP        | No   | WIP  | No   |
+|                | Framegen (DLSS)            | WIP        | No   | No   | No   |
 
 
 

@@ -20,7 +20,7 @@ Update the CS flat hlsl to use the right VR cbuffers. Use the define `VR` for VR
 
 Helpful VR functions can be found in https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Common/VR.hlsli
 
-# VR Screen Space Reflections
+# Screen Space Reflections
 VR disabled SSR. It can be forced enable at PostPostLoad with:
 
 ```cpp
@@ -41,3 +41,16 @@ VR disabled SSR. It can be forced enable at PostPostLoad with:
 ```
 
 Latest [work](https://github.com/doodlum/skyrim-community-shaders/pull/502) (near release)
+
+# Volumetric Lighting
+
+ini setting doesn't seem to do anything, but enabling all these manually does turn on the compute shader, etc. (maybe some can be skipped)
+```cpp
+		{ "bEnableVolumetricLighting:Display", { "Enable Volumetric Lighting", "Enables volumetric lighting.", 0x1ed63d8, true, false, true } },
+		{ "bVolumetricLightingEnable:Display", { "Enable Volumetric Lighting (Second location))", "Enables volumetric lighting.", 0x3485360, true, false, true } },
+		{ "bVolumetricLightingUpdateWeather:Display", { "Enable Volumetric Lighting (Weather)", "Enables volumetric lighting for weather.", 0x3485361, true, false, true } },
+		{ "gVolumetricLightingEnabled_143232EF0", { "Enable Volumetric Lighting (Papyrus)", "Enables volumetric lighting."  "This was the Papyrus command.", 0x3485362, true, false, true } },
+
+```
+
+Requires [this](https://github.com/doodlum/skyrim-community-shaders/pull/533)

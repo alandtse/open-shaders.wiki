@@ -30,7 +30,7 @@ For a mesh to be recognized as PBR, it must have in BSLightingShaderProperty:
 To tweak PBR settings for the mesh the following parameters of BSShaderProperty can be used:
 * Specular Level (replaces Glossiness) - linear multiplier for nonmetal reflectance. Should be 0.04 for meshes which do not have specular map (and have 1 in alpha of RMAOS map) or 0.08 for meshes which have specular map created for Unreal.
 * Subsurface Color (replaces Specular Color) - used in Two-Sided Foliage and Subsurface models. If subsurface map is provided it's used as linear multiplier for its RGB.
-* Roughness Scale (replaces Specular Strength) - linear multiplier for roughness.
+* Roughness Scale (replaces Specular Strength) - linear multiplier for roughness. The smaller the value the smoother and more reflective the texture.
 * Subsurface Opacity (replaces Lighting Effect 1) - used in Subsurface model. If subsurface map is provided it's used as linear multiplier for its alpha. **Higher opacity makes the effect weaker - lower opacity allows more light through the surface.**
 * Displacement Scale (replaces Lighting Effect 2) - linear multiplier for displacement.
 

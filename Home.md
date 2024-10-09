@@ -40,14 +40,14 @@ Please ensure you match this to avoid compilation errors.
 |                | Physically Based Rendering | Beta       | No   | Beta | No   |
 |                | Dynamic Cubemaps           | Yes        | Yes  | Yes  | Yes  |
 | Screen effects | Depth of Field             | No         | Yes  |      |      |
-|                | Bloom                      | Yes (VHDR) | Yes  | Yes  | Yes  |
-|                | HDR                        | Yes (VHDR) | Yes  | Yes  | Yes  |
-|                | Adaptation                 | Yes (VHDR) | Yes  | Yes  | Yes  |
+|                | Bloom                      | Yes        | Yes  | Yes  | Yes  |
+|                | HDR                        | Yes        | Yes  | Yes  | Yes  |
+|                | Adaptation                 | Yes        | Yes  | Yes  | Yes  |
 | Performance    | Upscaling Technologies     | Beta       | No*  | WIP  | No*  |
 |                | Framegen (DLSS)            | Beta       | No   | No   | No   |
 |                | Variable rate shading /FFR | WIP        | No   | WIP  | No   |
 
-* can be achieved via 3rd party mod
+\* can be achieved via 3rd party mod
 
 
 A graph of potential future features, no gaurantee:

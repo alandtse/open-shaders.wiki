@@ -11,41 +11,43 @@ Please ensure you match this to avoid compilation errors.
 |----------------|----------------------------|------------|------|------|------|
 | Grass          | Grass Collisions           | Yes        | Yes  | Yes  | No   |
 |                | Grass Lighting             | Yes        | Yes  | Yes  | No   |
-| Water          | Water Parallax             | Yes        | Yes  | Beta |      |
+| Water          | Water Parallax             | Yes        | Yes  | Beta | No   |
 |                | Water Blending             | Yes        | Yes  | Beta |      |
 |                | Water caustic              | Yes        | No   | Yes  | No   |
-|                | Screen Space Reflections.  | Yes        | Yes  | Beta | No   |
+|                | Screen Space Reflections   | Yes        | Yes  | Beta | No   |
 | Lights         | Particle Lights            | Yes        | Yes  | Yes  | Yes  |
 |                | Light Limit Fix            | Yes        | No   | Yes  | No   |
-|                | Image Based Lighting       | WIP        | Yes  |      |      |
+|                | Indirect Lighting / SSGI   | Beta       | Yes  | Beta |      |
 |                | Tree LoD Lighting          | Yes        | No   | Beta | No   |
 | Shadows        | Normalmap Shadows          | No         | Yes  | No   | Yes  |
 |                | Screen-Space Shadows       | Yes        | Yes  | Yes  | Yes  |
 |                | Distant Shadows            | Yes        | Yes  |      | Yes  |
-|                | Ambient Occlusion          | Beta       | Yes  | WIP  | Yes  |
+|                | Ambient Occlusion          | Beta       | Yes  | Beta | Yes  |
 | Rain           | Wet Surfaces               | Yes        | Yes  | Yes  | Yes  |
 |                | Puddles                    | Yes        | No   | Yes  | No   |
-| Sky            | Sun Rays                   | No         | Yes  |      | Yes  |
+|                | Dynamic rain drops         | WIP        | No   | WIP  | No   |
+| Sky            | Sun Rays                   | Beta       | Yes  | Beta | Yes  |
 |                | Sun Glare                  | No         | Yes  |      | Yes  |
-|                | Volumetric Rays            | No         | Yes  |      | Yes  |
+|                | Volumetric Rays            | Beta       | Yes  | Beta | Yes  |
 |                | Procedural Sun             | WIP        | Yes  |      | Yes  |
-|                | Cloud Shadows              | WIP        | Yes  |      | Yes  |
+|                | Cloud Shadows              | Beta       | Yes  | Beta | Yes  |
 |                | Skylighting                | No         | Yes  | No   |      |
 | Terrain        | Terrain Parallax           | Yes        | Yes  | Yes  | No   |
-|                | Terrain Blending           | WIP        | Yes  | WIP  | No   |
+|                | Terrain Blending           | Beta       | Yes  | Beta | No   |
 | Actors         | Skin Specular              | WIP        | Yes  |      | Yes  |
 |                | Subsurface Scattering      | Yes        | Yes  | Yes  | Yes  |
 | Objects        | Object Parallax            | Yes        | Yes  | Yes  | Yes  |
-|                | Physically Based Rendering | Beta       | No   |      | No   |
+|                | Physically Based Rendering | Beta       | No   | Beta | No   |
 |                | Dynamic Cubemaps           | Yes        | Yes  | Yes  | Yes  |
 | Screen effects | Depth of Field             | No         | Yes  |      |      |
 |                | Bloom                      | Yes (VHDR) | Yes  | Yes  | Yes  |
 |                | HDR                        | Yes (VHDR) | Yes  | Yes  | Yes  |
 |                | Adaptation                 | Yes (VHDR) | Yes  | Yes  | Yes  |
-| Performance    | Upscaling Technologies     | Compatible | Beta | Yes  | Yes  |
+| Performance    | Upscaling Technologies     | Beta       | No*  | WIP  | No*  |
+|                | Framegen (DLSS)            | Beta       | No   | No   | No   |
 |                | Variable rate shading /FFR | WIP        | No   | WIP  | No   |
-|                | Framegen (DLSS)            | WIP        | No   | No   | No   |
 
+* can be achieved via 3rd party mod
 
 
 A graph of potential future features, no gaurantee:

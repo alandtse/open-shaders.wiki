@@ -133,9 +133,9 @@ Report the issue including the logs and steps to reproduce via <a href='https://
 
 ## CommunityShaders.json is created blank / starting the game results in a freeze</summary>
 <p>
+
 1. Delete CommunityShaders.json and CommunityShadersUser.json. You can ususally find it in your Overwrite folder under SKSE/Plugins. See <a href='https://imgur.com/a/MOGhDmH'>here</a> how to access your Overwrite folder in MO2. Start the game again and check that CommunityShaders.json is created with some content (not blank / not 0kb size).<br>
 1. If this does not help, and you are using <a href='https://www.nexusmods.com/skyrimspecialedition/mods/18860'>PrivateProfileRedirector</a> make sure that it is updated to the latest version. Version 0.5.x or lower is known to cause this issue. Please update to version 0.6.x or higher.
-
 </p>
 </details>
 

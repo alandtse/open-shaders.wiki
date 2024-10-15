@@ -117,13 +117,25 @@ You are also also free to mention your idea within <a href='https://discord.com/
   <p>
 
 1. Check that the version you are using is supported. Test versions are only supported with 1.5.97<br>
-1. Make sure you deleted shadercache and disk cache (in CS menu) and let it regenerate newly<br>
-1. Make sure that all Shaders are of the same version. You cannot mix parts of different CS versions<br>
+1. See here to validate that configuration files are generated correctly<br>
+1. Delete Shadercache and disk cache as described here to regenerate<br>
+1. Make sure that all parts of Community Shaders are of the same version. Read <a href='https://www.nexusmods.com/skyrimspecialedition/mods/86492'>Community Shaders Nexus page</a> to see which mods are part of Community Shaders. You cannot mix parts of different CS versions<br>
 1. Check that the error is really coming from CS. Disable CS and check if the issue is gone.<br>
 1. Make sure that the issue is reproducible and note down how it can be reproduced.<br>
 1. Check that Shaders are loaded without issues when starting Skyrim. Otherwise, please save the CS log file.<br>
 1. If your game crashes, make sure that you use <a href='https://www.nexusmods.com/skyrimspecialedition/mods/59818'>Crash Logger</a>. Do not use Trainwreck. Save your crashlog. 
-Report the issue including the logs and steps to reproduce via <a href'https://discord.com/channels/1080142797870485606/1082470370902294600'>User Help</a> channel on discord
+Report the issue including the logs and steps to reproduce via <a href='https://discord.com/channels/1080142797870485606/1082470370902294600'>User Help</a> channel on discord
+</p>
+</details>
+
+<details>
+  <summary>
+
+## CommunityShaders.json is created blank / starting the game results in a freeze</summary>
+<p>
+1. Delete CommunityShaders.json and CommunityShadersUser.json. You can ususally find it in your Overwrite folder under SKSE/Plugins. See <a href='https://imgur.com/a/MOGhDmH'>here</a> how to access your Overwrite folder in MO2. Start the game again and check that CommunityShaders.json is created with some content (not blank / not 0kb size).<br>
+1. If this does not help, and you are using <a href='https://www.nexusmods.com/skyrimspecialedition/mods/18860'>PrivateProfileRedirector</a> make sure that it is updated to the latest version. Version 0.5.x or lower is known to cause this issue. Please update to version 0.6.x or higher.
+
 </p>
 </details>
 
@@ -193,17 +205,18 @@ Make sure you have installed SSE Engine Fixes
 <details>
   <summary>
 
-## I get strange bright lights / glowing smoke and I am using <a href='https://www.nexusmods.com/skyrimspecialedition/mods/103219'>Extra Particle Lights Pack</a></summary>
+## Strange bright lights / glowing smoke using <a href='https://www.nexusmods.com/skyrimspecialedition/mods/103219'>Extra Particle Lights Pack</a></summary>
   <p>Delete smokeparticle01.ini from Extra Particle Lights Pack</p>
 </details>
 
 <details>
   <summary>
 
-## I have activated CS, but the effects do not come in effect / the shadercache is not being generated</summary>
-  <p>For beta versions of CS the version numbering does not change. So CS cannot really see when it needs to update the shadercache. 
-If you are unsure whether a new shadercache has been created open your 'overwrite' folder in MO2. There should be a folder Shadercache with subdirectories and many .pso/.vso files in there.
-To generate a new shadercache open the CS in-game menu by pressing the end key and chose 'Clear disk cache'. Then restart the game.</p>
+## The shadercache is not being generated / CS does not come in effect</summary>
+  <p>For beta versions of CS the version numbering does not change. So CS cannot really see when it needs to update the shadercache. Usually deleting the shadercache is sufficient (step 2), but if you want to be on the safe side, also clean disk cache
+There are two options to regenerate the shadercache:
+1. To regenerate disk cache you can open the CS in-game menu by pressing the end key and chose 'Clear disk cache'.</p>
+1. To regenerate the shadercache open your 'overwrite' folder in MO2 as shown <a href='https://imgur.com/a/MOGhDmH'>here</a>. There should be a folder Shadercache with many subdirectories and .pso/.vso files in there. To let it regenerate with the next game start, simply delete the complete Shadercache folder.
 </details>
 
 <details>

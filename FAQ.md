@@ -113,12 +113,12 @@ You are also also free to mention your idea within <a href='https://discord.com/
 <details>
   <summary>
 
-## I get a strange/broken effect with CS!</summary>
+## There are strange/broken effect with CS!</summary>
   <p>
 
 1. Check that the version you are using is supported. Test versions are only supported with 1.5.97<br>
-1. See here to validate that configuration files are generated correctly<br>
-1. Delete Shadercache and disk cache as described here to regenerate<br>
+1. See <a href='https://github.com/doodlum/skyrim-community-shaders/wiki/FAQ#communityshadersjson-is-created-blank--starting-the-game-results-in-a-freeze'>here</a> to validate that configuration files are generated correctly<br>
+1. Delete Shadercache and disk cache as described <a href='https://github.com/doodlum/skyrim-community-shaders/wiki/FAQ#communityshadersjson-is-created-blank--starting-the-game-results-in-a-freeze'>here</a> to regenerate<br>
 1. Make sure that all parts of Community Shaders are of the same version. Read <a href='https://www.nexusmods.com/skyrimspecialedition/mods/86492'>Community Shaders Nexus page</a> to see which mods are part of Community Shaders. You cannot mix parts of different CS versions<br>
 1. Check that the error is really coming from CS. Disable CS and check if the issue is gone.<br>
 1. Make sure that the issue is reproducible and note down how it can be reproduced.<br>
@@ -160,7 +160,7 @@ You most likely combined incompatible versions of CS and its features, or the sh
 <details>
   <summary>
 
-## How can I fix if the eyes of some NPC look strange?
+## How to fix if the eyes of some NPC look strange?
 </summary>
   <p>You have two options to fix this:<br>
 - Either hide eyecubemap.dds from 'Dynamic Cubemaps - Metal'<br>- Get a mod like <a href='https://www.nexusmods.com/skyrimspecialedition/mods/21833'>Subtle eye cubmap</a> and overwrite 'Dynamic Cubemaps - Metal'</p>
@@ -169,7 +169,7 @@ You most likely combined incompatible versions of CS and its features, or the sh
 <details>
   <summary>
 
-## My terrain does not look parallaxed!
+## Terrain does not look parallaxed!
 </summary>
   <p>
 
@@ -183,14 +183,14 @@ You most likely combined incompatible versions of CS and its features, or the sh
 <details>
   <summary>
 
-## My parallaxed texture keeps enabling/disabling causing flickering!</summary>
+## Parallaxed textures keeps enabling/disabling causing flickering!</summary>
   <p>
 
 Make sure you have installed SSE Engine Fixes
   <details>
     <summary>
 
-## SSE Engine Fixes crashes my game!</summary>
+## SSE Engine Fixes crashes the game!</summary>
     <p>
 
 1. Install (Part 1) SSE Engine Fixes
@@ -214,9 +214,10 @@ Make sure you have installed SSE Engine Fixes
 
 ## The shadercache is not being generated / CS does not come in effect</summary>
   <p>For beta versions of CS the version numbering does not change. So CS cannot really see when it needs to update the shadercache. Usually deleting the shadercache is sufficient (step 2), but if you want to be on the safe side, also clean disk cache
-There are two options to regenerate the shadercache:
-1. To regenerate disk cache you can open the CS in-game menu by pressing the end key and chose 'Clear disk cache'.</p>
+There are two options to regenerate the shadercache:<br>
+1. To regenerate disk cache you can open the CS in-game menu by pressing the end key and chose 'Clear disk cache'.<br>
 1. To regenerate the shadercache open your 'overwrite' folder in MO2 as shown <a href='https://imgur.com/a/MOGhDmH'>here</a>. There should be a folder Shadercache with many subdirectories and .pso/.vso files in there. To let it regenerate with the next game start, simply delete the complete Shadercache folder.
+</p>
 </details>
 
 <details>

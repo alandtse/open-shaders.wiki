@@ -82,7 +82,10 @@ To ensure addresses don't move, disable ASLR. This can be done with [CFF Explore
 ### Renderdoc
 [Renderdoc](https://renderdoc.org/) can be used to debug shaders. 
 
-1. Disable [Skyrim Upscaler](https://www.nexusmods.com/skyrimspecialedition/mods/80343) and reshade. They are not compatible.
+1. Disable incompatible features: 
+   1. [Skyrim Upscaler](https://www.nexusmods.com/skyrimspecialedition/mods/80343) 
+   2. reshade 
+   3. Frame Generation - Advanced -> Disable At Boot
 2. **Optional** Enable [Global Hooking](https://renderdoc.org/docs/window/capture_attach.html#global-process-hook). Make sure to `Enable Global Hook` which will grey out all settings. This also will prevent closing renderdoc until you disable the setting.
 3. Set up `Launch Application` so it will find the skse.exe (or Skyrim.exe if global hooking) when it launches. 
 

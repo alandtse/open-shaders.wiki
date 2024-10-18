@@ -31,7 +31,7 @@ Please ensure you match this to avoid compilation errors.
 |                | Volumetric Rays            | Beta       | Yes  | Beta | Yes  |
 |                | Procedural Sun             | WIP        | Yes  |      | Yes  |
 |                | Cloud Shadows              | Beta       | Yes  | Beta | Yes  |
-|                | Skylighting                | No         | Yes  | No   |      |
+|                | Skylighting                | No         | Yes  | Beta |      |
 | Terrain        | Terrain Parallax           | Yes        | Yes  | Yes  | No   |
 |                | Terrain Blending           | Beta       | Yes  | Beta | No   |
 | Actors         | Skin Specular              | WIP        | Yes  |      | Yes  |
@@ -39,7 +39,7 @@ Please ensure you match this to avoid compilation errors.
 | Objects        | Object Parallax            | Yes        | Yes  | Yes  | Yes  |
 |                | Physically Based Rendering | Beta       | No   | Beta | No   |
 |                | Dynamic Cubemaps           | Yes        | Yes  | Yes  | Yes  |
-| Screen effects | Depth of Field             | No         | Yes  |      |      |
+| Screen effects | Depth of Field             | No         | Yes  | n.a. | n.a. |
 |                | Bloom                      | Yes        | Yes  | Yes  | Yes  |
 |                | HDR                        | Yes        | Yes  | Yes  | Yes  |
 |                | Adaptation                 | Yes        | Yes  | Yes  | Yes  |

@@ -99,6 +99,10 @@ To ensure addresses don't move, disable ASLR. This can be done with [CFF Explore
 
 ![image](https://github.com/doodlum/skyrim-community-shaders/assets/7086117/afc3c2c4-9bce-4dfb-8f24-e683369cd971)
 
+6. Enable `Advanced` -> `Extended Frame Annotations` to help populate info in the rendering process.
+
+![image](https://github.com/user-attachments/assets/43293e36-31e0-4cbd-a027-be51412f9452)
+
 6. Clear Shader Cache and Disk Cache. This is necessary to save debug information in the shaders to access named buffers/hlsl in renderdoc.
 
 7. In game, press `F12` to capture the scene.

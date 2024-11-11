@@ -227,3 +227,11 @@ There are two options to regenerate the shadercache:<br>
   <p>Make sure that you have disabled Dynamic resolution in your Skyrim.ini [Display] section. It should be bEnableAutoDynamicResolution=0<br>
 For nVidia users also make sure that in nVidia control panel the option 'Antialiasing - transparency' is set to off</p>
 </details>
+
+
+<details>
+  <summary>
+
+## Tree LoD looks is too dark and looks strange</summary>
+  <p>Earlier versions of CS had a special feature for tree LoD lighting which used "complex" texture with diffuse textures in the upper half and normal map texturs in the lower half. Therefore, it was suggested to activate this in Dyndolod. With the unified shader model, this is not required anymore. Hence if you have changed it earlier, make sure that your Dyndolod_SSE.ini has the configuration value set like this: TreeLODComplexAtlas=0</p>
+</details>

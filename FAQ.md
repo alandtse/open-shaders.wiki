@@ -116,7 +116,7 @@ You are also also free to mention your idea within <a href='https://discord.com/
 ## There are strange/broken effect with CS!</summary>
   <p>
 
-1. Check that the version you are using is supported. Test versions are only supported with 1.5.97<br>
+1. Check that the version you are using is supported. Test versions are supported with 1.5.97, unless explicitely stated otherwise<br>
 1. See <a href='https://github.com/doodlum/skyrim-community-shaders/wiki/FAQ#communityshadersjson-is-created-blank--starting-the-game-results-in-a-freeze'>here</a> to validate that configuration files are generated correctly<br>
 1. Delete Shadercache and disk cache as described <a href='https://github.com/doodlum/skyrim-community-shaders/wiki/FAQ#communityshadersjson-is-created-blank--starting-the-game-results-in-a-freeze'>here</a> to regenerate<br>
 1. Make sure that all parts of Community Shaders are of the same version. Read <a href='https://www.nexusmods.com/skyrimspecialedition/mods/86492'>Community Shaders Nexus page</a> to see which mods are part of Community Shaders. You cannot mix parts of different CS versions<br>

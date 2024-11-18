@@ -71,6 +71,7 @@ To debug CS you will need to be able to debug both the cpp dll and the hlsl shad
 ## Remove DRM
 1. Save a copy of the original exe so you can replace it. 
 2. Use [Steamless](https://github.com/atom0s/Steamless) to strip the SteamDRM from the Skyrim.exe. This is required for a debugger to attach.
+> Make sure to check `Keep Bind Section` in steamless, game will not boot without it.
 
 ## Disable ASLR
 To ensure addresses don't move, disable ASLR. This can be done with [CFF Explorer](https://ntcore.com/?page_id=388). `Optional Header` -> `DLL Characteristics` -> `DLL can move`. Disable this.

@@ -17,7 +17,7 @@ Please ensure you match this to avoid compilation errors.
 |                | Screen Space Reflections   | Yes        | Yes  | Yes  | No   |
 | Lights         | Particle Lights            | Yes        | Yes  | Yes  | Yes  |
 |                | Light Limit Fix            | Yes        | No   | Yes  | No   |
-|                | Indirect Lighting / SSGI   | Beta       | Yes  | Beta |      |
+|                | Indirect Lighting / SSGI   | Yes       | Yes  | Beta |      |
 |                | Tree LoD Lighting          | Yes        | No   | Yes  | No   |
 | Shadows        | Normalmap Shadows          | No         | Yes  | No   | Yes  |
 |                | Screen-Space Shadows       | Yes        | Yes  | Yes  | Yes  |

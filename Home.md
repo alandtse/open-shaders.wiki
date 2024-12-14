@@ -17,12 +17,12 @@ Please ensure you match this to avoid compilation errors.
 |                | Screen Space Reflections   | Yes        | Yes  | Yes  | No   |
 | Lights         | Particle Lights            | Yes        | Yes  | Yes  | Yes  |
 |                | Light Limit Fix            | Yes        | No   | Yes  | No   |
-|                | Indirect Lighting / SSGI   | Yes       | Yes  | Beta |      |
+|                | Indirect Lighting / SSGI   | Yes       | Yes  | Yes |      |
 |                | Tree LoD Lighting          | Yes        | No   | Yes  | No   |
 | Shadows        | Normalmap Shadows          | No         | Yes  | No   | Yes  |
 |                | Screen-Space Shadows       | Yes        | Yes  | Yes  | Yes  |
 |                | Distant Shadows            | Yes        | Yes  |      | Yes  |
-|                | Ambient Occlusion          | Yes       | Yes  | Beta | Yes  |
+|                | Ambient Occlusion          | Yes       | Yes  | Yes | Yes  |
 | Rain           | Wet Surfaces               | Yes        | Yes  | Yes  | Yes  |
 |                | Puddles                    | Yes        | No   | Yes  | No   |
 |                | Dynamic rain drops         | WIP        | No   | Yes  | No   |
@@ -37,7 +37,7 @@ Please ensure you match this to avoid compilation errors.
 | Actors         | Skin Specular              | WIP        | Yes  |      | Yes  |
 |                | Subsurface Scattering      | Yes        | Yes  | Yes  | Yes  |
 | Objects        | Object Parallax            | Yes        | Yes  | Yes  | Yes  |
-|                | Physically Based Rendering | Beta       | No   | Yes  | No   |
+|                | Physically Based Rendering | Yes       | No   | Yes  | No   |
 |                | Dynamic Cubemaps           | Yes        | Yes  | Yes  | Yes  |
 | Screen effects | Depth of Field             | No         | Yes  | n.a. | n.a. |
 |                | Bloom                      | Yes        | Yes  | Yes  | Yes  |

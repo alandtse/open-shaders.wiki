@@ -22,7 +22,7 @@ Please ensure you match this to avoid compilation errors.
 | Shadows        | Normalmap Shadows          | No         | Yes  | No   | Yes  |
 |                | Screen-Space Shadows       | Yes        | Yes  | Yes  | Yes  |
 |                | Distant Shadows            | Yes        | Yes  |      | Yes  |
-|                | Ambient Occlusion          | Beta       | Yes  | Beta | Yes  |
+|                | Ambient Occlusion          | Yes       | Yes  | Beta | Yes  |
 | Rain           | Wet Surfaces               | Yes        | Yes  | Yes  | Yes  |
 |                | Puddles                    | Yes        | No   | Yes  | No   |
 |                | Dynamic rain drops         | WIP        | No   | Yes  | No   |

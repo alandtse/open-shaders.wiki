@@ -34,6 +34,7 @@ Please ensure you match this to avoid compilation errors.
 |                | Skylighting                | No         | Yes  | Beta |      |
 | Terrain        | Terrain Parallax           | Yes        | Yes  | Yes  | No   |
 |                | Terrain Blending           | Beta       | Yes  | Yes  | No   |
+| Terrain        | Terrain Shadows            | Yes        | Yes  | Yes  | No   |
 | Actors         | Skin Specular              | WIP        | Yes  |      | Yes  |
 |                | Subsurface Scattering      | Yes        | Yes  | Yes  | Yes  |
 | Objects        | Object Parallax            | Yes        | Yes  | Yes  | Yes  |

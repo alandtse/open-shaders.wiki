@@ -1,0 +1,11 @@
+This page aims to intuitively explain how shading works in vanilla Skyrim, what Complex Material adds, and their differences to PBR. It includes the basics of how the light that hits objects is calculated, how textures control the look of objects, and shortly about the meshes' role in this. I will try to keep it as approachable as possible, applicable outside Skyrim where relevant, and include references for further reading. All of this will be informal and dumbed down, to get a deeper understanding I recommend [pbr-book.org](https://pbr-book.org/) and [ Advanced Global Illumination ](https://www.taylorfrancis.com/books/mono/10.1201/9781315365473/advanced-global-illumination-philip-dutre-philippe-bekaert-kavita-bala).
+
+## General introduction
+
+As a very simplified model of lighting, light can be considered to be made up of rays that travel in straight paths at infinite speed. To simplify further, light can be divided into direct and indirect. Direct light hits a surface right after being emitted; this can also be called local illumination. Indirect light, also bounce light or global illumination, is light that arrives at the surface after bouncing around the scene. 
+
+**Direct light** is simple: we can determine if a surface is lit based on the angle between the surface and the light ray and the distance from the light source. The surface can also be occluded by another object - in Skyrim, some lights render shadow maps to be able to check if a surface is in shadow.
+
+**Indirect light** is harder, and Skyrim uses an extremely simple way to approximate it. An **ambient **color is used as a replacement for any light bouncing around in the scene. In some cases Skyrim uses six colors, one for each axis (i.e. one applied to each side of a cube). These colors are set by artists and have no real connection to what is actually in the scene. **Ambient occlusion** 'occludes' or 'shadows' the ambient light, and is a way to make indirect lighting more believable. Skyrim includes SSAO, which darkens edges and corners to approximate less light getting into those places. ENB and Community Shaders have more advanced ways to improve indirect lighting.
+
+TBD

@@ -14,19 +14,15 @@ For a very simplified model of lighting, light can be considered to be made up o
 
 Colors and our perception of them is extremely complicated ([just look at this article series](https://www.handprint.com/HP/WCL/color1.html)). There are [many](https://en.wikipedia.org/wiki/List_of_color_spaces_and_their_uses) color spaces (representations of color) used for various purposes. For now, let's ignore everything except one thing - sRGB or linear space ([detailed introduction](https://blog.johnnovak.net/2016/09/21/what-every-coder-should-know-about-gamma/)). 
 
-![gamma-ramp32](https://github.com/user-attachments/assets/a978a35c-2d34-4c97-812a-1cf36aa8259c)([source](https://blog.johnnovak.net/2016/09/21/what-every-coder-should-know-about-gamma/))
-
 sRGB:
 * Represents how we see color - 2x higher value looks 2x brighter
 * Doing math with it doesn't make much sense
-
-![linear-ramp32](https://github.com/user-attachments/assets/68dcb13c-ddb2-4ba4-bcce-5e0efec14f4e)([source](https://blog.johnnovak.net/2016/09/21/what-every-coder-should-know-about-gamma/))
 
 Linear:
 * Represents how light intensity works - 2x higher value is (but does not look) 2x more intense
 * Math works correctly 
 
-To see color correctly, it needs to be in sRGB, to do calculations correctly, it needs to be in linear. Converting between them is simple but might have been more expensive on old hardware.
+To see color correctly, it needs to be in sRGB, to do calculations correctly, it needs to be in linear. Converting between them is simple but might have been more expensive on old hardware. If you ever see a texture that is really dark and saturated or very bright and desaturated, it might be in the wrong space.
 
 ## Shortly about texture channels and dds format
 

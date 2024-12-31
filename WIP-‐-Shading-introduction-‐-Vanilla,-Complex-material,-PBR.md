@@ -4,11 +4,21 @@ This page aims to intuitively explain how shading works in vanilla Skyrim, what 
 
 For a very simplified model of lighting, light can be considered to be made up of rays that travel in straight paths at infinite speed. To simplify further, light can be divided into direct and indirect. Direct light hits a surface right after being emitted; this can also be called local illumination. Indirect light, also bounce light or global illumination, is light that arrives at the surface after bouncing around the scene. 
 
-![path8077](https://github.com/user-attachments/assets/caa98530-21e4-4e1d-a2a8-a98c3312661b)
+![{CE09ABB1-E4FA-4D3F-B011-02AA20DF03F0}](https://github.com/user-attachments/assets/75251ed6-23b3-4e08-952b-74e2fe445c21)([source](https://www.scratchapixel.com/lessons/3d-basic-rendering/global-illumination-path-tracing/introduction-global-illumination-path-tracing.html?url=3d-basic-rendering/global-illumination-path-tracing/introduction-global-illumination-path-tracing))
 
 **Direct light** is simple: we can determine if a surface is lit based on the angle between the surface and the light ray and the distance from the light source. The surface can also be occluded by another object - in Skyrim, some lights render shadow maps to be able to check if a surface is in shadow.
 
 **Indirect light** is harder, and Skyrim uses an extremely simple way to approximate it. An **ambient** color is used as a replacement for any light bouncing around in the scene. In some cases Skyrim uses six colors, one for each axis (i.e. one applied to each side of a cube). These colors are set by artists and have no real connection to what is actually in the scene. **Ambient occlusion** 'occludes' or 'shadows' the ambient light, and is a way to make indirect lighting more believable. Skyrim includes SSAO, which darkens edges and corners to approximate less light getting into those places. ENB and Community Shaders have more advanced ways to improve indirect lighting.
+
+There are three important terms describing how a light can bounce from a surface:
+* **Diffuse**: the ray bounces in a random direction, the surface looks the same no matter where you look from
+* **Glossy**: the ray tends to bounce closer to the mirror-like direction
+* **Specular**: the ray bounces exactly at the same angle mirrored by the normal vector (it's basically a mirror)
+
+![image](https://github.com/user-attachments/assets/1ff817dc-286d-4809-adff-0ef65116085c)([source](https://huaban.com/pins/379210042))
+![{16A3135D-992C-4395-989B-29C750884B7B}](https://github.com/user-attachments/assets/502fc02a-0fab-4a35-a850-e0b9d9a65b0c)([source](https://www.researchgate.net/publication/334192166_Spatial_Altimetry_GNSS_Reflectometry_and_Marine_Surcotes))
+
+Diffuse and specular reflection are the opposite extremes. Real materials have a mix of both, probably no material is perfectly diffuse or specular.
 
 ## Shortly about color spaces
 

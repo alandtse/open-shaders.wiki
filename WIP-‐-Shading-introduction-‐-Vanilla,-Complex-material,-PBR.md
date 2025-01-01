@@ -54,4 +54,14 @@ A general explanation of properties that can describe a material follows. They d
 * **Ambient Occlusion**: Determines how much ambient light hits the surface. Darker AO = less ambient light. Used to cheaply approximate indirect light.
 * **Normal map**: Determines which direction the surface is pointing in. Adds the impression of geometry detail on a flat surface. 
 * **Environmental mask:** Determines how much the environment is reflected. In Skyrim used together with a cubemap representing the environment.
-TBD
+
+## Vanilla Skyrim Lighting
+
+The following information is based on shader code in Community Shaders, which was reverse engineered from Skyrim. The relevant sections: [specular calculation](https://github.com/doodlum/skyrim-community-shaders/blob/5a530ba2bd10d6dc22b476244b9e162ec93c3ca3/package/Shaders/Lighting.hlsl#L625), [directional diffuse](https://github.com/doodlum/skyrim-community-shaders/blob/5a530ba2bd10d6dc22b476244b9e162ec93c3ca3/package/Shaders/Lighting.hlsl#L1237C9-L1237C25), [other lights](https://github.com/doodlum/skyrim-community-shaders/blob/5a530ba2bd10d6dc22b476244b9e162ec93c3ca3/package/Shaders/Lighting.hlsl#L1300C11-L1300C29).
+
+In short, Skyrim seems to use the [Blinn–Phong shading model](https://en.wikipedia.org/wiki/Blinn%E2%80%93Phong_reflection_model). 
+
+The diffuse component is calculated by multiplying the light color, the cosine between the light and normal directions, and the light intensity. 
+
+
+

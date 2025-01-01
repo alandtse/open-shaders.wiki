@@ -67,3 +67,10 @@ The diffuse component is calculated by multiplying the light color, the cosine b
 
 The specular component is calculated by taking the cosine of the half and normal vectors to the power of shininess (glossiness).
 
+TODO show the textures and result?
+
+To me, there are three main weaknesses in Skyrim that make vanilla shading not ideal for the future:
+
+1. Energy, fresnel
+2. srgb
+3. Mesh

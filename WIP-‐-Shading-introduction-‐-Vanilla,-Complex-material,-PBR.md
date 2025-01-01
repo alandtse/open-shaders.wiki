@@ -48,10 +48,10 @@ A general explanation of properties that can describe a material follows. They d
 * **Diffuse map**: Sometimes used interchangeably with Albedo, but usually has static lighting applied to it. This includes baked ambient occlusion or specular highlights. 
 * **Specular color**: The tint of specular reflections on the object. Metals have colored reflections, while nonmetallic reflections retain the original colors.
 * **Specular level**: The amount of light in a specular reflection. Closely related to index of refraction (IOR). Most opaque materials have similar specular levels. Materials that differ are for example: water, snow, ice, various gemstones.
-* **Roughness**:
+* **Roughness**: How rough the material is from fully specular to fully diffuse. Rougher = the specular highlight is more spread out. The amount of light reflected stays the same.
 * **Glossiness**: The opposite of roughness. Can be rarely called 'specular power' not as in how powerful the specular is, but mathematically as in value^power - in this definition the higher power makes the specular highlight more concentrated, which is consistent with glossiness.
-* **Metallic**:
-* **Ambient Occlusion**:
+* **Metallic**: Controls whether the material behaves like a metal. Metals' specular reflections are tinted and they have no diffuse color. In setups using this map, the Albedo serves as diffuse color for nonmetals and specular color for metals.
+* **Ambient Occlusion**: Determines how much ambient light hits the surface. Darker AO = less ambient light. Used to cheaply approximate indirect light.
 * **Normal map**: Determines which direction the surface is pointing in. Adds the impression of geometry detail on a flat surface. 
-* **Environmental mask:**
+* **Environmental mask:** Determines how much the environment is reflected. In Skyrim used together with a cubemap representing the environment.
 TBD

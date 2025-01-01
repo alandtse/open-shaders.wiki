@@ -46,7 +46,7 @@ There is no real difference between the channels and sometimes it is convenient 
 
 A general explanation of properties that can describe a material follows. They don't all work together, some are alternatives to each other or only make sense with certain shading models. The properties can be of a single value describing the whole surface, or a texture where the values differ per pixel. Some of these properties usually have an associated multiplier to give more control to the artist. [Some related math and nice pictures.](https://blog.selfshadow.com/publications/s2015-shading-course/hoffman/s2015_pbs_physics_math_slides.pdf)
 
-* [**Albedo/Base color**](https://www.a23d.co/blog/difference-between-albedo-and-diffuse-map/): The proportion of light reflected by an object. Basically determines how bright the object is and it's color in white light. 
+* [**Albedo/Base color**](https://www.a23d.co/blog/difference-between-albedo-and-diffuse-map/): The proportion of light reflected by an object. Basically determines how bright the object is and its color in neutral light. 
 * **Diffuse map**: Sometimes used interchangeably with Albedo, but usually has static lighting applied to it. This includes baked ambient occlusion or specular highlights. 
 * **Specular color**: The tint of specular reflections on the object. Metals have colored reflections, while nonmetallic reflections retain the original colors.
 * **Specular level**: The amount of light a specular reflection gives. Closely related to index of refraction (IOR). Most opaque materials have similar specular levels. Materials that differ are for example: water, snow, ice, various gemstones.

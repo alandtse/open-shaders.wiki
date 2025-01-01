@@ -42,7 +42,7 @@ There is no real difference between the channels and sometimes it is convenient 
 
 ## Material properties used in shading
 
-A general explanation of properties that can describe a material follows. They don't all work together, some are alternatives to each other or only make sense for certain materials. The properties can be of a single value describing the whole surface, or a texture where the values differ per pixel. Some of these properties usually have an associated multiplier to give more control to the artist. [Some related math and nice pictures.](https://blog.selfshadow.com/publications/s2015-shading-course/hoffman/s2015_pbs_physics_math_slides.pdf)
+A general explanation of properties that can describe a material follows. They don't all work together, some are alternatives to each other or only make sense with certain shading models. The properties can be of a single value describing the whole surface, or a texture where the values differ per pixel. Some of these properties usually have an associated multiplier to give more control to the artist. [Some related math and nice pictures.](https://blog.selfshadow.com/publications/s2015-shading-course/hoffman/s2015_pbs_physics_math_slides.pdf)
 
 * [**Albedo/Base color**](https://www.a23d.co/blog/difference-between-albedo-and-diffuse-map/): The proportion of light reflected by an object. Basically determines how bright the object is and it's color in white light. 
 * **Diffuse map**: Sometimes used interchangeably with Albedo, but usually has static lighting applied to it. This includes baked ambient occlusion or specular highlights. 
@@ -59,7 +59,9 @@ A general explanation of properties that can describe a material follows. They d
 
 The following information is based on shader code in Community Shaders, which was reverse engineered from Skyrim. The relevant sections: [specular calculation](https://github.com/doodlum/skyrim-community-shaders/blob/5a530ba2bd10d6dc22b476244b9e162ec93c3ca3/package/Shaders/Lighting.hlsl#L625), [directional diffuse](https://github.com/doodlum/skyrim-community-shaders/blob/5a530ba2bd10d6dc22b476244b9e162ec93c3ca3/package/Shaders/Lighting.hlsl#L1237C9-L1237C25), [other lights](https://github.com/doodlum/skyrim-community-shaders/blob/5a530ba2bd10d6dc22b476244b9e162ec93c3ca3/package/Shaders/Lighting.hlsl#L1300C11-L1300C29).
 
-In short, Skyrim seems to use the [Blinn–Phong shading model](https://en.wikipedia.org/wiki/Blinn%E2%80%93Phong_reflection_model). 
+![400px-Blinn_phong_comparison](https://github.com/user-attachments/assets/696f9718-7205-4cc9-a1df-7281eb6f8db8)([source](https://en.wikipedia.org/wiki/Blinn%E2%80%93Phong_reflection_model#/media/File:Blinn_phong_comparison.png))
+
+In short, Skyrim seems to use the [Blinn–Phong shading model](https://en.wikipedia.org/wiki/Blinn%E2%80%93Phong_reflection_model). It is a simple (by today's standards) model that calculates a diffuse and a specular contribution of a light. It is very performant for a model with specular highlights. But it does not have properties required for realistic lighting, the most important in this context being the conservation of energy, meaning there are situations where more light gets reflected than what arrives. Some comparisons with a more realistic model are included in [this paper by Blinn](https://dl.acm.org/doi/pdf/10.1145/563858.563893).
 
 The diffuse component is calculated by multiplying the light color, the cosine between the light and normal directions, and the light intensity. 
 

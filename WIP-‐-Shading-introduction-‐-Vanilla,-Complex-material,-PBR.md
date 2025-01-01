@@ -34,6 +34,8 @@ Linear:
 
 To see color correctly, it needs to be in sRGB, to do calculations correctly, it needs to be in linear. Converting between them is simple but might have been more expensive on old hardware. If you ever see a texture that is really dark and saturated or very bright and desaturated, it might be in the wrong space.
 
+As an aside: Color data are usually stored in sRGB because it is more efficient to store bits we actually see than those that are good for math. A dds texture being flagged as sRGB signifies that it stores color data, and the gpu automatically converts the color to linear when sampling. Conversely, a linear flagged textures signifies that the data is already linear and no conversion is done. These flags did not exist when the original Skyrim was being made.
+
 ## Shortly about texture channels
 
 Textures have up to 4 channels - RGBA (red, green, blue, alpha). Each channel can be interpreted as a grayscale image. Grayscale textures are usually saved as R or RGB where all channels have the same value. There can be some exotic combinations of channels, but in Skyrim modding you will see textures with R, RGB, or RGBA channels.
@@ -47,7 +49,7 @@ A general explanation of properties that can describe a material follows. They d
 * [**Albedo/Base color**](https://www.a23d.co/blog/difference-between-albedo-and-diffuse-map/): The proportion of light reflected by an object. Basically determines how bright the object is and it's color in white light. 
 * **Diffuse map**: Sometimes used interchangeably with Albedo, but usually has static lighting applied to it. This includes baked ambient occlusion or specular highlights. 
 * **Specular color**: The tint of specular reflections on the object. Metals have colored reflections, while nonmetallic reflections retain the original colors.
-* **Specular level**: The amount of light in a specular reflection. Closely related to index of refraction (IOR). Most opaque materials have similar specular levels. Materials that differ are for example: water, snow, ice, various gemstones.
+* **Specular level**: The amount of light a specular reflection gives. Closely related to index of refraction (IOR). Most opaque materials have similar specular levels. Materials that differ are for example: water, snow, ice, various gemstones.
 * **Roughness**: How rough the material is from fully specular to fully diffuse. Rougher = the specular highlight is more spread out. The amount of light reflected stays the same.
 * **Glossiness**: The opposite of roughness. Can be rarely called 'specular power' not as in how powerful the specular is, but mathematically as in value^power - in this definition the higher power makes the specular highlight more concentrated, which is consistent with glossiness. Also named **shininess** in some parts of Skyrim.
 * **Metallic**: Controls whether the material behaves like a metal. Metals' specular reflections are tinted and they have no diffuse color. In setups using this map, the Albedo serves as diffuse color for nonmetals and specular color for metals.
@@ -63,7 +65,7 @@ The following information is based on shader code in Community Shaders, which wa
 
 In short, Skyrim seems to use the [Blinn–Phong shading model](https://en.wikipedia.org/wiki/Blinn%E2%80%93Phong_reflection_model) which is an optimization of the Phong model. It is a simple (by today's standards) model that calculates a diffuse and a specular contribution of a light. It is very performant for a model with specular highlights. But it does not have properties required for realistic lighting, the most important in this context being the conservation of energy, meaning that some materials reflect more or less light than is coming in ([relevant article](https://www.rorydriscoll.com/2009/01/25/energy-conservation-in-games/)). Some comparisons with a more realistic model are included in [this paper by Blinn](https://dl.acm.org/doi/pdf/10.1145/563858.563893).
 
-Skyrim uses two textures for default shading (there are others for fancy effects). They are the diffuse and the normal map. In the alpha channel of the normal map is a specular map. Therefore Skyrim can do normal mapped materials with variable highlight intensity (but not highlight size). [In the nif (mesh file)](https://wiki.beyondskyrim.org/wiki/Arcane_University:NIF_Data_Format#Default_Shader), several values can be set for the whole mesh: glossiness, specular strength (intensity multiplier), and specular color.
+Skyrim uses two textures for default shading (there are others for fancy effects). They are the diffuse and the normal map. In the alpha channel of the normal map is a specular map. Therefore Skyrim can do normal mapped materials with variable highlight intensity (but not highlight size). [In the nif (mesh file)](https://wiki.beyondskyrim.org/wiki/Arcane_University:NIF_Data_Format#Default_Shader), several properties can be set for the whole mesh: glossiness, specular strength (intensity multiplier), and specular color.
 
 ![Untitled](https://github.com/user-attachments/assets/bff7aab7-18fa-49fd-ab3f-42158105da44)
 
@@ -73,6 +75,10 @@ The specular component is calculated by taking the cosine of the half and normal
 
 To me, there are three main weaknesses in Skyrim that make vanilla shading not ideal for the future:
 
-1. Energy, fresnel
-2. srgb
-3. Mesh
+1. Since the shading model is so simple, it doesn't do desirable effects we see in real life such as fresnel. Metals can only be faked using environment mapping. 
+2. All the math is done in sRGB, which is bad bad. Multiplying and adding up sRGB values is wrong, and all the colors in the process described are in sRGB in Skyrim. It is this way most likely for performance (to avoid conversion), and some mobile games still do this now. The diffuse textures are seemingly halfway between sRGB and linear space, but for all intents and purposes they are sRGB (the actual data; the dds is flagged as linear). This image from Unity shows the error that appears when calculating with sRGB values:
+
+![{E0A9E7F6-E07E-40DE-9416-487A06C1C073}](https://github.com/user-attachments/assets/d9f8ae26-fa72-4a0d-8630-1d46adf0f93d)
+![{C00A8CFE-3378-4FF3-8132-E4543F54D2A1}](https://github.com/user-attachments/assets/0568e45c-e945-4342-9dfa-d8a97852c8f6)([source](https://docs.unity3d.com/530/Documentation/Manual/LinearLighting.html))
+
+3. The properties stored in the nifs have weird scaling, and most people don't know about them. As a texture author, unless you set the glossiness and specular level in the nif, you have basically no control over how your texture looks. Nobody ships meshes with their textures unless the meshes are original, and shipping meshes also makes compatibility with mesh fixes and other mods much worse. But without that, you are at the mercy of the properties set in vanilla.

@@ -42,7 +42,7 @@ There is no real difference between the channels and sometimes it is convenient 
 
 ## Material properties used in shading
 
-A general explanation of properties that can describe a material follows. They don't all work together, some are alternatives to each other or only make sense for certain materials. The properties can be of a single value describing the whole surface, or a texture where the values differ per pixel. Some of these properties usually have an associated multiplier to give more control to the artist.
+A general explanation of properties that can describe a material follows. They don't all work together, some are alternatives to each other or only make sense for certain materials. The properties can be of a single value describing the whole surface, or a texture where the values differ per pixel. Some of these properties usually have an associated multiplier to give more control to the artist. [Some related math and nice pictures.](https://blog.selfshadow.com/publications/s2015-shading-course/hoffman/s2015_pbs_physics_math_slides.pdf)
 
 * [**Albedo/Base color**](https://www.a23d.co/blog/difference-between-albedo-and-diffuse-map/): The proportion of light reflected by an object. Basically determines how bright the object is and it's color in white light. 
 * **Diffuse map**: Sometimes used interchangeably with Albedo, but usually has static lighting applied to it. This includes baked ambient occlusion or specular highlights. 

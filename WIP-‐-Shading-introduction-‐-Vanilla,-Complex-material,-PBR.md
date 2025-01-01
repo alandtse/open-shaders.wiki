@@ -18,7 +18,7 @@ There are three important terms describing how a light can bounce from a surface
 ![image](https://github.com/user-attachments/assets/1ff817dc-286d-4809-adff-0ef65116085c)([source](https://huaban.com/pins/379210042))
 ![{16A3135D-992C-4395-989B-29C750884B7B}](https://github.com/user-attachments/assets/502fc02a-0fab-4a35-a850-e0b9d9a65b0c)([source](https://www.researchgate.net/publication/334192166_Spatial_Altimetry_GNSS_Reflectometry_and_Marine_Surcotes))
 
-Diffuse and specular reflection are the opposite extremes. Real materials have a mix of both, probably no material is perfectly diffuse or specular.
+Diffuse and specular reflection are the opposite extremes. Real materials are always somewhere in between. 
 
 ## Shortly about color spaces
 
@@ -40,6 +40,17 @@ Textures have up to 4 channels - RGBA (red, green, blue, alpha). Each channel ca
 
 There is no real difference between the channels and sometimes it is convenient to put unrelated data in each channel (channel packing). In normal images, the A channel is used for transparency, so image editors usually treat it differently from the other channels. 
 
-## Texture types used in shading
+## Material properties used in shading
+
+A general explanation of properties that can describe a material follows. They don't all work together, some are alternatives to each other or only make sense for certain materials. The properties can be of a single value describing the whole surface, or a texture where the values differ per pixel. Some of these properties usually have an associated multiplier to give more control to the artist.
+
+* Albedo/base color
+* Diffuse color
+* Specular color
+* Specular level
+* Roughness
+* Glossiness: The opposite of roughness. Can be rarely called 'specular power' not as in how powerful the specular is, but mathematically as in value^power - in this definition the higher power makes the specular highlight more concentrated, which is consistent with glossiness.
+* Metallic
+* Ambient Occlusion
 
 TBD

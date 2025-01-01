@@ -63,9 +63,9 @@ The following information is based on shader code in Community Shaders, which wa
 
 In short, Skyrim seems to use the [Blinn–Phong shading model](https://en.wikipedia.org/wiki/Blinn%E2%80%93Phong_reflection_model) which is an optimization of the Phong model. It is a simple (by today's standards) model that calculates a diffuse and a specular contribution of a light. It is very performant for a model with specular highlights. But it does not have properties required for realistic lighting, the most important in this context being the conservation of energy, meaning that some materials reflect more or less light than is coming in ([relevant article](https://www.rorydriscoll.com/2009/01/25/energy-conservation-in-games/)). Some comparisons with a more realistic model are included in [this paper by Blinn](https://dl.acm.org/doi/pdf/10.1145/563858.563893).
 
-The diffuse component is calculated by multiplying the light color, the cosine between the light and normal vectors, and the light intensity. This value should be divided by _pi_ which seems to have been "absorbed" into light intensity; you can read an article about that [here](https://seblagarde.wordpress.com/2012/01/08/pi-or-not-to-pi-in-game-lighting-equation/).
+The diffuse component is calculated by multiplying the light color, the cosine between the light and normal vectors, and the light intensity. This value should be divided by _pi_ which seems to have been "absorbed" into light intensity; you can read an article about that [here](https://seblagarde.wordpress.com/2012/01/08/pi-or-not-to-pi-in-game-lighting-equation/). Finally, the value is multiplied by the color from the diffuse texture.
 
-The specular component is calculated by taking the cosine of the half and normal vectors to the power of shininess (glossiness).
+The specular component is calculated by taking the cosine of the half and normal vectors to the power of shininess (glossiness). This is multiplied by the specular level from the texture (A channel in the normal map) and the multiplier set in the nif. Note that the specular level is named 'glossiness' in the shader, but it does not behave as glossiness.
 
 TODO show the textures and result?
 

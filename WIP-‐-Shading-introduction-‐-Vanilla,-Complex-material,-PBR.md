@@ -89,7 +89,7 @@ Regarding points 1. and 2., ENB does some effects that improve the situation, bu
 
 ## Parallax (very shortly)
 
-Parallax occlusion mapping simulates the height/displacement of the surface without needing actual geometry. The parallax effect shifts the texture coordinates based on view angle give a 3d effect, but does not otherwise contribute to the shading. As parallax only shifts the texture coordinates, it cannot extend outside the bounds of the actual geometry, but it can at be used to cast small shadows on the surface.
+Parallax occlusion mapping simulates the height/displacement of the surface without needing actual geometry. The parallax effect shifts the texture coordinates based on view angle give a 3d effect, but does not otherwise contribute to the shading. As parallax only shifts the texture coordinates, it cannot extend outside the bounds of the actual geometry, but it can at be used to cast small shadows on the same surface.
 
 Vanilla Skyrim does have parallax support, but the shader is broken and needs mods to work correctly. ENB (supposedly) distinguishes parallax from complex parallax, where the difference is in the visual quality of the algorithm. This is sometimes conflated with Complex (parallax) material, which also has the parallax effect, but without using the Skyrim Parallax shader type (which has some limitations). 
 

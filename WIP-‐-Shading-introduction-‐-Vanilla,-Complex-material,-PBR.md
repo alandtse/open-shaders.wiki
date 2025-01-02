@@ -75,7 +75,7 @@ The specular component is calculated by taking the cosine of the half and normal
 
 To me, there are three main weaknesses in Skyrim that make vanilla shading not ideal for the future:
 
-1. Since the shading model is so simple, it doesn't do desirable effects we see in real life such as fresnel. Metals can only be faked using environment mapping. 
+1. Since the shading model is so simple, it doesn't do desirable effects we see in real life such as [fresnel](https://en.wikipedia.org/wiki/Fresnel_equations). Metals can only be faked using environment mapping. 
 2. All the math is done in sRGB, which is bad bad. Multiplying and adding up sRGB values is wrong, and all the colors in the process described are in sRGB in Skyrim. It is this way most likely for performance (to avoid conversion), and some mobile games still do this now. The diffuse textures are seemingly halfway between sRGB and linear space, but for all intents and purposes they are sRGB (the actual data; the dds is flagged as linear). This image from Unity shows the error that appears when calculating with sRGB values:
 
 ![{E0A9E7F6-E07E-40DE-9416-487A06C1C073}](https://github.com/user-attachments/assets/d9f8ae26-fa72-4a0d-8630-1d46adf0f93d)

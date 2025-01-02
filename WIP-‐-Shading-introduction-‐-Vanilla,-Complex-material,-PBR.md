@@ -102,6 +102,7 @@ The cubemaps used are either a prerendered scene from Skyrim, or some abstract s
 ![400px-Envmap_example-3802379431](https://github.com/user-attachments/assets/be6426ef-6429-4c3e-85bc-4e3d47f518f9)([source](https://wiki.splashdamage.com/index.php/Environment_Maps))
 ![{15CE706A-B5FC-4C0B-BB71-E96434F79AE2}](https://github.com/user-attachments/assets/edd10e79-d3c5-46a2-be17-5a78d1ddef83)(vanilla chrome reflection)
 
+ENB and eventually Community Shaders added the option to use a dynamic cubemap, which is continuously updated using what's rendered with the player camera. In other words, there are no separate render passes, only what the player sees is present. Therefore the environment is not always captured fully or timely, but the effect is relatively cheap. Once again, one has to be careful applying dynamic cubemaps to objects, as the vanilla multipliers may be arbitrary (vanilla dwemer metals would reflect the environment 3x brighter).
 
 ## Complex Material
 

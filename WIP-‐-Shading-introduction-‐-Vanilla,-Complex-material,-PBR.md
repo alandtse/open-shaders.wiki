@@ -95,7 +95,13 @@ Vanilla Skyrim does have parallax support, but the shader is broken and needs mo
 
 ## Environment Mapping
 
-TBD
+Vanilla Skyrim supports environment mapping from a cubemap. It uses two special textures: the cubemap, and an environment mask. The cubemap texture contains an unwrapped cube (like old skyboxes) which contains the image that is 'reflected', while the mask determines how strong the reflection is. There is also a multiplier for cubemap intensity inside the nifs.
+
+The cubemaps used are either a prerendered scene from Skyrim, or some abstract shapes trying to replicate a colored specular or a more complicated effect such as the rainbow reflections on oil.  
+
+![400px-Envmap_example-3802379431](https://github.com/user-attachments/assets/be6426ef-6429-4c3e-85bc-4e3d47f518f9)([source](https://wiki.splashdamage.com/index.php/Environment_Maps))
+![{15CE706A-B5FC-4C0B-BB71-E96434F79AE2}](https://github.com/user-attachments/assets/edd10e79-d3c5-46a2-be17-5a78d1ddef83)(vanilla chrome reflection)
+
 
 ## Complex Material
 

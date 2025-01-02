@@ -34,6 +34,8 @@ Linear:
 
 To see color correctly, it needs to be in sRGB, to do calculations correctly, it needs to be in linear. Converting between them is simple but might have been more expensive on old hardware. If you ever see a texture that is really dark and saturated or very bright and desaturated, it might be in the wrong space.
 
+![srgb_gradients-4769029](https://github.com/user-attachments/assets/ed9a8aaa-c337-4a2c-b68c-07619d61ffe1)([source](https://www.opencascade.com/blog/occt-3d-viewer-becomes-srgb-aware/))
+
 As an aside: Color data are usually stored in sRGB because it is more efficient to store bits we actually see than those that are good for math. A dds texture being flagged as sRGB signifies that it stores color data, and the gpu automatically converts the color to linear when sampling. Conversely, a linear flagged textures signifies that the data is already linear and no conversion is done. These flags did not exist when the original Skyrim was being made.
 
 ## Shortly about texture channels

@@ -159,6 +159,23 @@ For comparison, if we block the corresponding Pixel shader, the coloring will be
 [2023-11-20 23:07:17.564] [debug] [74308] [ShaderCache.cpp:1243] Skipping blocked shader 12000005:Lighting:Pixel:WETNESS_EFFECTS LIGHT_LIMIT_FIX COMPLEX_PARALLAX_MATERIALS DYNAMIC_CUBEMAPS LODLANDNOISE LODLANDSCAPE MODELSPACENORMALS SHADOWSPLITCOUNT=3 VC  total: 1
 ```
 
+# Hotreload to quickly test builds
+Please note the hotreload works for changes to hlsl/hlsli files. Changes to cpp code require a restart of the game.
+
+## With manual clearing of shader cache
+1. Make sure 'Enable Async' is on
+2. Disable 'Enable Disk Cache' (Probably obsolete, but does not hurt)
+3. Change hlsl/hlsli
+4. Click 'Clear Shader Cache'
+5. The game should recompile shaders now
+
+## With automatic clearing of shader cache
+1. Make sure 'Enable Async' is on
+2. Disable 'Enable Disk Cache' (Probably obsolete, but does not hurt)
+3. Enable File Watcher, this will add a watcher for hlsl files in the root folder and automatically clear shader cache for changed files
+4. Change hlsl file in root
+5. The game should recompile shaders now
+
 # Resources
 * [HLSL Tutorial](http://rbwhitaker.wikidot.com/hlsl-tutorials)
 * [HLSL Development Cookbook](https://github.com/jjuiddong/HLSL-Development-Cookbook/tree/master)

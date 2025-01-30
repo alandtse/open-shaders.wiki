@@ -26,14 +26,14 @@ Please ensure you match this to avoid compilation errors.
 | Rain           | Wet Surfaces               | Yes        | Yes  | Yes  | Yes  |
 |                | Puddles                    | Yes        | No   | Yes  | No   |
 |                | Dynamic rain drops         | WIP        | No   | Yes  | No   |
-| Sky            | Sun Rays                   | Beta       | Yes  | Yes  | Yes  |
+| Sky            | Sun Rays                   | Yes       | Yes  | Yes  | Yes  |
 |                | Sun Glare                  | No         | Yes  |      | Yes  |
-|                | Volumetric Rays            | Beta       | Yes  | Yes  | Yes  |
+|                | Volumetric Rays            | Yes       | Yes  | Yes  | Yes  |
 |                | Procedural Sun             | WIP        | Yes  |      | Yes  |
-|                | Cloud Shadows              | Beta       | Yes  | Beta | Yes  |
-|                | Skylighting                | No         | Yes  | Beta |      |
+|                | Cloud Shadows              | Yes       | Yes  | Yes | Yes  |
+|                | Skylighting                | Yes         | Yes  | Yes |      |
 | Terrain        | Terrain Parallax           | Yes        | Yes  | Yes  | No   |
-|                | Terrain Blending           | Beta       | Yes  | Yes  | No   |
+|                | Terrain Blending           | Yes       | Yes  | Yes  | No   |
 |                | Terrain Shadows            | Yes        | Yes  | Yes  | No   |
 | Actors         | Skin Specular              | WIP        | Yes  |      | Yes  |
 |                | Subsurface Scattering      | Yes        | Yes  | Yes  | Yes  |

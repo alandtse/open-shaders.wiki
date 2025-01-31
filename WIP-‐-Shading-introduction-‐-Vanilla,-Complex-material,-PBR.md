@@ -106,7 +106,13 @@ ENB and eventually Community Shaders added the option to use a dynamic cubemap, 
 
 ## Complex Material
 
-TBD
+The environment mask discussed in the previous section only uses one channel. ENB Complex material uses the other channels to provide additional information to the shader. For the texture to be used, the environment map shader type must be set (discussed in the previous section). 
+
+Complex material has ([source](https://modding.wiki/en/skyrim/developers/complex-parallax-materials)):
+* R: environment mask, same as in vanilla
+* G: glossiness, multiplies the vanilla glossiness property
+* B: metallic, makes the diffuse texture control specular color instead of diffuse color
+* A: parallax, same as in the parallax shader type
 
 ## PBR (Community Shaders implementation)
 

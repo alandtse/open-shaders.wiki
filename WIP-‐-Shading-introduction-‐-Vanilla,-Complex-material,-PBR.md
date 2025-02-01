@@ -114,6 +114,10 @@ Complex material has ([source](https://modding.wiki/en/skyrim/developers/complex
 * B: metallic, makes the diffuse texture control specular color instead of diffuse color
 * A: parallax, same as in the parallax shader type
 
+Complex material best known for allowing the use of parallax with environment mapping. It is backward compatible in the sense that vanilla does not break when encountering it, instead the additional channels are simply ignored.
+
+Complex material uses the same shading as vanilla, therefore all caveats mentioned previously apply.
+
 ## PBR (Community Shaders implementation)
 
 TBD

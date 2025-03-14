@@ -23,6 +23,22 @@ If you are interested to try out the latest development versions, those are usua
 </p>
 </details>
 
+ <details>
+  <summary>
+## Which Community Shaders features have become obsolete and are no longer compatible with newer versions of CS?</summary>
+  <p>
+
+1. Dynamic Cubemaps - Now part of Community Shaders core<br>
+1. Complex Parallax Materials - Now part of Community Shaders core<br>
+1. Water Blending - Now part of Community Shaders core<br>
+1. Vanilla HDR - Replaced with a built-in tonemapper<br>
+1. Water Caustics - Now part of Water Effects<br>
+1. Water Parallax - Now part of Water Effects<br>
+1. Tree LOD Lighting - Now part of Community Shaders core<br>
+
+</p>
+</details>
+
 <details>
   <summary>
 

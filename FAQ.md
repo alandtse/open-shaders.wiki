@@ -26,7 +26,7 @@ If you are interested to try out the latest development versions, those are usua
 <details>
   <summary>
 
-## Which Community Shaders features are no longer compatible with newer versions of CS?</summary>
+## Which Community Shaders features are no longer compatible with new versions of CS?</summary>
   <p>
 
 * Dynamic Cubemaps - Now part of Community Shaders core<br>

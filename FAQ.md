@@ -11,6 +11,15 @@ If you are interested to try out the latest development versions, those are usua
 <details>
   <summary>
 
+## Why are some mods labeled as CS Official?</summary>
+  <p>Because CS is open source, anyone can release their own version so long as they follow the <a href="https://github.com/doodlum/skyrim-community-shaders#license">GPL-3.0 License</a>. This is the benefit of open source.<br>
+However only mods marked as CS Official are released by the official CS team, meet our minimum quality guidelines, and will be tested or supported by the official team on discord.
+</p>
+</details>
+
+<details>
+  <summary>
+
 ## How to install Community Shaders?</summary>
   <p>
 

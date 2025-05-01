@@ -57,6 +57,12 @@ These are already default defined in Feature.h but can be overriden if you need 
   - Called by SKSE `kPostPostLoad` event
 - ClearShaderCache
   - Called by imgui clear shader cache button
+- GetFeatureModLink
+  - Specify link to feature, which will be presented to the user when feature is unloaded: [example](https://github.com/doodlum/skyrim-community-shaders/commit/23c9c468c9cd1778fa8badc86f7846c4c77f6bcf)
+- DrawFailLoadMessage
+  - Returns true/false depending on whether the stock failed to load message should be printed: [example](https://github.com/doodlum/skyrim-community-shaders/commit/23c9c468c9cd1778fa8badc86f7846c4c77f6bcf)
+- DrawUnloadedUI
+  - Called when feature is unloaded to add any content to the panel (you probably want to return false for DrawFailLoadMessage if using this): [example](https://github.com/doodlum/skyrim-community-shaders/commit/23c9c468c9cd1778fa8badc86f7846c4c77f6bcf)
 
 ## Shaders
 Shaders are stored in https://github.com/doodlum/skyrim-community-shaders/tree/dev/features

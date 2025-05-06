@@ -312,6 +312,8 @@ If you want to change the parallax scale of your texture because it looks to fla
 
 Most materials should use the default value of 0.04 (in the mesh & json settings). That means your alpha would be white and you can save the texture as BC1. Snow has half the specular strength of most other stuff, so you could use a full 128 grey image for the alpha channel or reduce the specular strength in the json & patcher files to 0.02
 </details>
+
+<details>
 <summary><b>Can I preview and see all the new effects in Nifskope?</b></summary>
 
 No, only default PBR (no cubemap), parallax, and glow. No subsurface, fuzz, glint or other fancy effects.

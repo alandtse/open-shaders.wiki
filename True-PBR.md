@@ -100,39 +100,13 @@ Fuzz is incompatible with coat or glint, but compatible with subsurface.
   <summary>Sample configuration</summary>
 
 ```
+"fuzz":
 {
-    "coatColor": [
-        1.0,
-        1.0,
-        1.0
-    ],
-    "coatRoughness": 1.0,
-    "coatSpecularLevel": 0.04,
-    "coatStrength": 1.0,
-    "displacementScale": 0.1,
-    "fuzzColor": [
-        0.0,
-        0.0,
-        0.0
-    ],
-    "fuzzWeight": 0.0,
-    "glintParameters": {
-        "densityRandomization": 2.128,
-        "enabled": true,
-        "logMicrofacetDensity": 12.87,
-        "microfacetRoughness": 0.063,
-        "screenSpaceScale": 0.0
-    },
-    "innerLayerDisplacementOffset": 0.0,
-    "roughnessScale": 1.0,
-    "specularLevel": 0.02,
-    "subsurfaceColor": [
-        1.0,
-        1.0,
-        1.0
-    ],
-    "subsurfaceOpacity": 1.0
-}
+"texture": true,
+"color": [1.25,1.25,1.25],
+"weight": 0.3
+},
+"slot7": "textures\\pbr\\architecture\\whiterun\\wrcitybannerinsidetall01.dds",
 ```
 </details>
 

@@ -52,7 +52,7 @@ However only mods marked as CS Official are released by the official CS team, me
   <summary>
 
 ## In which order do I have to place CS mods?</summary>
-  <p>Does not matter for most part. Only 'Community Shaders' should be first of the pack so that 'Grass Lighting' and 'Tree LOD Lighting' overwrite it.<br>
+  <p>Does not matter for most part. Only 'Community Shaders' should be first of the pack so that other CS features overwrite it.<br>
 </p>
 </details>
 
@@ -102,7 +102,7 @@ If playing in VR, virtual keyboard does not work and the menu is not shown in VR
   <summary>
 
 ## Can I also edit settings other than the CS menu?</summary>
-  <p>Yes, the first time you change any setting CS generates a settings file CommunityShadersUSER.json in your overwrite folder under SKSE\Plugins. You can edit this file. The default settings are stored in Community Shaders mod under SKSE\Plugins\CommunityShaders.json. It is not the suggested way to edit settings there, but technically possible.
+  <p>Yes, the first time you change any setting CS generates a settings file "SettingsUser.json" under "SKSE\Plugins\CommunityShaders" in your overwrite folder if using MO2 or Skyrim Data folder if using Vortex. You can edit this file. The default settings are stored under "SKSE\Plugins\CommunityShaders\SettingsDefault.json". It is not the suggested way to edit settings there, but technically possible.
 </p>
 </details>
 
@@ -129,7 +129,7 @@ Be patient and do not try to push
 
 ## I have a new idea and would like to have a special effect shader developed!</summary>
   <p>Use this motivation to <a href='https://github.com/doodlum/skyrim-community-shaders/wiki/Developers'>read up on CS development</a> and start your first steps developing your first shader. Please spend some time reading an experimenting on your on to show your engagement and feel free to join the discord to discuss then.<br>
-You are also also free to mention your idea within <a href='https://discord.com/channels/1080142797870485606/1173059013261414440'>feature-request section</a> on discord, but please do not engage into discussions with CS developers to analyse for you. They have a big backlog and even more own ideas. Also please do not excert pressure via donations as this is not intended for contract work, but to support overall CS development.
+You are also also free to mention your idea within <a href='https://discord.com/channels/1080142797870485606/1173059013261414440'>feature-request section</a> on discord, but please do not engage into discussions with CS developers to analyse for you. They have a big backlog and even more own ideas. Also please do not exert pressure via donations as this is not intended for contract work, but to support overall CS development.
 </p>
 </details>
 
@@ -142,7 +142,7 @@ You are also also free to mention your idea within <a href='https://discord.com/
   <p>
 
 1. Check that the version you are using is supported. Test versions generally support 1.5.97, other versions if explicitly stated<br>
-1. See <a href='https://github.com/doodlum/skyrim-community-shaders/wiki/FAQ#communityshadersjson-is-created-blank--starting-the-game-results-in-a-freeze'>here</a> to validate that configuration files are generated correctly<br>
+1. See <a href='https://github.com/doodlum/skyrim-community-shaders/wiki/FAQ#settings-jsons-are-blank--starting-the-game-results-in-a-freeze'>here</a> to validate that configuration files are generated correctly<br>
 1. Delete Shadercache and disk cache as described <a href='https://github.com/doodlum/skyrim-community-shaders/wiki/FAQ#communityshadersjson-is-created-blank--starting-the-game-results-in-a-freeze'>here</a> to regenerate<br>
 1. Make sure that all parts of Community Shaders are of the same version. Read <a href='https://www.nexusmods.com/skyrimspecialedition/mods/86492'>Community Shaders Nexus page</a> to see which mods are part of Community Shaders. You cannot mix parts of different CS versions<br>
 1. Check that the error is really coming from CS. Disable CS and check if the issue is gone.<br>
@@ -156,11 +156,12 @@ Report the issue including the logs and steps to reproduce via <a href='https://
 <details>
   <summary>
 
-## CommunityShaders.json is created blank / starting the game results in a freeze</summary>
+## Settings JSONs are blank / starting the game results in a freeze</summary>
 <p>
 
-1. Delete CommunityShaders.json and CommunityShadersUser.json. You can ususally find it in your Overwrite folder under SKSE/Plugins. See <a href='https://imgur.com/a/MOGhDmH'>here</a> how to access your Overwrite folder in MO2. Start the game again and check that CommunityShaders.json is created with some content (not blank / not 0kb size).<br>
+1. Delete "SettingsDefault.json" and "SettingsUser.json". You can find it under "SKSE/Plugins/CommunityShaders" in MO2 overwrite or Skyrim Data folder. See <a href='https://imgur.com/a/MOGhDmH'>here</a> how to access your Overwrite folder in MO2. Start the game again and check that "SettingsDefault.json" is created with some content (not blank / not 0kb size).<br>
 1. If this does not help, and you are using <a href='https://www.nexusmods.com/skyrimspecialedition/mods/18860'>PrivateProfileRedirector</a> make sure that it is updated to the latest version. Version 0.5.x or lower is known to cause this issue. Please update to version 0.6.x or higher.
+1. Another common issue as of CS version 1.2.0 is due to the game not running in borderless windowed mode, which leads to a blank screen but the game is still running in the background. You can configure it by setting "bBorderless=1" and "bFull Screen=0" in your SkyrimPrefs.ini. If you are using Display Tweaks, make sure it is configured to run in borderless.
 </p>
 </details>
 
@@ -169,7 +170,7 @@ Report the issue including the logs and steps to reproduce via <a href='https://
 
 ## Shaders compilation leads to CTD</summary>
 <p>
-Shader compiler comes from Microsoft and cannot be fixed by CS team. There are such cases known on weaker GPU if you max out the GPU during compiling. You can try reducing the shader compiler threads ("Background Compiler Threads" & "Compiler Threads"). Search for a file 'CommunityShadersUSER.json' and edit those config values. If you have not yet successfully ran CS and do not have an own config file open 'Community Shaders' mod go to SKSE\Plugins and edit 'CommunityShaders.json'. This is not best practice and you have to change those values again after your next CS update, but it may bring you past the compilation.
+Shader compiler comes from Microsoft and cannot be fixed by CS team. There are such cases known on weaker GPU if you max out the GPU during compiling. You can try reducing the shader compiler threads ("Background Compiler Threads" & "Compiler Threads"). Search for a file "SettingsUser.json" and edit those config values. If you have not yet successfully ran CS and do not have an own config file, edit the "SettingsDefault.json" instead. Both files are located in "SKSE/Plugins/CommunityShaders" in MO2 overwrite or Skyrim Data folder. This is not best practice and you have to change those values again after your next CS update, but it may bring you past the compilation.
 </p>
 </details>
 
@@ -179,7 +180,7 @@ Shader compiler comes from Microsoft and cannot be fixed by CS team. There are s
 
 ## Shaders failed to compile! Red colored errors!</summary>
 <p>
-You most likely combined incompatible versions of CS and its features, or the shader cache did not regenerate after update. Either use the newest Nexus releases or a single test build from Discord, never combine them. Delete CS, its features and shader cache (Overwrite folder in MO2) and install CS again without combining versions. If not fixed, follow the steps in the previous answer. 
+You most likely combined incompatible versions of CS and its features, or the shader cache did not regenerate after update. Either use the newest Nexus releases or a single test build from Discord, never combine them. Delete CS, its features and the "ShaderCache" folder (Overwrite folder in MO2 or Skyrim Data folder) and install CS again without combining versions. If not fixed, follow the steps in the previous answer. Additionally, ensure that no <a href='https://github.com/doodlum/skyrim-community-shaders/wiki/FAQ#which-features-are-no-longer-compatible-with-new-versions-of-cs'>deprecated features</a> are installed.
 </p>
 </details>
 <details>
@@ -241,7 +242,7 @@ Make sure you have installed SSE Engine Fixes
   <p>For beta versions of CS the version numbering does not change. So CS cannot really see when it needs to update the shadercache. Usually deleting the shadercache is sufficient (step 2), but if you want to be on the safe side, also clean disk cache
 There are two options to regenerate the shadercache:<br>
 1. To regenerate disk cache you can open the CS in-game menu by pressing the end key and chose 'Clear disk cache'.<br>
-1. To regenerate the shadercache open your 'overwrite' folder in MO2 as shown <a href='https://imgur.com/a/MOGhDmH'>here</a>. There should be a folder Shadercache with many subdirectories and .pso/.vso files in there. To let it regenerate with the next game start, simply delete the complete Shadercache folder.
+1. To regenerate the shadercache open your 'overwrite' folder in MO2 as shown <a href='https://imgur.com/a/MOGhDmH'>here</a> or Skyrim Data folder if using Vortex. There should be a folder called "ShaderCache" with many subdirectories and .pso/.vso files in there. To let it regenerate with the next game start, simply delete the complete "ShaderCache" folder.
 </p>
 </details>
 

@@ -183,6 +183,7 @@ Please note the hotreload works for changes to hlsl/hlsli files. Changes to cpp 
 5. The game should recompile shaders now
 
 # Resources
+* [DeepWiki on CS Repo](https://deepwiki.com/doodlum/skyrim-community-shaders)
 * [HLSL Tutorial](http://rbwhitaker.wikidot.com/hlsl-tutorials)
 * [HLSL Development Cookbook](https://github.com/jjuiddong/HLSL-Development-Cookbook/tree/master)
 * [HLSL Coordinates- World/View/Projection](https://www.codinglabs.net/article_world_view_projection_matrix.aspx)

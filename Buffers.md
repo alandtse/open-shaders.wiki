@@ -35,7 +35,7 @@ DEBUG: TerrainVariationSettings vs Settings: field_diff_count=1, min_fields=7, d
 DEBUG: IBLSettings vs Settings: field_diff_count=0, min_fields=5, diff_ratio=0.0, score=1.002
 -->
 
-# Buffer Table (generated on 2025-06-08 01:12:27)
+# Buffer Table (generated on 2025-06-08 01:15:35)
 |Register|       Feature       |               Type              |                 Name                 |                                                                                                                  File                                                                                                                  |Shaders|                              Struct Analysis                              |
 |--------|---------------------|---------------------------------|--------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|---------------------------------------------------------------------------|
 |   b0   |   Light Limit Fix   |            `cbuffer`            |               PerFrame               |          [features/Light Limit Fix/Shaders/LightLimitFix/ClusterBuildingCS.hlsl:3](https://github.com/doodlum/skyrim-community-shaders/blob/dev/features/Light%20Limit%20Fix/Shaders/LightLimitFix/ClusterBuildingCS.hlsl#L3)          | P+V+VR|             [Unmatched](#hlsl-perframe-clusterbuildingcshlsl)             |
@@ -625,6 +625,84 @@ DEBUG: IBLSettings vs Settings: field_diff_count=0, min_fields=5, diff_ratio=0.0
 |   u5   |   Screen Space GI   |      `RWTexture2D<float4>`      |       outRemappedPrevGISpecular      |         [features/Screen Space GI/Shaders/ScreenSpaceGI/radianceDisocc.cs.hlsl:24](https://github.com/doodlum/skyrim-community-shaders/blob/dev/features/Screen%20Space%20GI/Shaders/ScreenSpaceGI/radianceDisocc.cs.hlsl#L24)         | P+V+VR|                                                                           |
 
 # Struct Comparison Results
+---
+
+## HLSL `SpecularMapFilterSettings` (SpecularIrradianceCS.hlsl)
+**HLSL File:** [features/Dynamic Cubemaps/Shaders/DynamicCubemaps/SpecularIrradianceCS.hlsl:15](https://github.com/doodlum/skyrim-community-shaders/blob/dev/features/Dynamic%20Cubemaps/Shaders/DynamicCubemaps/SpecularIrradianceCS.hlsl#L15)
+
+**C++**: `SpecularMapFilterSettingsCB`
+**C++ File:** [src/Features/DynamicCubemaps.h:26](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/DynamicCubemaps.h#L26)
+
+**Match Score:** 0.74
+
+<details open>
+<summary>1 Field Differences</summary>
+
+|HLSL Type|HLSL Field|       C++ Type       |       C++ Field       |
+|---------|----------|----------------------|-----------------------|
+|  float  | roughness|         float        |       roughness       |
+|         |          |<ins>**_float_**</ins>|<ins>**_pad[3]_**</ins>|
+</details>
+
+### Summary:
+- Exact Field Matches: 1
+- High Similarity Field Matches: 0
+- Total HLSL Fields: 1
+- Total C++ Fields: 1
+- Field Name Differences: 1
+- Field Type Differences: 1
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|       Candidate Name      |                                                                   File                                                                   |Fields|Similarity|
+|---------------------------|------------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|SpecularMapFilterSettingsCB|   [src/Features/DynamicCubemaps.h:26](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/DynamicCubemaps.h#L26)   |   1  |   0.74   |
+|          Settings         |    [src/Features/GrassCollision.h:18](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L18)    |   1  |   0.56   |
+|          Settings         |[src/Features/InteriorSunShadows.h:23](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/InteriorSunShadows.h#L23)|   1  |   0.56   |
+|          Settings         |    [src/Features/TerrainShadows.h:19](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainShadows.h#L19)    |   1  |   0.56   |
+|         PixelData         | [src/Features/DynamicCubemaps.cpp:68](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/DynamicCubemaps.cpp#L68) |   1  |   0.50   |
+</details>
+
+---
+
+## HLSL `UpdateData` (UpdateCubemapCS.hlsl)
+**HLSL File:** [features/Dynamic Cubemaps/Shaders/DynamicCubemaps/UpdateCubemapCS.hlsl:53](https://github.com/doodlum/skyrim-community-shaders/blob/dev/features/Dynamic%20Cubemaps/Shaders/DynamicCubemaps/UpdateCubemapCS.hlsl#L53)
+
+**C++**: `UpdateCubemapCB`
+**C++ File:** [src/Features/DynamicCubemaps.h:41](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/DynamicCubemaps.h#L41)
+
+**Match Score:** 0.78
+
+<details open>
+<summary>2 Field Differences</summary>
+
+|HLSL Type|                HLSL Field               |C++ Type|                C++ Field               |
+|---------|-----------------------------------------|--------|----------------------------------------|
+|  float3 |<ins>**_CameraPreviousPosAdjust2_**</ins>| float3 |<ins>**_CameraPreviousPosAdjust_**</ins>|
+|   uint  |         <ins>**_padb10_**</ins>         |  uint  |          <ins>**_pad0_**</ins>         |
+</details>
+
+### Summary:
+- Exact Field Matches: 0
+- High Similarity Field Matches: 1
+- Total HLSL Fields: 1
+- Total C++ Fields: 1
+- Field Name Differences: 2
+- Field Type Differences: 0
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|       Candidate Name      |                                                                                File                                                                                |Fields|Similarity|
+|---------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|      UpdateCubemapCB      |                [src/Features/DynamicCubemaps.h:41](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/DynamicCubemaps.h#L41)                |   1  |   0.78   |
+|        DispatchData       |[src/Features/ScreenSpaceShadows/bend_sss_cpu.h:39](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/ScreenSpaceShadows/bend_sss_cpu.h#L39)|   2  |   0.43   |
+|        PositionOpt        |                  [src/Features/LightLimitFix.h:32](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L32)                  |   1  |   0.41   |
+|         PixelData         |              [src/Features/DynamicCubemaps.cpp:68](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/DynamicCubemaps.cpp#L68)              |   1  |   0.41   |
+|SpecularMapFilterSettingsCB|                [src/Features/DynamicCubemaps.h:26](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/DynamicCubemaps.h#L26)                |   1  |   0.40   |
+</details>
+
 
 ## Composite Buffer: GrassCollisionPerFrame
 
@@ -662,6 +740,52 @@ DEBUG: IBLSettings vs Settings: field_diff_count=0, min_fields=5, diff_ratio=0.0
 |   PixelData  |[src/Features/DynamicCubemaps.cpp:68](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/DynamicCubemaps.cpp#L68)|   1  |   0.40   |
 |  ClusterAABB |    [src/Features/LightLimitFix.h:51](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L51)    |   2  |   0.38   |
 |   LightData  |    [src/Features/LightLimitFix.h:38](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L38)    |   9  |   0.35   |
+</details>
+
+---
+
+## HLSL `PerFrame` (ClusterBuildingCS.hlsl)
+**HLSL File:** [features/Light Limit Fix/Shaders/LightLimitFix/ClusterBuildingCS.hlsl:3](https://github.com/doodlum/skyrim-community-shaders/blob/dev/features/Light%20Limit%20Fix/Shaders/LightLimitFix/ClusterBuildingCS.hlsl#L3)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 3
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+| Candidate Name|                                                               File                                                               |Fields|Similarity|
+|---------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|    PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|  30  |   0.64   |
+|LightBuildingCB| [src/Features/LightLimitFix.h:64](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L64) |   3  |   0.52   |
+|    PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.52   |
+|    PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|   6  |   0.50   |
+|    PerFrame   | [src/Features/LightLimitFix.h:78](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L78) |   4  |   0.49   |
+</details>
+
+---
+
+## HLSL `PerFrame` (ClusterCullingCS.hlsl)
+**HLSL File:** [features/Light Limit Fix/Shaders/LightLimitFix/ClusterCullingCS.hlsl:3](https://github.com/doodlum/skyrim-community-shaders/blob/dev/features/Light%20Limit%20Fix/Shaders/LightLimitFix/ClusterCullingCS.hlsl#L3)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 1
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                               File                                                               |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|   PerFrame   | [src/Features/LightLimitFix.h:78](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L78) |   4  |   0.47   |
+|   PerFrame   |[src/Features/TerrainShadows.h:51](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainShadows.h#L51)|   4  |   0.47   |
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|   6  |   0.46   |
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.46   |
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|  30  |   0.45   |
 </details>
 
 ---
@@ -732,6 +856,98 @@ DEBUG: IBLSettings vs Settings: field_diff_count=0, min_fields=5, diff_ratio=0.0
 
 ---
 
+## HLSL `PerFrame` (RaymarchCS.hlsl)
+**HLSL File:** [features/Screen-Space Shadows/Shaders/ScreenSpaceShadows/RaymarchCS.hlsl:10](https://github.com/doodlum/skyrim-community-shaders/blob/dev/features/Screen-Space%20Shadows/Shaders/ScreenSpaceShadows/RaymarchCS.hlsl#L10)
+
+**C++**: `RaymarchCB`
+**C++ File:** [src/Features/ScreenSpaceShadows.h:29](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/ScreenSpaceShadows.h#L29)
+
+**Match Score:** 0.65
+
+<details open>
+<summary>3 Field Differences</summary>
+
+|       HLSL Type       |             HLSL Field             |       C++ Type       |               C++ Field               |
+|-----------------------|------------------------------------|----------------------|---------------------------------------|
+|<ins>**_float4_**</ins>|  <ins>**_LightCoordinate_**</ins>  |<ins>**_float_**</ins>|  <ins>**_LightCoordinate[4]_**</ins>  |
+| <ins>**_int2_**</ins> |     <ins>**_WaveOffset_**</ins>    | <ins>**_int_**</ins> |     <ins>**_WaveOffset[2]_**</ins>    |
+|         float         |            FarDepthValue           |         float        |             FarDepthValue             |
+|         float         |           NearDepthValue           |         float        |             NearDepthValue            |
+|<ins>**_float2_**</ins>|<ins>**_InvDepthTextureSize_**</ins>|<ins>**_float_**</ins>|<ins>**_InvDepthTextureSize[2]_**</ins>|
+|         float2        |             DynamicRes             |        float2        |               DynamicRes              |
+|         float         |          SurfaceThickness          |         float        |            SurfaceThickness           |
+|         float         |          BilinearThreshold         |         float        |           BilinearThreshold           |
+|         float         |           ShadowContrast           |         float        |             ShadowContrast            |
+|                       |                                    | <ins>**_uint_**</ins>|        <ins>**_Enable_**</ins>        |
+|                       |                                    | <ins>**_uint_**</ins>|      <ins>**_SampleCount_**</ins>     |
+|                       |                                    | <ins>**_uint_**</ins>|        <ins>**_pad0[3]_**</ins>       |
+</details>
+
+### Summary:
+- Exact Field Matches: 6
+- High Similarity Field Matches: 3
+- Total HLSL Fields: 9
+- Total C++ Fields: 11
+- Field Name Differences: 3
+- Field Type Differences: 3
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                                   File                                                                   |Fields|Similarity|
+|--------------|------------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  RaymarchCB  |[src/Features/ScreenSpaceShadows.h:29](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/ScreenSpaceShadows.h#L29)|  11  |   0.65   |
+|  RaymarchCB  |[src/Features/ScreenSpaceShadows.h:29](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/ScreenSpaceShadows.h#L29)|   7  |   0.61   |
+|   PerFrame   |    [src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)    |   2  |   0.49   |
+|   PerFrame   |    [src/Features/TerrainShadows.h:51](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainShadows.h#L51)    |   4  |   0.47   |
+|   PerFrame   |    [src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)    |   6  |   0.45   |
+</details>
+
+---
+
+## HLSL `PerFrameSSS` (SeparableSSSCS.hlsl)
+**HLSL File:** [features/Subsurface Scattering/Shaders/SubsurfaceScattering/SeparableSSSCS.hlsl:9](https://github.com/doodlum/skyrim-community-shaders/blob/dev/features/Subsurface%20Scattering/Shaders/SubsurfaceScattering/SeparableSSSCS.hlsl#L9)
+
+**C++**: `BlurCB`
+**C++ File:** [src/Features/SubsurfaceScattering.h:40](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/SubsurfaceScattering.h#L40)
+
+**Match Score:** 0.57
+
+<details open>
+<summary>3 Field Differences</summary>
+
+|       HLSL Type       |       HLSL Field       |        C++ Type       |          C++ Field         |
+|-----------------------|------------------------|-----------------------|----------------------------|
+|<ins>**_float4_**</ins>|<ins>**_Kernels_**</ins>|<ins>**_Kernel_**</ins>| <ins>**_BaseKernel_**</ins>|
+|                       |                        |<ins>**_Kernel_**</ins>|<ins>**_HumanKernel_**</ins>|
+|         float4        |       BaseProfile      |         float4        |         BaseProfile        |
+|         float4        |      HumanProfile      |         float4        |        HumanProfile        |
+|         float         |        SSSS_FOVY       |         float         |          SSSS_FOVY         |
+|                       |                        | <ins>**_uint_**</ins> |   <ins>**_pad[3]_**</ins>  |
+</details>
+
+### Summary:
+- Exact Field Matches: 3
+- High Similarity Field Matches: 0
+- Total HLSL Fields: 4
+- Total C++ Fields: 5
+- Field Name Differences: 3
+- Field Type Differences: 2
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                                     File                                                                     |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|    BlurCB    |[src/Features/SubsurfaceScattering.h:40](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/SubsurfaceScattering.h#L40)|   5  |   0.57   |
+|    BlurCB    |[src/Features/SubsurfaceScattering.h:40](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/SubsurfaceScattering.h#L40)|   5  |   0.47   |
+|   PerFrame   |      [src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)      |   2  |   0.45   |
+|   PerFrame   |      [src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)      |   6  |   0.41   |
+|   PerFrame   |       [src/Features/LightLimitFix.h:78](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L78)       |   4  |   0.39   |
+</details>
+
+---
+
 ## HLSL `ShadowUpdateCB` (ShadowUpdate.cs.hlsl)
 **HLSL File:** [features/Terrain Shadows/Shaders/TerrainShadows/ShadowUpdate.cs.hlsl:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/features/Terrain%20Shadows/Shaders/TerrainShadows/ShadowUpdate.cs.hlsl#L4)
 
@@ -772,6 +988,1593 @@ DEBUG: IBLSettings vs Settings: field_diff_count=0, min_fields=5, diff_ratio=0.0
 |     Settings    |        [src/Features/HairSpecular.h:23](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/HairSpecular.h#L23)        |  11  |   0.31   |
 |StrictLightDataCB|       [src/Features/LightLimitFix.h:89](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L89)       |   3  |   0.30   |
 |      BlurCB     |[src/Features/SubsurfaceScattering.h:40](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/SubsurfaceScattering.h#L40)|   5  |   0.30   |
+</details>
+
+---
+
+## HLSL `PerGeometry` (BloodSplatter.hlsl)
+**HLSL File:** [package/Shaders/BloodSplatter.hlsl:63](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/BloodSplatter.hlsl#L63)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 1
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|       Candidate Name       |                                                                   File                                                                   |Fields|Similarity|
+|----------------------------|------------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|         PerGeometry        |                   [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)                   |  12  |   0.46   |
+|          PixelData         | [src/Features/DynamicCubemaps.cpp:68](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/DynamicCubemaps.cpp#L68) |   1  |   0.33   |
+|VolumetricLightingDescriptor|           [src/Features/SkySync.h:54](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/SkySync.h#L54)           |   1  |   0.31   |
+|          Settings          |    [src/Features/GrassCollision.h:18](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L18)    |   1  |   0.29   |
+|          Settings          |[src/Features/InteriorSunShadows.h:23](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/InteriorSunShadows.h#L23)|   1  |   0.29   |
+</details>
+
+---
+
+## HLSL `PerFrame` (CopyShadowDataCS.hlsl)
+**HLSL File:** [package/Shaders/CopyShadowDataCS.hlsl:19](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/CopyShadowDataCS.hlsl#L19)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 5
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                               File                                                               |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  PerGeometry |               [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)               |  12  |   0.57   |
+|   PerFrame   |[src/Features/TerrainShadows.h:51](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainShadows.h#L51)|   4  |   0.46   |
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|  30  |   0.44   |
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.44   |
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|   6  |   0.41   |
+</details>
+
+---
+
+## HLSL `PerFrame2` (CopyShadowDataCS.hlsl)
+**HLSL File:** [package/Shaders/CopyShadowDataCS.hlsl:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/CopyShadowDataCS.hlsl#L28)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 28
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                               File                                                               |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.39   |
+|  FrameBuffer |            [src/Streamline.h:100](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Streamline.h#L100)            |  15  |   0.31   |
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|  30  |   0.30   |
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.29   |
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|   6  |   0.29   |
+</details>
+
+---
+
+## HLSL `PerTechnique` (DistantTree.hlsl)
+**HLSL File:** [package/Shaders/DistantTree.hlsl:137](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/DistantTree.hlsl#L137)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 2
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                                                File                                                                                |Fields|Similarity|
+|--------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|   PerFrame   |                  [src/Features/LightLimitFix.h:78](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L78)                  |   4  |   0.37   |
+|   PerFrame   |                 [src/Features/TerrainShadows.h:51](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainShadows.h#L51)                 |   4  |   0.37   |
+|   PerFrame   |                 [src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)                 |   6  |   0.35   |
+| DispatchList |[src/Features/ScreenSpaceShadows/bend_sss_cpu.h:45](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/ScreenSpaceShadows/bend_sss_cpu.h#L45)|   4  |   0.34   |
+|   Settings   |                               [src/Upscaling.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Upscaling.h#L28)                               |   8  |   0.33   |
+</details>
+
+---
+
+## HLSL `PerGeometry` (DistantTree.hlsl)
+**HLSL File:** [package/Shaders/DistantTree.hlsl:48](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/DistantTree.hlsl#L48)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 4
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                               File                                                               |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  PerGeometry |               [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)               |  12  |   0.42   |
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.23   |
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|  30  |   0.23   |
+| SharedDataCB |                 [src/State.h:162](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/State.h#L162)                 |  13  |   0.21   |
+|    SSGICB    | [src/Features/ScreenSpaceGI.h:77](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/ScreenSpaceGI.h#L77) |  28  |   0.19   |
+</details>
+
+---
+
+## HLSL `AlphaTestRefCB` (DistantTree.hlsl)
+**HLSL File:** [package/Shaders/DistantTree.hlsl:124](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/DistantTree.hlsl#L124)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 1
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|       Candidate Name       |                                                                             File                                                                             |Fields|Similarity|
+|----------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|          PixelData         |           [src/Features/DynamicCubemaps.cpp:68](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/DynamicCubemaps.cpp#L68)           |   1  |   0.49   |
+|VolumetricLightingDescriptor|                     [src/Features/SkySync.h:54](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/SkySync.h#L54)                     |   1  |   0.34   |
+|         PerGeometry        |                             [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)                             |  12  |   0.31   |
+|         BuiltInMenu        |                              [src/Menu.cpp:353](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Menu.cpp#L353)                              |   1  |   0.30   |
+|       GradientConfig       |[src/Features/LightLimitFIx/ParticleLights.h:21](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFIx/ParticleLights.h#L21)|   1  |   0.29   |
+</details>
+
+---
+
+## HLSL `PerFrame` (DistantTree.hlsl)
+**HLSL File:** [package/Shaders/DistantTree.hlsl:130](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/DistantTree.hlsl#L130)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 3
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                               File                                                               |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|  30  |   0.53   |
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.51   |
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.47   |
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|   6  |   0.46   |
+|   PerFrame   | [src/Features/LightLimitFix.h:78](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L78) |   4  |   0.46   |
+</details>
+
+---
+
+## HLSL `VS_PerFrame` (Effect.hlsl)
+**HLSL File:** [package/Shaders/Effect.hlsl:94](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Effect.hlsl#L94)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 2
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                               File                                                               |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|  30  |   0.52   |
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|   6  |   0.44   |
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.43   |
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.41   |
+|   PerFrame   | [src/Features/LightLimitFix.h:78](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L78) |   4  |   0.41   |
+</details>
+
+---
+
+## HLSL `PerTechnique` (Effect.hlsl)
+**HLSL File:** [package/Shaders/Effect.hlsl:458](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Effect.hlsl#L458)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 3
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                                                File                                                                                |Fields|Similarity|
+|--------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|   PerFrame   |                 [src/Features/TerrainShadows.h:51](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainShadows.h#L51)                 |   4  |   0.41   |
+|   PerFrame   |                  [src/Features/LightLimitFix.h:78](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L78)                  |   4  |   0.37   |
+|   PerFrame   |                 [src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)                 |   6  |   0.35   |
+|  VertexColor |               [src/Features/LightLimitFix.cpp:457](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.cpp#L457)               |   1  |   0.34   |
+| DispatchList |[src/Features/ScreenSpaceShadows/bend_sss_cpu.h:45](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/ScreenSpaceShadows/bend_sss_cpu.h#L45)|   4  |   0.34   |
+</details>
+
+---
+
+## HLSL `PerMaterial` (Effect.hlsl)
+**HLSL File:** [package/Shaders/Effect.hlsl:465](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Effect.hlsl#L465)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 3
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                               File                                                               |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.42   |
+|   PerFrame   |[src/Features/TerrainShadows.h:51](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainShadows.h#L51)|   4  |   0.40   |
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|   6  |   0.37   |
+|   PerFrame   | [src/Features/LightLimitFix.h:78](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L78) |   4  |   0.35   |
+|ClimateTimings|       [src/Features/SkySync.h:84](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/SkySync.h#L84)       |  11  |   0.35   |
+</details>
+
+---
+
+## HLSL `PerGeometry` (Effect.hlsl)
+**HLSL File:** [package/Shaders/Effect.hlsl:472](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Effect.hlsl#L472)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 22
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                               File                                                               |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  PerGeometry |               [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)               |  12  |   0.47   |
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.23   |
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|  30  |   0.23   |
+| SharedDataCB |                 [src/State.h:162](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/State.h#L162)                 |  13  |   0.22   |
+|    SSGICB    | [src/Features/ScreenSpaceGI.h:77](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/ScreenSpaceGI.h#L77) |  28  |   0.19   |
+</details>
+
+---
+
+## HLSL `IndexedTexcoordBuffer` (Effect.hlsl)
+**HLSL File:** [package/Shaders/Effect.hlsl:150](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Effect.hlsl#L150)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 1
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                                  File                                                                  |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|   PixelData  |[src/Features/DynamicCubemaps.cpp:68](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/DynamicCubemaps.cpp#L68)|   1  |   0.32   |
+| DispatchCount|                [src/Utils/Game.h:47](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Utils/Game.h#L47)                |   2  |   0.21   |
+|  VertexColor | [src/Features/LightLimitFix.cpp:457](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.cpp#L457) |   1  |   0.21   |
+|  FrameBuffer |               [src/Streamline.h:100](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Streamline.h#L100)               |  15  |   0.20   |
+| SharedDataCB |                    [src/State.h:162](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/State.h#L162)                    |  13  |   0.18   |
+</details>
+
+---
+
+## HLSL `AlphaTestRefCB` (Effect.hlsl)
+**HLSL File:** [package/Shaders/Effect.hlsl:452](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Effect.hlsl#L452)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 1
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|       Candidate Name       |                                                                             File                                                                             |Fields|Similarity|
+|----------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|          PixelData         |           [src/Features/DynamicCubemaps.cpp:68](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/DynamicCubemaps.cpp#L68)           |   1  |   0.49   |
+|VolumetricLightingDescriptor|                     [src/Features/SkySync.h:54](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/SkySync.h#L54)                     |   1  |   0.34   |
+|         PerGeometry        |                             [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)                             |  12  |   0.31   |
+|         BuiltInMenu        |                              [src/Menu.cpp:353](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Menu.cpp#L353)                              |   1  |   0.30   |
+|       GradientConfig       |[src/Features/LightLimitFIx/ParticleLights.h:21](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFIx/ParticleLights.h#L21)|   1  |   0.29   |
+</details>
+
+---
+
+## HLSL `PerGeometry` (ISAlphaBlend.hlsl)
+**HLSL File:** [package/Shaders/ISAlphaBlend.hlsl:45](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/ISAlphaBlend.hlsl#L45)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 1
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                                  File                                                                  |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  PerGeometry |                  [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)                  |  12  |   0.61   |
+|   PerFrame   |   [src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)   |  30  |   0.32   |
+|   LightData  |    [src/Features/LightLimitFix.h:38](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L38)    |   9  |   0.31   |
+|   PixelData  |[src/Features/DynamicCubemaps.cpp:68](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/DynamicCubemaps.cpp#L68)|   1  |   0.31   |
+|   LightData  |    [src/Features/LightLimitFix.h:38](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L38)    |   9  |   0.30   |
+</details>
+
+---
+
+## HLSL `PerGeometry` (ISApplyReflections.hlsl)
+**HLSL File:** [package/Shaders/ISApplyReflections.hlsl:20](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/ISApplyReflections.hlsl#L20)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 1
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+| Candidate Name|                                                                     File                                                                     |Fields|Similarity|
+|---------------|----------------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  PerGeometry  |                     [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)                     |  12  |   0.46   |
+|  VertexColor  |    [src/Features/LightLimitFix.cpp:457](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.cpp#L457)    |   1  |   0.39   |
+|   PixelData   |   [src/Features/DynamicCubemaps.cpp:68](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/DynamicCubemaps.cpp#L68)   |   1  |   0.36   |
+|GlintParameters|                       [src/TruePBR.h:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/TruePBR.h#L4)                       |   5  |   0.35   |
+|     Kernel    |[src/Features/SubsurfaceScattering.h:35](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/SubsurfaceScattering.h#L35)|   1  |   0.35   |
+</details>
+
+---
+
+## HLSL `PerGeometry` (ISApplyVolumetricLighting.hlsl)
+**HLSL File:** [package/Shaders/ISApplyVolumetricLighting.hlsl:29](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/ISApplyVolumetricLighting.hlsl#L29)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 1
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+| Candidate Name|                                                                     File                                                                     |Fields|Similarity|
+|---------------|----------------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  PerGeometry  |                     [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)                     |  12  |   0.46   |
+|  VertexColor  |    [src/Features/LightLimitFix.cpp:457](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.cpp#L457)    |   1  |   0.39   |
+|   PixelData   |   [src/Features/DynamicCubemaps.cpp:68](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/DynamicCubemaps.cpp#L68)   |   1  |   0.36   |
+|GlintParameters|                       [src/TruePBR.h:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/TruePBR.h#L4)                       |   5  |   0.35   |
+|     Kernel    |[src/Features/SubsurfaceScattering.h:35](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/SubsurfaceScattering.h#L35)|   1  |   0.35   |
+</details>
+
+---
+
+## HLSL `PerGeometry` (ISBlur.hlsl)
+**HLSL File:** [package/Shaders/ISBlur.hlsl:19](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/ISBlur.hlsl#L19)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 4
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                               File                                                               |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  PerGeometry |               [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)               |  12  |   0.45   |
+|   PerFrame   |[src/Features/TerrainShadows.h:51](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainShadows.h#L51)|   4  |   0.33   |
+|    SSGICB    | [src/Features/ScreenSpaceGI.h:77](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/ScreenSpaceGI.h#L77) |  28  |   0.29   |
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|  30  |   0.25   |
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.21   |
+</details>
+
+---
+
+## HLSL `PerGeometry` (ISCompositeLensFlareVolumetricLighting.hlsl)
+**HLSL File:** [package/Shaders/ISCompositeLensFlareVolumetricLighting.hlsl:18](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/ISCompositeLensFlareVolumetricLighting.hlsl#L18)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 1
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+| Candidate Name|                                                                     File                                                                     |Fields|Similarity|
+|---------------|----------------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  PerGeometry  |                     [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)                     |  12  |   0.46   |
+|  VertexColor  |    [src/Features/LightLimitFix.cpp:457](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.cpp#L457)    |   1  |   0.39   |
+|   PixelData   |   [src/Features/DynamicCubemaps.cpp:68](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/DynamicCubemaps.cpp#L68)   |   1  |   0.36   |
+|GlintParameters|                       [src/TruePBR.h:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/TruePBR.h#L4)                       |   5  |   0.35   |
+|     Kernel    |[src/Features/SubsurfaceScattering.h:35](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/SubsurfaceScattering.h#L35)|   1  |   0.35   |
+</details>
+
+---
+
+## HLSL `PerGeometry` (ISCopy.hlsl)
+**HLSL File:** [package/Shaders/ISCopy.hlsl:20](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/ISCopy.hlsl#L20)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 3
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                               File                                                               |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  PerGeometry |               [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)               |  12  |   0.49   |
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.42   |
+|   PerFrame   |[src/Features/TerrainShadows.h:51](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainShadows.h#L51)|   4  |   0.40   |
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|   6  |   0.37   |
+|   PerFrame   | [src/Features/LightLimitFix.h:78](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L78) |   4  |   0.35   |
+</details>
+
+---
+
+## HLSL `PerGeometry` (ISDepthOfField.hlsl)
+**HLSL File:** [package/Shaders/ISDepthOfField.hlsl:24](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/ISDepthOfField.hlsl#L24)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 8
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+| Candidate Name|                                                               File                                                               |Fields|Similarity|
+|---------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  PerGeometry  |               [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)               |  12  |   0.46   |
+|    PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|  30  |   0.35   |
+|  FrameBuffer  |            [src/Streamline.h:100](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Streamline.h#L100)            |  15  |   0.28   |
+|    PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.23   |
+|LightBuildingCB| [src/Features/LightLimitFix.h:64](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L64) |   3  |   0.22   |
+</details>
+
+---
+
+## HLSL `PerGeometry` (ISDoubleVision.hlsl)
+**HLSL File:** [package/Shaders/ISDoubleVision.hlsl:18](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/ISDoubleVision.hlsl#L18)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 2
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                               File                                                               |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  PerGeometry |               [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)               |  12  |   0.48   |
+|   PerFrame   | [src/Features/LightLimitFix.h:78](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L78) |   4  |   0.42   |
+|   PerFrame   |[src/Features/TerrainShadows.h:51](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainShadows.h#L51)|   4  |   0.42   |
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|   6  |   0.40   |
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.35   |
+</details>
+
+---
+
+## HLSL `PerGeometry` (ISDownsample.hlsl)
+**HLSL File:** [package/Shaders/ISDownsample.hlsl:21](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/ISDownsample.hlsl#L21)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 4
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                               File                                                               |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  PerGeometry |               [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)               |  12  |   0.46   |
+|   PerFrame   |[src/Features/TerrainShadows.h:51](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainShadows.h#L51)|   4  |   0.26   |
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|  30  |   0.25   |
+|    SSGICB    | [src/Features/ScreenSpaceGI.h:77](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/ScreenSpaceGI.h#L77) |  28  |   0.22   |
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.21   |
+</details>
+
+---
+
+## HLSL `PerGeometry` (ISExp.hlsl)
+**HLSL File:** [package/Shaders/ISExp.hlsl:15](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/ISExp.hlsl#L15)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 1
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|       Candidate Name       |                                                                   File                                                                   |Fields|Similarity|
+|----------------------------|------------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|          PixelData         | [src/Features/DynamicCubemaps.cpp:68](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/DynamicCubemaps.cpp#L68) |   1  |   0.51   |
+|         PerGeometry        |                   [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)                   |  12  |   0.45   |
+|VolumetricLightingDescriptor|           [src/Features/SkySync.h:54](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/SkySync.h#L54)           |   1  |   0.31   |
+|          Settings          |    [src/Features/GrassCollision.h:18](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L18)    |   1  |   0.29   |
+|          Settings          |[src/Features/InteriorSunShadows.h:23](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/InteriorSunShadows.h#L23)|   1  |   0.29   |
+</details>
+
+---
+
+## HLSL `PerGeometry` (ISFullScreenVR.hlsl)
+**HLSL File:** [package/Shaders/ISFullScreenVR.hlsl:15](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/ISFullScreenVR.hlsl#L15)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 4
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                               File                                                               |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  PerGeometry |               [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)               |  12  |   0.41   |
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.31   |
+|   LightData  | [src/Features/LightLimitFix.h:38](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L38) |   9  |   0.28   |
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|   6  |   0.27   |
+|   PerFrame   | [src/Features/LightLimitFix.h:78](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L78) |   4  |   0.26   |
+</details>
+
+---
+
+## HLSL `PerGeometry` (ISHDR.hlsl)
+**HLSL File:** [package/Shaders/ISHDR.hlsl:29](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/ISHDR.hlsl#L29)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 8
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                               File                                                               |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  PerGeometry |               [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)               |  12  |   0.48   |
+|   PerFrame   |[src/Features/TerrainShadows.h:51](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainShadows.h#L51)|   4  |   0.25   |
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|  30  |   0.23   |
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.23   |
+|    SSGICB    | [src/Features/ScreenSpaceGI.h:77](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/ScreenSpaceGI.h#L77) |  28  |   0.20   |
+</details>
+
+---
+
+## HLSL `PerGeometry` (ISIBLensFlare.hlsl)
+**HLSL File:** [package/Shaders/ISIBLensFlare.hlsl:20](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/ISIBLensFlare.hlsl#L20)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 14
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                               File                                                               |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  PerGeometry |               [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)               |  12  |   0.38   |
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.33   |
+|   PerFrame   |[src/Features/TerrainShadows.h:51](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainShadows.h#L51)|   4  |   0.29   |
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|   6  |   0.29   |
+|   PerFrame   | [src/Features/LightLimitFix.h:78](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L78) |   4  |   0.27   |
+</details>
+
+---
+
+## HLSL `PerGeometry` (ISLightingComposite.hlsl)
+**HLSL File:** [package/Shaders/ISLightingComposite.hlsl:29](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/ISLightingComposite.hlsl#L29)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 2
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                               File                                                               |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  PerGeometry |               [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)               |  12  |   0.48   |
+|   PerFrame   | [src/Features/LightLimitFix.h:78](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L78) |   4  |   0.42   |
+|   PerFrame   |[src/Features/TerrainShadows.h:51](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainShadows.h#L51)|   4  |   0.42   |
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|   6  |   0.40   |
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.35   |
+</details>
+
+---
+
+## HLSL `PerGeometry` (ISLocalMap.hlsl)
+**HLSL File:** [package/Shaders/ISLocalMap.hlsl:16](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/ISLocalMap.hlsl#L16)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 1
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+| Candidate Name|                                                                     File                                                                     |Fields|Similarity|
+|---------------|----------------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  PerGeometry  |                     [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)                     |  12  |   0.46   |
+|  VertexColor  |    [src/Features/LightLimitFix.cpp:457](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.cpp#L457)    |   1  |   0.39   |
+|GlintParameters|                       [src/TruePBR.h:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/TruePBR.h#L4)                       |   5  |   0.35   |
+|     Kernel    |[src/Features/SubsurfaceScattering.h:35](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/SubsurfaceScattering.h#L35)|   1  |   0.35   |
+| PermutationCB |                       [src/State.h:152](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/State.h#L152)                       |   4  |   0.34   |
+</details>
+
+---
+
+## HLSL `PerGeometry` (ISMap.hlsl)
+**HLSL File:** [package/Shaders/ISMap.hlsl:15](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/ISMap.hlsl#L15)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 1
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+| Candidate Name|                                                                     File                                                                     |Fields|Similarity|
+|---------------|----------------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  PerGeometry  |                     [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)                     |  12  |   0.46   |
+|  VertexColor  |    [src/Features/LightLimitFix.cpp:457](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.cpp#L457)    |   1  |   0.39   |
+|   PixelData   |   [src/Features/DynamicCubemaps.cpp:68](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/DynamicCubemaps.cpp#L68)   |   1  |   0.36   |
+|GlintParameters|                       [src/TruePBR.h:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/TruePBR.h#L4)                       |   5  |   0.35   |
+|     Kernel    |[src/Features/SubsurfaceScattering.h:35](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/SubsurfaceScattering.h#L35)|   1  |   0.35   |
+</details>
+
+---
+
+## HLSL `PerGeometry` (ISNoise.hlsl)
+**HLSL File:** [package/Shaders/ISNoise.hlsl:43](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/ISNoise.hlsl#L43)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 6
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                               File                                                               |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  PerGeometry |               [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)               |  12  |   0.38   |
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.33   |
+|   PerFrame   |[src/Features/TerrainShadows.h:51](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainShadows.h#L51)|   4  |   0.32   |
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|   6  |   0.29   |
+|   PerFrame   | [src/Features/LightLimitFix.h:78](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L78) |   4  |   0.27   |
+</details>
+
+---
+
+## HLSL `PerGeometry` (ISRadialBlur.hlsl)
+**HLSL File:** [package/Shaders/ISRadialBlur.hlsl:16](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/ISRadialBlur.hlsl#L16)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 2
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                               File                                                               |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  PerGeometry |               [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)               |  12  |   0.48   |
+|   PerFrame   | [src/Features/LightLimitFix.h:78](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L78) |   4  |   0.42   |
+|   PerFrame   |[src/Features/TerrainShadows.h:51](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainShadows.h#L51)|   4  |   0.42   |
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.41   |
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|   6  |   0.40   |
+</details>
+
+---
+
+## HLSL `PerGeometry` (ISReflectionsRayTracing.hlsl)
+**HLSL File:** [package/Shaders/ISReflectionsRayTracing.hlsl:25](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/ISReflectionsRayTracing.hlsl#L25)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 2
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                               File                                                               |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  PerGeometry |               [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)               |  12  |   0.47   |
+|   PerFrame   | [src/Features/LightLimitFix.h:78](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L78) |   4  |   0.40   |
+|   PerFrame   |[src/Features/TerrainShadows.h:51](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainShadows.h#L51)|   4  |   0.40   |
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|   6  |   0.38   |
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.34   |
+</details>
+
+---
+
+## HLSL `PerGeometry` (ISRefraction.hlsl)
+**HLSL File:** [package/Shaders/ISRefraction.hlsl:19](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/ISRefraction.hlsl#L19)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 1
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+| Candidate Name|                                                                     File                                                                     |Fields|Similarity|
+|---------------|----------------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  PerGeometry  |                     [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)                     |  12  |   0.46   |
+|  VertexColor  |    [src/Features/LightLimitFix.cpp:457](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.cpp#L457)    |   1  |   0.39   |
+|GlintParameters|                       [src/TruePBR.h:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/TruePBR.h#L4)                       |   5  |   0.35   |
+|     Kernel    |[src/Features/SubsurfaceScattering.h:35](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/SubsurfaceScattering.h#L35)|   1  |   0.35   |
+| PermutationCB |                       [src/State.h:152](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/State.h#L152)                       |   4  |   0.34   |
+</details>
+
+---
+
+## HLSL `PerGeometry` (ISSAOBlur.hlsl)
+**HLSL File:** [package/Shaders/ISSAOBlur.hlsl:16](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/ISSAOBlur.hlsl#L16)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 1
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+| Candidate Name|                                                                     File                                                                     |Fields|Similarity|
+|---------------|----------------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  PerGeometry  |                     [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)                     |  12  |   0.46   |
+|  VertexColor  |    [src/Features/LightLimitFix.cpp:457](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.cpp#L457)    |   1  |   0.39   |
+|   PixelData   |   [src/Features/DynamicCubemaps.cpp:68](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/DynamicCubemaps.cpp#L68)   |   1  |   0.36   |
+|GlintParameters|                       [src/TruePBR.h:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/TruePBR.h#L4)                       |   5  |   0.35   |
+|     Kernel    |[src/Features/SubsurfaceScattering.h:35](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/SubsurfaceScattering.h#L35)|   1  |   0.35   |
+</details>
+
+---
+
+## HLSL `PerGeometry` (ISSAOCameraZ.hlsl)
+**HLSL File:** [package/Shaders/ISSAOCameraZ.hlsl:16](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/ISSAOCameraZ.hlsl#L16)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 2
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                               File                                                               |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  PerGeometry |               [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)               |  12  |   0.48   |
+|   PerFrame   | [src/Features/LightLimitFix.h:78](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L78) |   4  |   0.42   |
+|   PerFrame   |[src/Features/TerrainShadows.h:51](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainShadows.h#L51)|   4  |   0.42   |
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|   6  |   0.40   |
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.35   |
+</details>
+
+---
+
+## HLSL `PerGeometry` (ISSAOComposite.hlsl)
+**HLSL File:** [package/Shaders/ISSAOComposite.hlsl:29](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/ISSAOComposite.hlsl#L29)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 11
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+| Candidate Name|                                                               File                                                               |Fields|Similarity|
+|---------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  PerGeometry  |               [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)               |  12  |   0.51   |
+|    PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|  30  |   0.31   |
+|    PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.21   |
+|  FrameBuffer  |            [src/Streamline.h:100](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Streamline.h#L100)            |  15  |   0.21   |
+|LightBuildingCB| [src/Features/LightLimitFix.h:64](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L64) |   3  |   0.21   |
+</details>
+
+---
+
+## HLSL `PerGeometry` (ISSAOMinify.hlsl)
+**HLSL File:** [package/Shaders/ISSAOMinify.hlsl:16](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/ISSAOMinify.hlsl#L16)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 3
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                               File                                                               |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  PerGeometry |               [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)               |  12  |   0.48   |
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|   6  |   0.42   |
+|   PerFrame   | [src/Features/LightLimitFix.h:78](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L78) |   4  |   0.40   |
+|   PerFrame   |[src/Features/TerrainShadows.h:51](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainShadows.h#L51)|   4  |   0.40   |
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.37   |
+</details>
+
+---
+
+## HLSL `PerGeometry` (ISSimpleColor.hlsl)
+**HLSL File:** [package/Shaders/ISSimpleColor.hlsl:21](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/ISSimpleColor.hlsl#L21)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 1
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+| Candidate Name|                                                                     File                                                                     |Fields|Similarity|
+|---------------|----------------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  PerGeometry  |                     [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)                     |  12  |   0.47   |
+|  VertexColor  |    [src/Features/LightLimitFix.cpp:457](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.cpp#L457)    |   1  |   0.39   |
+|   PixelData   |   [src/Features/DynamicCubemaps.cpp:68](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/DynamicCubemaps.cpp#L68)   |   1  |   0.36   |
+|GlintParameters|                       [src/TruePBR.h:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/TruePBR.h#L4)                       |   5  |   0.35   |
+|     Kernel    |[src/Features/SubsurfaceScattering.h:35](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/SubsurfaceScattering.h#L35)|   1  |   0.35   |
+</details>
+
+---
+
+## HLSL `PerGeometry` (ISSnowSSS.hlsl)
+**HLSL File:** [package/Shaders/ISSnowSSS.hlsl:21](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/ISSnowSSS.hlsl#L21)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 2
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                               File                                                               |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  PerGeometry |               [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)               |  12  |   0.48   |
+|   PerFrame   | [src/Features/LightLimitFix.h:78](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L78) |   4  |   0.42   |
+|   PerFrame   |[src/Features/TerrainShadows.h:51](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainShadows.h#L51)|   4  |   0.42   |
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|   6  |   0.40   |
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.35   |
+</details>
+
+---
+
+## HLSL `PerGeometry` (ISUpsampleDynamicResolution.hlsl)
+**HLSL File:** [package/Shaders/ISUpsampleDynamicResolution.hlsl:15](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/ISUpsampleDynamicResolution.hlsl#L15)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 1
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+| Candidate Name|                                                                     File                                                                     |Fields|Similarity|
+|---------------|----------------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|     Kernel    |[src/Features/SubsurfaceScattering.h:35](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/SubsurfaceScattering.h#L35)|   1  |   0.53   |
+|  PerGeometry  |                     [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)                     |  12  |   0.46   |
+|  VertexColor  |    [src/Features/LightLimitFix.cpp:457](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.cpp#L457)    |   1  |   0.39   |
+|   PixelData   |   [src/Features/DynamicCubemaps.cpp:68](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/DynamicCubemaps.cpp#L68)   |   1  |   0.36   |
+|GlintParameters|                       [src/TruePBR.h:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/TruePBR.h#L4)                       |   5  |   0.35   |
+</details>
+
+---
+
+## HLSL `PerGeometry` (ISVolumetricLighting.hlsl)
+**HLSL File:** [package/Shaders/ISVolumetricLighting.hlsl:17](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/ISVolumetricLighting.hlsl#L17)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 5
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                               File                                                               |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  PerGeometry |               [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)               |  12  |   0.56   |
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|  30  |   0.26   |
+|    SSGICB    | [src/Features/ScreenSpaceGI.h:77](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/ScreenSpaceGI.h#L77) |  28  |   0.21   |
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.21   |
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.20   |
+</details>
+
+---
+
+## HLSL `PerTechnique` (ISVolumetricLightingGenerateCS.hlsl)
+**HLSL File:** [package/Shaders/ISVolumetricLightingGenerateCS.hlsl:34](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/ISVolumetricLightingGenerateCS.hlsl#L34)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 28
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+| Candidate Name|                                                                File                                                                |Fields|Similarity|
+|---------------|------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|    PerFrame   | [src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28) |   2  |   0.28   |
+|  SharedDataCB |                  [src/State.h:162](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/State.h#L162)                  |  13  |   0.21   |
+|  PerGeometry  |                [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)                |  12  |   0.19   |
+|    PerFrame   | [src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50) |  30  |   0.15   |
+|UpdateCubemapCB|[src/Features/DynamicCubemaps.h:41](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/DynamicCubemaps.h#L41)|   1  |   0.15   |
+</details>
+
+---
+
+## HLSL `PerTechnique` (ISVolumetricLightingRaymarchCS.hlsl)
+**HLSL File:** [package/Shaders/ISVolumetricLightingRaymarchCS.hlsl:8](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/ISVolumetricLightingRaymarchCS.hlsl#L8)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 2
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+| Candidate Name|                                                                     File                                                                     |Fields|Similarity|
+|---------------|----------------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|UpdateCubemapCB|     [src/Features/DynamicCubemaps.h:41](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/DynamicCubemaps.h#L41)     |   1  |   0.39   |
+|  VertexColor  |    [src/Features/LightLimitFix.cpp:457](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.cpp#L457)    |   1  |   0.38   |
+| PermutationCB |                       [src/State.h:152](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/State.h#L152)                       |   4  |   0.37   |
+| DispatchCount |                   [src/Utils/Game.h:47](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Utils/Game.h#L47)                   |   2  |   0.36   |
+|     Kernel    |[src/Features/SubsurfaceScattering.h:35](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/SubsurfaceScattering.h#L35)|   1  |   0.34   |
+</details>
+
+---
+
+## HLSL `PerGeometry` (ISWaterBlend.hlsl)
+**HLSL File:** [package/Shaders/ISWaterBlend.hlsl:26](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/ISWaterBlend.hlsl#L26)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 1
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+| Candidate Name|                                                                     File                                                                     |Fields|Similarity|
+|---------------|----------------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  PerGeometry  |                     [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)                     |  12  |   0.46   |
+|  VertexColor  |    [src/Features/LightLimitFix.cpp:457](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.cpp#L457)    |   1  |   0.39   |
+|   PixelData   |   [src/Features/DynamicCubemaps.cpp:68](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/DynamicCubemaps.cpp#L68)   |   1  |   0.36   |
+|GlintParameters|                       [src/TruePBR.h:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/TruePBR.h#L4)                       |   5  |   0.35   |
+|     Kernel    |[src/Features/SubsurfaceScattering.h:35](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/SubsurfaceScattering.h#L35)|   1  |   0.35   |
+</details>
+
+---
+
+## HLSL `PerGeometry` (ISWaterDisplacement.hlsl)
+**HLSL File:** [package/Shaders/ISWaterDisplacement.hlsl:71](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/ISWaterDisplacement.hlsl#L71)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 6
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                               File                                                               |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|   6  |   0.38   |
+|  PerGeometry |               [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)               |  12  |   0.37   |
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.36   |
+|   PerFrame   |[src/Features/TerrainShadows.h:51](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainShadows.h#L51)|   4  |   0.34   |
+|   PerFrame   | [src/Features/LightLimitFix.h:78](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L78) |   4  |   0.29   |
+</details>
+
+---
+
+## HLSL `PerGeometry` (ISWaterFlow.hlsl)
+**HLSL File:** [package/Shaders/ISWaterFlow.hlsl:15](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/ISWaterFlow.hlsl#L15)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 9
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+| Candidate Name |                                                                     File                                                                     |Fields|Similarity|
+|----------------|----------------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|    PerFrame    |      [src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)      |   2  |   0.38   |
+|   PerGeometry  |                     [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)                     |  12  |   0.37   |
+|    PerFrame    |      [src/Features/TerrainShadows.h:51](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainShadows.h#L51)      |   4  |   0.34   |
+|    LightData   |       [src/Features/LightLimitFix.h:38](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L38)       |   9  |   0.32   |
+|DiffusionProfile|[src/Features/SubsurfaceScattering.h:15](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/SubsurfaceScattering.h#L15)|   4  |   0.30   |
+</details>
+
+---
+
+## HLSL `PerGeometry` (ISWorldMap.hlsl)
+**HLSL File:** [package/Shaders/ISWorldMap.hlsl:18](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/ISWorldMap.hlsl#L18)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 3
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                               File                                                               |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  PerGeometry |               [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)               |  12  |   0.49   |
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.42   |
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|   6  |   0.37   |
+|   PerFrame   | [src/Features/LightLimitFix.h:78](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L78) |   4  |   0.35   |
+|   PerFrame   |[src/Features/TerrainShadows.h:51](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainShadows.h#L51)|   4  |   0.35   |
+</details>
+
+---
+
+## HLSL `PerTechnique` (Lighting.hlsl)
+**HLSL File:** [package/Shaders/Lighting.hlsl:603](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Lighting.hlsl#L603)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 3
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                                                File                                                                                |Fields|Similarity|
+|--------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|   PerFrame   |                 [src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)                 |   2  |   0.37   |
+| DispatchList |[src/Features/ScreenSpaceShadows/bend_sss_cpu.h:45](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/ScreenSpaceShadows/bend_sss_cpu.h#L45)|   3  |   0.36   |
+|   PerFrame   |                 [src/Features/TerrainShadows.h:51](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainShadows.h#L51)                 |   4  |   0.35   |
+| DispatchList |[src/Features/ScreenSpaceShadows/bend_sss_cpu.h:45](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/ScreenSpaceShadows/bend_sss_cpu.h#L45)|   4  |   0.34   |
+|ShadowUpdateCB|                 [src/Features/TerrainShadows.h:38](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainShadows.h#L38)                 |   6  |   0.33   |
+</details>
+
+---
+
+## HLSL `PerMaterial` (Lighting.hlsl)
+**HLSL File:** [package/Shaders/Lighting.hlsl:610](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Lighting.hlsl#L610)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 23
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                               File                                                               |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  PerGeometry |               [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)               |  12  |   0.28   |
+| SharedDataCB |                 [src/State.h:162](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/State.h#L162)                 |  13  |   0.24   |
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|  30  |   0.24   |
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.22   |
+|    SSGICB    | [src/Features/ScreenSpaceGI.h:77](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/ScreenSpaceGI.h#L77) |  28  |   0.21   |
+</details>
+
+---
+
+## HLSL `PerGeometry` (Lighting.hlsl)
+**HLSL File:** [package/Shaders/Lighting.hlsl:655](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Lighting.hlsl#L655)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 31
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                               File                                                               |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  PerGeometry |               [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)               |  12  |   0.36   |
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.33   |
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|  30  |   0.18   |
+| SharedDataCB |                 [src/State.h:162](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/State.h#L162)                 |  13  |   0.17   |
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.17   |
+</details>
+
+---
+
+## HLSL `VS_PerFrame` (Lighting.hlsl)
+**HLSL File:** [package/Shaders/Lighting.hlsl:161](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Lighting.hlsl#L161)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 4
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                               File                                                               |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|  30  |   0.40   |
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|   6  |   0.34   |
+|  PerGeometry |               [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)               |  12  |   0.33   |
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.31   |
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.31   |
+</details>
+
+---
+
+## HLSL `AlphaTestRefBuffer` (Lighting.hlsl)
+**HLSL File:** [package/Shaders/Lighting.hlsl:697](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Lighting.hlsl#L697)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 1
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|       Candidate Name       |                                                                             File                                                                             |Fields|Similarity|
+|----------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|          PixelData         |           [src/Features/DynamicCubemaps.cpp:68](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/DynamicCubemaps.cpp#L68)           |   1  |   0.47   |
+|VolumetricLightingDescriptor|                     [src/Features/SkySync.h:54](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/SkySync.h#L54)                     |   1  |   0.33   |
+|         PerGeometry        |                             [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)                             |  12  |   0.30   |
+|         BuiltInMenu        |                              [src/Menu.cpp:353](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Menu.cpp#L353)                              |   1  |   0.29   |
+|       GradientConfig       |[src/Features/LightLimitFIx/ParticleLights.h:21](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFIx/ParticleLights.h#L21)|   1  |   0.28   |
+</details>
+
+---
+
+## HLSL `PerTechnique` (Particle.hlsl)
+**HLSL File:** [package/Shaders/Particle.hlsl:38](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Particle.hlsl#L38)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 1
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+| Candidate Name|                                                                 File                                                                 |Fields|Similarity|
+|---------------|--------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+| DispatchCount |               [src/Utils/Game.h:47](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Utils/Game.h#L47)               |   2  |   0.37   |
+|    Settings   |              [src/Features/VR.h:15](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/VR.h#L15)              |   2  |   0.33   |
+| VertexPosition|[src/Features/LightLimitFix.cpp:462](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.cpp#L462)|   1  |   0.29   |
+|UpdateCubemapCB| [src/Features/DynamicCubemaps.h:41](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/DynamicCubemaps.h#L41) |   1  |   0.29   |
+|  VertexColor  |[src/Features/LightLimitFix.cpp:457](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.cpp#L457)|   1  |   0.28   |
+</details>
+
+---
+
+## HLSL `PerGeometry` (Particle.hlsl)
+**HLSL File:** [package/Shaders/Particle.hlsl:234](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Particle.hlsl#L234)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 2
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+| Candidate Name|                                                                     File                                                                     |Fields|Similarity|
+|---------------|----------------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  PerGeometry  |                     [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)                     |  12  |   0.46   |
+|  VertexColor  |    [src/Features/LightLimitFix.cpp:457](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.cpp#L457)    |   1  |   0.39   |
+|    PerFrame   |      [src/Features/TerrainShadows.h:51](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainShadows.h#L51)      |   4  |   0.37   |
+|GlintParameters|                       [src/TruePBR.h:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/TruePBR.h#L4)                       |   5  |   0.35   |
+|     Kernel    |[src/Features/SubsurfaceScattering.h:35](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/SubsurfaceScattering.h#L35)|   1  |   0.35   |
+</details>
+
+---
+
+## HLSL `cb7` (RunGrass.hlsl)
+**HLSL File:** [package/Shaders/RunGrass.hlsl:128](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/RunGrass.hlsl#L128)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 1
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|       Candidate Name      |                                                                 File                                                                 |Fields|Similarity|
+|---------------------------|--------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|       PermutationCB       |                   [src/State.h:152](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/State.h#L152)                   |   4  |   0.30   |
+|       LightCullingCB      |   [src/Features/LightLimitFix.h:72](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L72)   |   1  |   0.30   |
+|      UpdateCubemapCB      | [src/Features/DynamicCubemaps.h:41](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/DynamicCubemaps.h#L41) |   1  |   0.29   |
+|        VertexColor        |[src/Features/LightLimitFix.cpp:457](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.cpp#L457)|   1  |   0.26   |
+|SpecularMapFilterSettingsCB| [src/Features/DynamicCubemaps.h:26](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/DynamicCubemaps.h#L26) |   1  |   0.26   |
+</details>
+
+---
+
+## HLSL `cb8` (RunGrass.hlsl)
+**HLSL File:** [package/Shaders/RunGrass.hlsl:133](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/RunGrass.hlsl#L133)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 1
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                                     File                                                                     |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|    SSGICB    |       [src/Features/ScreenSpaceGI.h:77](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/ScreenSpaceGI.h#L77)       |  28  |   0.20   |
+|    BlurCB    |[src/Features/SubsurfaceScattering.h:40](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/SubsurfaceScattering.h#L40)|   5  |   0.19   |
+|    BlurCB    |[src/Features/SubsurfaceScattering.h:40](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/SubsurfaceScattering.h#L40)|   5  |   0.19   |
+| SharedDataCB |                       [src/State.h:162](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/State.h#L162)                       |  13  |   0.14   |
+|  RaymarchCB  |  [src/Features/ScreenSpaceShadows.h:29](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/ScreenSpaceShadows.h#L29)  |  11  |   0.13   |
+</details>
+
+---
+
+## HLSL `PerFrame` (RunGrass.hlsl)
+**HLSL File:** [package/Shaders/RunGrass.hlsl:368](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/RunGrass.hlsl#L368)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 3
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                               File                                                               |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|  30  |   0.61   |
+|   PerFrame   |[src/Features/TerrainShadows.h:51](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainShadows.h#L51)|   4  |   0.53   |
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.50   |
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|   6  |   0.49   |
+|   PerFrame   | [src/Features/LightLimitFix.h:78](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L78) |   4  |   0.48   |
+</details>
+
+---
+
+## HLSL `AlphaTestRefCB` (RunGrass.hlsl)
+**HLSL File:** [package/Shaders/RunGrass.hlsl:385](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/RunGrass.hlsl#L385)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 1
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|       Candidate Name       |                                                                             File                                                                             |Fields|Similarity|
+|----------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|          PixelData         |           [src/Features/DynamicCubemaps.cpp:68](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/DynamicCubemaps.cpp#L68)           |   1  |   0.49   |
+|VolumetricLightingDescriptor|                     [src/Features/SkySync.h:54](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/SkySync.h#L54)                     |   1  |   0.34   |
+|         PerGeometry        |                             [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)                             |  12  |   0.31   |
+|         BuiltInMenu        |                              [src/Menu.cpp:353](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Menu.cpp#L353)                              |   1  |   0.30   |
+|       GradientConfig       |[src/Features/LightLimitFIx/ParticleLights.h:21](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFIx/ParticleLights.h#L21)|   1  |   0.29   |
+</details>
+
+---
+
+## HLSL `PerMaterial` (RunGrass.hlsl)
+**HLSL File:** [package/Shaders/RunGrass.hlsl:436](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/RunGrass.hlsl#L436)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 3
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                               File                                                               |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|   PerFrame   | [src/Features/LightLimitFix.h:78](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L78) |   4  |   0.42   |
+|   PerFrame   |[src/Features/TerrainShadows.h:51](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainShadows.h#L51)|   4  |   0.42   |
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|   6  |   0.40   |
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.35   |
+|  ClusterAABB | [src/Features/LightLimitFix.h:51](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L51) |   2  |   0.35   |
+</details>
+
+---
+
+## HLSL `PerGeometry` (Sky.hlsl)
+**HLSL File:** [package/Shaders/Sky.hlsl:171](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Sky.hlsl#L171)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 1
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                                  File                                                                  |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  PerGeometry |                  [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)                  |  12  |   0.45   |
+|   PixelData  |[src/Features/DynamicCubemaps.cpp:68](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/DynamicCubemaps.cpp#L68)|   1  |   0.41   |
+| DispatchCount|                [src/Utils/Game.h:47](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Utils/Game.h#L47)                |   2  |   0.30   |
+|VertexPosition| [src/Features/LightLimitFix.cpp:462](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.cpp#L462) |   1  |   0.30   |
+|  VertexColor | [src/Features/LightLimitFix.cpp:457](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.cpp#L457) |   1  |   0.29   |
+</details>
+
+---
+
+## HLSL `AlphaTestRefCB` (Sky.hlsl)
+**HLSL File:** [package/Shaders/Sky.hlsl:177](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Sky.hlsl#L177)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 1
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|       Candidate Name       |                                                                             File                                                                             |Fields|Similarity|
+|----------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|          PixelData         |           [src/Features/DynamicCubemaps.cpp:68](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/DynamicCubemaps.cpp#L68)           |   1  |   0.49   |
+|VolumetricLightingDescriptor|                     [src/Features/SkySync.h:54](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/SkySync.h#L54)                     |   1  |   0.34   |
+|         PerGeometry        |                             [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)                             |  12  |   0.31   |
+|         BuiltInMenu        |                              [src/Menu.cpp:353](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Menu.cpp#L353)                              |   1  |   0.30   |
+|       GradientConfig       |[src/Features/LightLimitFIx/ParticleLights.h:21](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFIx/ParticleLights.h#L21)|   1  |   0.29   |
+</details>
+
+---
+
+## HLSL `PerTechnique` (Utility.hlsl)
+**HLSL File:** [package/Shaders/Utility.hlsl:314](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Utility.hlsl#L314)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 5
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                                     File                                                                     |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  PerGeometry |                     [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)                     |  12  |   0.51   |
+|    BlurCB    |[src/Features/SubsurfaceScattering.h:40](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/SubsurfaceScattering.h#L40)|   5  |   0.32   |
+| SkylightingCB|         [src/Features/Skylighting.h:43](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/Skylighting.h#L43)         |   7  |   0.30   |
+|  RaymarchCB  |  [src/Features/ScreenSpaceShadows.h:29](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/ScreenSpaceShadows.h#L29)  |  11  |   0.28   |
+|   PerFrame   |      [src/Features/TerrainShadows.h:51](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainShadows.h#L51)      |   4  |   0.26   |
+</details>
+
+---
+
+## HLSL `PerMaterial` (Utility.hlsl)
+**HLSL File:** [package/Shaders/Utility.hlsl:323](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Utility.hlsl#L323)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 2
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|       Candidate Name      |                                                                     File                                                                     |Fields|Similarity|
+|---------------------------|----------------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|       PermutationCB       |                       [src/State.h:152](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/State.h#L152)                       |   4  |   0.41   |
+|         fileAction        |                 [src/ShaderCache.h:712](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/ShaderCache.h#L712)                 |   5  |   0.40   |
+|      GlintParameters      |                       [src/TruePBR.h:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/TruePBR.h#L4)                       |   5  |   0.36   |
+|SpecularMapFilterSettingsCB|     [src/Features/DynamicCubemaps.h:26](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/DynamicCubemaps.h#L26)     |   1  |   0.36   |
+|           Kernel          |[src/Features/SubsurfaceScattering.h:35](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/SubsurfaceScattering.h#L35)|   1  |   0.36   |
+</details>
+
+---
+
+## HLSL `PerGeometry` (Utility.hlsl)
+**HLSL File:** [package/Shaders/Utility.hlsl:100](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Utility.hlsl#L100)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 8
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                               File                                                               |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  PerGeometry |               [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)               |  12  |   0.45   |
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|  30  |   0.24   |
+|    SSGICB    | [src/Features/ScreenSpaceGI.h:77](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/ScreenSpaceGI.h#L77) |  28  |   0.22   |
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.22   |
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.19   |
+</details>
+
+---
+
+## HLSL `AlphaTestRefCB` (Utility.hlsl)
+**HLSL File:** [package/Shaders/Utility.hlsl:361](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Utility.hlsl#L361)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 1
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|       Candidate Name       |                                                                             File                                                                             |Fields|Similarity|
+|----------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|          PixelData         |           [src/Features/DynamicCubemaps.cpp:68](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/DynamicCubemaps.cpp#L68)           |   1  |   0.49   |
+|VolumetricLightingDescriptor|                     [src/Features/SkySync.h:54](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/SkySync.h#L54)                     |   1  |   0.34   |
+|         PerGeometry        |                             [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)                             |  12  |   0.31   |
+|         BuiltInMenu        |                              [src/Menu.cpp:353](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Menu.cpp#L353)                              |   1  |   0.30   |
+|       GradientConfig       |[src/Features/LightLimitFIx/ParticleLights.h:21](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFIx/ParticleLights.h#L21)|   1  |   0.29   |
+</details>
+
+---
+
+## HLSL `PerTechnique` (Water.hlsl)
+**HLSL File:** [package/Shaders/Water.hlsl:330](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Water.hlsl#L330)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 8
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|  Candidate Name |                                                               File                                                               |Fields|Similarity|
+|-----------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|     PerFrame    |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|  30  |   0.30   |
+|   FrameBuffer   |            [src/Streamline.h:100](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Streamline.h#L100)            |  15  |   0.26   |
+|   PerGeometry   |               [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)               |  12  |   0.25   |
+| LightBuildingCB | [src/Features/LightLimitFix.h:64](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L64) |   3  |   0.24   |
+|StrictLightDataCB| [src/Features/LightLimitFix.h:89](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L89) |  11  |   0.24   |
+</details>
+
+---
+
+## HLSL `PerMaterial` (Water.hlsl)
+**HLSL File:** [package/Shaders/Water.hlsl:347](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Water.hlsl#L347)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 14
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|  Candidate Name |                                                               File                                                               |Fields|Similarity|
+|-----------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|   PerGeometry   |               [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)               |  12  |   0.36   |
+|     PerFrame    |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|  30  |   0.28   |
+|   SharedDataCB  |                 [src/State.h:162](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/State.h#L162)                 |  13  |   0.22   |
+|StrictLightDataCB| [src/Features/LightLimitFix.h:89](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L89) |  11  |   0.20   |
+|      SSGICB     | [src/Features/ScreenSpaceGI.h:77](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/ScreenSpaceGI.h#L77) |  28  |   0.20   |
+</details>
+
+---
+
+## HLSL `PerGeometry` (Water.hlsl)
+**HLSL File:** [package/Shaders/Water.hlsl:365](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Water.hlsl#L365)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 8
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                                 File                                                                 |Fields|Similarity|
+|--------------|--------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  PerGeometry |                 [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)                 |  12  |   0.38   |
+|   PerFrame   |  [src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)  |   2  |   0.27   |
+| SharedDataCB |                   [src/State.h:162](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/State.h#L162)                   |  13  |   0.26   |
+|   PerFrame   |  [src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)  |  30  |   0.20   |
+|  VertexColor |[src/Features/LightLimitFix.cpp:457](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.cpp#L457)|   1  |   0.18   |
+</details>
+
+---
+
+## HLSL `PerFrame` (FrameBuffer.hlsli)
+**HLSL File:** [package/Shaders/Common/FrameBuffer.hlsli:7](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Common/FrameBuffer.hlsli#L7)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 28
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                               File                                                               |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.43   |
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|  30  |   0.33   |
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.32   |
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|   6  |   0.32   |
+|   PerFrame   | [src/Features/LightLimitFix.h:78](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L78) |   4  |   0.32   |
 </details>
 
 ---
@@ -910,6 +2713,48 @@ DEBUG: IBLSettings vs Settings: field_diff_count=0, min_fields=5, diff_ratio=0.0
 |   Settings   |     [src/Features/HairSpecular.h:23](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/HairSpecular.h#L23)     |  11  |   0.50   |
 </details>
 
+### HLSL `CPMSettings` (SharedData.hlsli)
+**HLSL File:** [package/Shaders/Common/SharedData.hlsli:39](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Common/SharedData.hlsli#L39)
+
+**No matching C++ struct found**
+
+#### Summary:
+- Total HLSL Fields: 7
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                                   File                                                                   |Fields|Similarity|
+|--------------|------------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|   Settings   | [src/Features/ExtendedMaterials.h:18](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/ExtendedMaterials.h#L18) |   7  |   0.79   |
+|   Settings   |  [src/Features/TerrainVariation.h:20](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainVariation.h#L20)  |   7  |   0.53   |
+|   Settings   |     [src/Features/GrassLighting.h:17](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassLighting.h#L17)     |   5  |   0.51   |
+|   Settings   |               [src/Features/IBL.h:34](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/IBL.h#L34)               |   5  |   0.51   |
+| BendSettings |[src/Features/ScreenSpaceShadows.h:17](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/ScreenSpaceShadows.h#L17)|   5  |   0.48   |
+</details>
+
+### HLSL `CubemapCreatorSettings` (SharedData.hlsli)
+**HLSL File:** [package/Shaders/Common/SharedData.hlsli:51](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Common/SharedData.hlsli#L51)
+
+**No matching C++ struct found**
+
+#### Summary:
+- Total HLSL Fields: 2
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                                  File                                                                  |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|   Settings   |     [src/Features/HairSpecular.h:23](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/HairSpecular.h#L23)     |  11  |   0.70   |
+|   Settings   |[src/Features/ExtendedMaterials.h:18](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/ExtendedMaterials.h#L18)|   7  |   0.68   |
+|   Settings   | [src/Features/TerrainVariation.h:20](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainVariation.h#L20) |   7  |   0.66   |
+|   Settings   |              [src/Features/IBL.h:34](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/IBL.h#L34)              |   5  |   0.62   |
+|   Settings   |     [src/Features/CloudShadows.h:12](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/CloudShadows.h#L12)     |   1  |   0.60   |
+</details>
+
 ### HLSL `TerraOccSettings` (SharedData.hlsli)
 **HLSL File:** [package/Shaders/Common/SharedData.hlsli:59](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Common/SharedData.hlsli#L59)
 
@@ -947,6 +2792,171 @@ DEBUG: IBLSettings vs Settings: field_diff_count=0, min_fields=5, diff_ratio=0.0
 |   Settings   |                 [src/Upscaling.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Upscaling.h#L28)                 |   8  |   0.49   |
 |   Settings   |[src/Features/ExtendedMaterials.h:18](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/ExtendedMaterials.h#L18)|   7  |   0.49   |
 |   Settings   |    [src/Features/GrassLighting.h:17](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassLighting.h#L17)    |   5  |   0.46   |
+</details>
+
+### HLSL `LightLimitFixSettings` (SharedData.hlsli)
+**HLSL File:** [package/Shaders/Common/SharedData.hlsli:67](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Common/SharedData.hlsli#L67)
+
+**C++**: `PerFrame`
+**C++ File:** [src/Features/LightLimitFix.h:78](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L78)
+
+**Match Score:** 0.63
+
+<details open>
+<summary>2 Field Differences</summary>
+
+|       HLSL Type      |         HLSL Field         |       C++ Type       |           C++ Field           |
+|----------------------|----------------------------|----------------------|-------------------------------|
+|         uint         |    EnableContactShadows    |         uint         |      EnableContactShadows     |
+|         uint         |  EnableLightsVisualisation |         uint         |   EnableLightsVisualisation   |
+|         uint         |   LightsVisualisationMode  |         uint         |    LightsVisualisationMode    |
+|<ins>**_float_**</ins>| <ins>**_LightsFar_**</ins> |                      |                               |
+|                      |                            |<ins>**_float_**</ins>|     <ins>**_pad0_**</ins>     |
+|<ins>**_uint4_**</ins>|<ins>**_ClusterSize_**</ins>| <ins>**_uint_**</ins>|<ins>**_ClusterSize[4]_**</ins>|
+</details>
+
+#### Summary:
+- Exact Field Matches: 3
+- High Similarity Field Matches: 1
+- Total HLSL Fields: 5
+- Total C++ Fields: 4
+- Field Name Differences: 2
+- Field Type Differences: 2
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                                  File                                                                  |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|   PerFrame   |    [src/Features/LightLimitFix.h:78](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L78)    |   4  |   0.63   |
+|   Settings   |   [src/Features/LightLimitFix.h:182](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L182)   |  12  |   0.50   |
+|   Settings   |[src/Features/ExtendedMaterials.h:18](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/ExtendedMaterials.h#L18)|   7  |   0.49   |
+|   Settings   |                 [src/Upscaling.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Upscaling.h#L28)                 |   8  |   0.46   |
+|   Settings   |    [src/Features/GrassLighting.h:17](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassLighting.h#L17)    |   5  |   0.46   |
+</details>
+
+### HLSL `WetnessEffectsSettings` (SharedData.hlsli)
+**HLSL File:** [package/Shaders/Common/SharedData.hlsli:76](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Common/SharedData.hlsli#L76)
+
+**C++**: `PerFrame`
+**C++ File:** [src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)
+
+**Match Score:** 0.64
+
+<details open>
+<summary>9 Field Differences</summary>
+
+|        HLSL Type        |             HLSL Field             |               C++ Type              |            C++ Field            |
+|-------------------------|------------------------------------|-------------------------------------|---------------------------------|
+|<ins>**_float4x4_**</ins>|          OcclusionViewProj         |<ins>**_REX::W32::XMFLOAT4X4_**</ins>|        OcclusionViewProj        |
+|          float          |                Time                |                float                |               Time              |
+|          float          |               Raining              |                float                |             Raining             |
+|          float          |               Wetness              |                float                |             Wetness             |
+|          float          |            PuddleWetness           |                float                |          PuddleWetness          |
+|  <ins>**_bool_**</ins>  |        EnableWetnessEffects        |        <ins>**_uint_**</ins>        |       EnableWetnessEffects      |
+|          float          |           MaxRainWetness           |                float                |          MaxRainWetness         |
+|          float          |          MaxPuddleWetness          |                float                |         MaxPuddleWetness        |
+|          float          |           MaxShoreWetness          |                float                |         MaxShoreWetness         |
+|           uint          |             ShoreRange             |                 uint                |            ShoreRange           |
+|          float          |            PuddleRadius            |                float                |           PuddleRadius          |
+|          float          |           PuddleMaxAngle           |                float                |          PuddleMaxAngle         |
+|          float          |          PuddleMinWetness          |                float                |         PuddleMinWetness        |
+|          float          |           MinRainWetness           |                float                |          MinRainWetness         |
+|          float          |             SkinWetness            |                float                |           SkinWetness           |
+|          float          |       WeatherTransitionSpeed       |                float                |      WeatherTransitionSpeed     |
+|  <ins>**_bool_**</ins>  |          EnableRaindropFx          |        <ins>**_uint_**</ins>        |         EnableRaindropFx        |
+|  <ins>**_bool_**</ins>  |           EnableSplashes           |        <ins>**_uint_**</ins>        |          EnableSplashes         |
+|  <ins>**_bool_**</ins>  |            EnableRipples           |        <ins>**_uint_**</ins>        |          EnableRipples          |
+|          float          |<ins>**_RaindropGridSizeRcp_**</ins>|                float                |<ins>**_RaindropGridSize_**</ins>|
+|          float          |<ins>**_RaindropIntervalRcp_**</ins>|                float                |<ins>**_RaindropInterval_**</ins>|
+|          float          |           RaindropChance           |                float                |          RaindropChance         |
+|          float          |          SplashesLifetime          |                float                |         SplashesLifetime        |
+|          float          |          SplashesStrength          |                float                |         SplashesStrength        |
+|          float          |          SplashesMinRadius         |                float                |        SplashesMinRadius        |
+|          float          |          SplashesMaxRadius         |                float                |        SplashesMaxRadius        |
+|          float          |           RippleStrength           |                float                |          RippleStrength         |
+|          float          |            RippleRadius            |                float                |           RippleRadius          |
+|          float          |            RippleBreadth           |                float                |          RippleBreadth          |
+|          float          | <ins>**_RippleLifetimeRcp_**</ins> |                float                | <ins>**_RippleLifetime_**</ins> |
+| <ins>**_float3_**</ins> |        <ins>**_pad0_**</ins>       |        <ins>**_uint_**</ins>        |     <ins>**_pad0[3]_**</ins>    |
+</details>
+
+#### Summary:
+- Exact Field Matches: 22
+- High Similarity Field Matches: 3
+- Total HLSL Fields: 30
+- Total C++ Fields: 30
+- Field Name Differences: 3
+- Field Type Differences: 6
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                               File                                                               |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|  30  |   0.64   |
+|   Settings   |[src/Features/WetnessEffects.h:19](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L19)|  25  |   0.52   |
+|   Settings   |  [src/Features/HairSpecular.h:23](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/HairSpecular.h#L23)  |  11  |   0.32   |
+|   Settings   |[src/Features/LightLimitFix.h:182](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L182)|  12  |   0.31   |
+|   Settings   | [src/Features/GrassLighting.h:17](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassLighting.h#L17) |   5  |   0.31   |
+</details>
+
+### HLSL `SkylightingSettings` (SharedData.hlsli)
+**HLSL File:** [package/Shaders/Common/SharedData.hlsli:120](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Common/SharedData.hlsli#L120)
+
+**No matching C++ struct found**
+
+#### Summary:
+- Total HLSL Fields: 7
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+| Candidate Name|                                                               File                                                               |Fields|Similarity|
+|---------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+| SkylightingCB |   [src/Features/Skylighting.h:43](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/Skylighting.h#L43)   |   7  |   0.59   |
+|    Settings   |   [src/Features/Skylighting.h:35](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/Skylighting.h#L35)   |   4  |   0.41   |
+|LightBuildingCB| [src/Features/LightLimitFix.h:64](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L64) |   3  |   0.40   |
+|    Settings   |[src/Features/WetnessEffects.h:19](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L19)|  25  |   0.39   |
+|    Settings   | [src/Features/GrassLighting.h:17](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassLighting.h#L17) |   5  |   0.36   |
+</details>
+
+### HLSL `CloudShadowsSettings` (SharedData.hlsli)
+**HLSL File:** [package/Shaders/Common/SharedData.hlsli:134](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Common/SharedData.hlsli#L134)
+
+**C++**: `Settings`
+**C++ File:** [src/Features/CloudShadows.h:12](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/CloudShadows.h#L12)
+
+**Match Score:** 1.10
+
+<details open>
+<summary>1 Field Differences</summary>
+
+|       HLSL Type       |      HLSL Field     |       C++ Type       |       C++ Field       |
+|-----------------------|---------------------|----------------------|-----------------------|
+|         float         |       Opacity       |         float        |        Opacity        |
+|<ins>**_float3_**</ins>|<ins>**_pad0_**</ins>|<ins>**_float_**</ins>|<ins>**_pad[3]_**</ins>|
+</details>
+
+#### Summary:
+- Exact Field Matches: 1
+- High Similarity Field Matches: 1
+- Total HLSL Fields: 1
+- Total C++ Fields: 1
+- Field Name Differences: 1
+- Field Type Differences: 0
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|       Candidate Name      |                                                                  File                                                                  |Fields|Similarity|
+|---------------------------|----------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|          Settings         |     [src/Features/CloudShadows.h:12](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/CloudShadows.h#L12)     |   1  |   1.10   |
+|SpecularMapFilterSettingsCB|  [src/Features/DynamicCubemaps.h:26](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/DynamicCubemaps.h#L26)  |   1  |   0.65   |
+|          Settings         |[src/Features/ExtendedMaterials.h:18](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/ExtendedMaterials.h#L18)|   7  |   0.64   |
+|          Settings         | [src/Features/TerrainVariation.h:20](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainVariation.h#L20) |   7  |   0.64   |
+|          Settings         |     [src/Features/HairSpecular.h:23](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/HairSpecular.h#L23)     |  11  |   0.60   |
 </details>
 
 ### HLSL `LODBlendingSettings` (SharedData.hlsli)
@@ -1121,6 +3131,98 @@ DEBUG: IBLSettings vs Settings: field_diff_count=0, min_fields=5, diff_ratio=0.0
 
 ---
 
+## HLSL `PreviousBonesBuffer` (Skinned.hlsli)
+**HLSL File:** [package/Shaders/Common/Skinned.hlsli:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Common/Skinned.hlsli#L4)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 1
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+| Candidate Name|                                                                  File                                                                  |Fields|Similarity|
+|---------------|----------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|   PixelData   |[src/Features/DynamicCubemaps.cpp:68](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/DynamicCubemaps.cpp#L68)|   1  |   0.24   |
+|  FrameBuffer  |               [src/Streamline.h:100](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Streamline.h#L100)               |  15  |   0.23   |
+|  BufferUnion  |      [src/ShaderTools/BSShader.h:46](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/ShaderTools/BSShader.h#L46)      |   3  |   0.17   |
+|UpdateCubemapCB|  [src/Features/DynamicCubemaps.h:41](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/DynamicCubemaps.h#L41)  |   1  |   0.15   |
+|    PerFrame   |   [src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)   |   2  |   0.15   |
+</details>
+
+---
+
+## HLSL `BonesBuffer` (Skinned.hlsli)
+**HLSL File:** [package/Shaders/Common/Skinned.hlsli:9](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Common/Skinned.hlsli#L9)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 1
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+| Candidate Name|                                                                   File                                                                   |Fields|Similarity|
+|---------------|------------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  FrameBuffer  |                [src/Streamline.h:100](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Streamline.h#L100)                |  15  |   0.27   |
+|  BufferUnion  |       [src/ShaderTools/BSShader.h:46](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/ShaderTools/BSShader.h#L46)       |   3  |   0.23   |
+|  BendSettings |[src/Features/ScreenSpaceShadows.h:17](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/ScreenSpaceShadows.h#L17)|   5  |   0.15   |
+|    PerFrame   |    [src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)    |   2  |   0.14   |
+|GlintParameters|                     [src/TruePBR.h:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/TruePBR.h#L4)                     |   5  |   0.13   |
+</details>
+
+---
+
+## HLSL `VRValues` (VR.hlsli)
+**HLSL File:** [package/Shaders/Common/VR.hlsli:12](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Common/VR.hlsli#L12)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 4
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                               File                                                               |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|   PerFrame   |[src/Features/TerrainShadows.h:51](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainShadows.h#L51)|   4  |   0.32   |
+|   PerFrame   |[src/Features/GrassCollision.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassCollision.h#L28)|   2  |   0.31   |
+|   Settings   |  [src/Features/HairSpecular.h:23](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/HairSpecular.h#L23)  |  11  |   0.30   |
+|ShadowUpdateCB|[src/Features/TerrainShadows.h:38](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainShadows.h#L38)|   6  |   0.28   |
+|   Settings   |[src/Features/LightLimitFix.h:182](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L182)|  12  |   0.28   |
+</details>
+
+---
+
+## HLSL `DisplacementParams` (ExtendedMaterials.hlsli)
+**HLSL File:** [features/Extended Materials/Shaders/ExtendedMaterials/ExtendedMaterials.hlsli:12](https://github.com/doodlum/skyrim-community-shaders/blob/dev/features/Extended%20Materials/Shaders/ExtendedMaterials/ExtendedMaterials.hlsli#L12)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 4
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+| Candidate Name|                                                                                File                                                                                |Fields|Similarity|
+|---------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|    PerFrame   |                 [src/Features/TerrainShadows.h:51](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainShadows.h#L51)                 |   4  |   0.37   |
+|GlintParameters|                                  [src/TruePBR.h:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/TruePBR.h#L4)                                  |   5  |   0.32   |
+|  DispatchData |[src/Features/ScreenSpaceShadows/bend_sss_cpu.h:39](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/ScreenSpaceShadows/bend_sss_cpu.h#L39)|   2  |   0.32   |
+|UpdateCubemapCB|                [src/Features/DynamicCubemaps.h:41](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/DynamicCubemaps.h#L41)                |   1  |   0.31   |
+|  GameSetting  |                       [src/Utils/GameSetting.h:18](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Utils/GameSetting.h#L18)                       |   3  |   0.31   |
+</details>
+
+---
+
 ## HLSL `ClusterAABB` (Common.hlsli)
 **HLSL File:** [features/Light Limit Fix/Shaders/LightLimitFix/Common.hlsli:21](https://github.com/doodlum/skyrim-community-shaders/blob/dev/features/Light%20Limit%20Fix/Shaders/LightLimitFix/Common.hlsli#L21)
 
@@ -1156,6 +3258,29 @@ DEBUG: IBLSettings vs Settings: field_diff_count=0, min_fields=5, diff_ratio=0.0
 |     PerFrame    | [src/Features/LightLimitFix.h:78](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L78) |   4  |   0.33   |
 |     PerFrame    |[src/Features/TerrainShadows.h:51](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainShadows.h#L51)|   4  |   0.33   |
 |HeightMapMetadata|[src/Features/TerrainShadows.h:27](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainShadows.h#L27)|   5  |   0.32   |
+</details>
+
+---
+
+## HLSL `Light` (Common.hlsli)
+**HLSL File:** [features/Light Limit Fix/Shaders/LightLimitFix/Common.hlsli:34](https://github.com/doodlum/skyrim-community-shaders/blob/dev/features/Light%20Limit%20Fix/Shaders/LightLimitFix/Common.hlsli#L34)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 9
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|  Candidate Name |                                                              File                                                              |Fields|Similarity|
+|-----------------|--------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|    LightData    |[src/Features/LightLimitFix.h:38](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L38)|   9  |   0.74   |
+|    LightData    |[src/Features/LightLimitFix.h:38](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L38)|   9  |   0.66   |
+|StrictLightDataCB|[src/Features/LightLimitFix.h:89](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L89)|  11  |   0.64   |
+| LightBuildingCB |[src/Features/LightLimitFix.h:64](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L64)|   3  |   0.44   |
+|  SkylightingCB  |  [src/Features/Skylighting.h:43](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/Skylighting.h#L43)  |   7  |   0.41   |
 </details>
 
 ---
@@ -1196,6 +3321,29 @@ DEBUG: IBLSettings vs Settings: field_diff_count=0, min_fields=5, diff_ratio=0.0
 |  PositionOpt  |  [src/Features/LightLimitFix.h:32](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L32)  |   1  |   0.49   |
 |   LightData   |  [src/Features/LightLimitFix.h:38](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L38)  |   9  |   0.44   |
 |UpdateCubemapCB|[src/Features/DynamicCubemaps.h:41](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/DynamicCubemaps.h#L41)|   1  |   0.40   |
+</details>
+
+---
+
+## HLSL `StochasticOffsets` (TerrainVariation.hlsli)
+**HLSL File:** [features/Terrain Variation/Shaders/TerrainVariation/TerrainVariation.hlsli:12](https://github.com/doodlum/skyrim-community-shaders/blob/dev/features/Terrain%20Variation/Shaders/TerrainVariation/TerrainVariation.hlsli#L12)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 4
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                                   File                                                                   |Fields|Similarity|
+|--------------|------------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|   PerFrame   |    [src/Features/TerrainShadows.h:51](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainShadows.h#L51)    |   4  |   0.34   |
+|   Settings   |[src/Features/VolumetricLighting.h:20](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/VolumetricLighting.h#L20)|  10  |   0.31   |
+|   Settings   |                  [src/Upscaling.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Upscaling.h#L28)                  |   8  |   0.27   |
+|   Settings   | [src/Features/ExtendedMaterials.h:18](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/ExtendedMaterials.h#L18) |   7  |   0.27   |
+|   Settings   |     [src/Features/GrassLighting.h:17](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/GrassLighting.h#L17)     |   5  |   0.27   |
 </details>
 
 ---
@@ -1245,5 +3393,120 @@ DEBUG: IBLSettings vs Settings: field_diff_count=0, min_fields=5, diff_ratio=0.0
 |   PerFrame   |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|  30  |   0.19   |
 |   PerFrame   |[src/Features/TerrainShadows.h:51](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainShadows.h#L51)|   4  |   0.19   |
 | SharedDataCB |                 [src/State.h:162](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/State.h#L162)                 |  13  |   0.19   |
+</details>
+
+---
+
+## HLSL `DiffuseOutput` (Water.hlsl)
+**HLSL File:** [package/Shaders/Water.hlsl:663](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Water.hlsl#L663)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 4
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+| Candidate Name |                                                                              File                                                                              |Fields|Similarity|
+|----------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|DiffusionProfile|         [src/Features/SubsurfaceScattering.h:15](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/SubsurfaceScattering.h#L15)         |   4  |   0.34   |
+|  FrustumSplit  |[src/EngineFixes/ShadowmapCascadeCullingFix.h:15](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/EngineFixes/ShadowmapCascadeCullingFix.h#L15)|   2  |   0.32   |
+|  BendSettings  |           [src/Features/ScreenSpaceShadows.h:17](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/ScreenSpaceShadows.h#L17)           |   5  |   0.32   |
+|    Settings    |                             [src/Upscaling.h:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Upscaling.h#L28)                             |   8  |   0.31   |
+|    Settings    |            [src/Features/ExtendedMaterials.h:18](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/ExtendedMaterials.h#L18)            |   7  |   0.31   |
+</details>
+
+---
+
+## HLSL `SurfaceProperties` (PBR.hlsli)
+**HLSL File:** [package/Shaders/Common/PBR.hlsli:58](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Common/PBR.hlsli#L58)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 19
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|  Candidate Name |                                                               File                                                               |Fields|Similarity|
+|-----------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|     PerFrame    |[src/Features/WetnessEffects.h:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L50)|  30  |   0.28   |
+|     Settings    |[src/Features/WetnessEffects.h:19](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/WetnessEffects.h#L19)|  25  |   0.28   |
+|   FrameBuffer   |            [src/Streamline.h:100](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Streamline.h#L100)            |  15  |   0.28   |
+|StrictLightDataCB| [src/Features/LightLimitFix.h:89](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L89) |  11  |   0.22   |
+|   PerGeometry   |               [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)               |  12  |   0.21   |
+</details>
+
+---
+
+## HLSL `LightProperties` (PBR.hlsli)
+**HLSL File:** [package/Shaders/Common/PBR.hlsli:116](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Common/PBR.hlsli#L116)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 2
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|  Candidate Name |                                                                   File                                                                   |Fields|Similarity|
+|-----------------|------------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|    LightGrid    |     [src/Features/LightLimitFix.h:57](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L57)     |   2  |   0.44   |
+|  LightCullingCB |     [src/Features/LightLimitFix.h:72](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L72)     |   1  |   0.40   |
+| GlintParameters |                     [src/TruePBR.h:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/TruePBR.h#L4)                     |   5  |   0.39   |
+|     Settings    |[src/Features/VolumetricLighting.h:20](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/VolumetricLighting.h#L20)|   6  |   0.35   |
+|HeightMapMetadata|    [src/Features/TerrainShadows.h:27](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainShadows.h#L27)    |   5  |   0.33   |
+</details>
+
+---
+
+## HLSL `ShadowData` (ShadowSampling.hlsli)
+**HLSL File:** [package/Shaders/Common/ShadowSampling.hlsli:13](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Common/ShadowSampling.hlsli#L13)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 12
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|Candidate Name|                                                               File                                                               |Fields|Similarity|
+|--------------|----------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  PerGeometry |               [src/Deferred.h:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Deferred.h#L60)               |  12  |   0.56   |
+| SharedDataCB |                 [src/State.h:162](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/State.h#L162)                 |  13  |   0.35   |
+|ShadowUpdateCB|[src/Features/TerrainShadows.h:38](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/TerrainShadows.h#L38)|   6  |   0.24   |
+|   LightData  | [src/Features/LightLimitFix.h:38](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L38) |   9  |   0.20   |
+|   LightData  | [src/Features/LightLimitFix.h:38](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L38) |   9  |   0.20   |
+</details>
+
+---
+
+## HLSL `GlintCachedVars` (Glints2023.hlsli)
+**HLSL File:** [package/Shaders/Common/Glints/Glints2023.hlsli:215](https://github.com/doodlum/skyrim-community-shaders/blob/dev/package/Shaders/Common/Glints/Glints2023.hlsli#L215)
+
+**No matching C++ struct found**
+
+### Summary:
+- Total HLSL Fields: 3
+- Status: Unmatched
+
+<details>
+<summary>Top 5 of 70 Candidates Reviewed</summary>
+
+|   Candidate Name  |                                                                                File                                                                                |Fields|Similarity|
+|-------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|------|----------|
+|  GlintParameters  |                                  [src/TruePBR.h:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/TruePBR.h#L4)                                  |   5  |   0.38   |
+|CachedParticleLight|                  [src/Features/LightLimitFix.h:99](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L99)                  |   3  |   0.35   |
+|   LightCullingCB  |                  [src/Features/LightLimitFix.h:72](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L72)                  |   1  |   0.34   |
+|     LightGrid     |                  [src/Features/LightLimitFix.h:57](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/LightLimitFix.h#L57)                  |   2  |   0.34   |
+|    DispatchData   |[src/Features/ScreenSpaceShadows/bend_sss_cpu.h:39](https://github.com/doodlum/skyrim-community-shaders/blob/dev/src/Features/ScreenSpaceShadows/bend_sss_cpu.h#L39)|   2  |   0.32   |
 </details>
 

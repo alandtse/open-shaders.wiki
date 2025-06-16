@@ -82,8 +82,17 @@ Be careful with injected meshes though, I'm replacing models here and there, so 
 <details>
   <summary>
 
-## Does CS work with the Skyrim Upscaler and Reshade?</summary>
+## Does CS work with the Skyrim Upscaler?</summary>
   <p>Yes, but only the <a href='https://www.nexusmods.com/skyrimspecialedition/mods/80343'>Nexus version</a> of the Upscaler is supported. Other versions may or may not work.
+The Frame Generation is however not supported, it needs to be disabled either in the JSON or in the menu and a restart is required before installing the upscaler. Go to the location: "SKSE\Plugins\CommunityShaders" and open "SettingsUser.json" (if not present, open "SettingsDefault.json") and set "frameGenerationMode": 0.
+</p>
+</details>
+
+<details>
+  <summary>
+
+## Does CS work with Reshade?</summary>
+  <p>Yes, to have the Reshade effects render below the UI, be sure to rename the dxgi.dll to Reshade64.dll. This will also ensure compatibility with the Frame Generation feature.
 </p>
 </details>
 

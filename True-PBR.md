@@ -37,7 +37,7 @@ To tweak PBR settings for the mesh the following parameters of BSShaderProperty 
 
 ### Batch mesh patching
 
-To set up PBR meshes in batch, you can use [ParallxGen](https://www.nexusmods.com/skyrimspecialedition/mods/120946). Patching is useful when retexturing vanilla meshes because there are thousands of them and users might have custom mesh additions or mesh fixes using the same textures. ParallaxGen now includes functionality of PbrNifPatcher and development will continue there. Read the original [PbrNifPatcher](https://github.com/ThePagi/PBRNifPatcher) page for the description of all available properties for patching.
+To set up PBR meshes in batch, you can use [PGPatcher (formerly ParallxGen)](https://www.nexusmods.com/skyrimspecialedition/mods/120946). Patching is useful when retexturing vanilla meshes because there are thousands of them and users might have custom mesh additions or mesh fixes using the same textures. Check the [PG mod author wiki](https://github.com/hakasapl/PGPatcher/wiki/Mod-Authors) for details on the json configs. PbrNifPatcher is ultra obsolete and fully replaced by PGPatcher, there is no need to use it nowadays.
 
 
 ### Viewing PBR properties in Nifskope (PBR Add-on)

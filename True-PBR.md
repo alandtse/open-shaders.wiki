@@ -123,7 +123,7 @@ Hair model is a completely different shading model so incompatible with anything
 
 
 ### Multilayer Parallax (WIP)
-Multilayer Parallax (MLP) is an advanced texturing technique used in 3D rendering to create the illusion of depth on a surface without the need for complex geometry. It enhances the standard parallax mapping technique by layering multiple textures, giving the impression of a detailed 3D surface with rich depth, such as the inside of a brick wall, deep cracks, or layered materials like soil or rock.
+Multilayer Parallax (MLP) is an advanced texturing technique used in 3D rendering to create the illusion of depth on a surface without the need for complex geometry. It enhances the standard parallax mapping technique by layering multiple textures, giving the impression of a detailed 3D surface with rich depth, such as the inside of a brick wall, deep cracks, or layered materials like soil or rock. It can be used with normal meshes, but not with terrain.
 
 Parameters:
 * Enabled by MultilayerParallax flag + MultilayerParallax shader type

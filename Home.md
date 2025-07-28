@@ -117,22 +117,23 @@ graph LR;
     Def-->TerraBlend
     PBR-->Sparkly
     PBR-->Water
+    PBR-->ProcGrass
+    PBR-->SkinSpec
+    IBL-->TOD
+    LL-->TOD
+    SkySync-->TOD
     TOD-->PhySky
     TOD-->MiscWeather
     TOD-->HFog
     TOD-->Vol
+    TOD-->ProcSun
     Post-->MB
     Post-->DOF
     Post-->Bloom
     Post-->TOD
     Post-->Eye
     WP-->Water
-    PBR-->ProcGrass
-    IBL-->TOD
-    LL-->TOD
-    SkySync-->TOD
-    TOD-->ProcSun
-    PBR-->SkinSpec
+
 ```
 
 # Testing

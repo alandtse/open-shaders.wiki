@@ -14,6 +14,7 @@ Please ensure you match this to avoid compilation errors.
 |----------------|----------------------------|------------|------|------|------|
 | Grass          | Grass Collisions           | Yes        | Yes  | Yes  | No   |
 |                | Grass Lighting             | Yes        | Yes  | Yes  | No   |
+|                | Procedural grass           | WIP        | No   | WIP  | No   |
 | Water          | Water Parallax             | Yes        | Yes  | Yes  | No   |
 |                | Water Blending             | Yes        | Yes  | Yes  |      |
 |                | Water caustic              | Yes        | Yes  | Yes  | No   |
@@ -22,10 +23,15 @@ Please ensure you match this to avoid compilation errors.
 |                | Light Limit Fix            | Yes        | No   | Yes  | No   |
 |                | Indirect Lighting / SSGI   | Yes        | Yes  | Yes  |      |
 |                | Tree LoD Lighting          | Yes        | No   | Yes  | No   |
+|                | Image Based Lighting       | Yes        | Yes  | Yes  |      |
+|                | Inverse Square Lighting    | Yes        | No   | Yes  | No   |
+|                | Linear Lighting            | WIP        | No   | WIP  | No   |
 | Shadows        | Normalmap Shadows          | No         | Yes  | No   | Yes  |
 |                | Screen-Space Shadows       | Yes        | Yes  | Yes  | Yes  |
 |                | Distant Shadows            | Yes        | Yes  |      | Yes  |
 |                | Ambient Occlusion          | Yes        | Yes  | Yes  | Yes  |
+|                | Interior Sun Shadows       | Yes        | No   | Yes  | No   |
+|                | Effect Shadows             | Yes        | No   | Yes  | No   |
 | Rain           | Wet Surfaces               | Yes        | Yes  | Yes  | Yes  |
 |                | Puddles                    | Yes        | No   | Yes  | No   |
 |                | Dynamic rain drops         | Yes        | No   | Yes  | No   |
@@ -35,24 +41,36 @@ Please ensure you match this to avoid compilation errors.
 |                | Procedural Sun             | WIP        | Yes  |      | Yes  |
 |                | Cloud Shadows              | Yes        | Yes  | Yes  | Yes  |
 |                | Skylighting                | Yes        | Yes  | Yes  |      |
+|                | Sky Sync                   | Yes        | No*  | Yes  | No   |
+|                | Volumetric Clouds          | WIP        | No   | WIP  | No   |
+|                | Atmospheric Scattering     | WIP        | Yes  | WIP  | Yes  |
+|                | Custom weather system      | WIP        | No   | WIP  | No   |
 | Terrain        | Terrain Parallax           | Yes        | Yes  | Yes  | No   |
 |                | Terrain Blending           | WIP        | Yes  | Yes  | No   |
 |                | Terrain Shadows            | Yes        | Yes  | Yes  | No   |
 |                | Terrain Helper             | Yes        | Yes  | Yes  | Yes  |
+|                | Terrain Variation          | Yes        | No   | Yes  | No   |
 | Actors         | Skin Specular              | WIP        | Yes  |      | Yes  |
 |                | Subsurface Scattering      | Yes        | Yes  | Yes  | Yes  |
+|                | Hair Specular              | Yes        | No   | Yes  | No   |
+|                | Advanced Skin Shaders      | WIP        | No   | WIP  | No   |
 | Objects        | Object Parallax            | Yes        | Yes  | Yes  | Yes  |
 |                | Physically Based Rendering | Yes        | No   | Yes  | No   |
 |                | Dynamic Cubemaps           | Yes        | Yes  | Yes  | Yes  |
 |                | Extended Translucency      | Yes        | No   | Yes  | No   |
-| Screen effects | Depth of Field             | No         | Yes  | n.a. | n.a. |
+|                | Dynamic snow cover         | WIP        | No   | WIP  | No   |
+| Screen effects | Depth of Field             | WIP        | Yes  | n.a. | n.a. |
 |                | Bloom                      | WIP        | Yes  | Yes  | Yes  |
-|                | HDR                        | Yes        | Yes  | Yes  | Yes  |
-|                | Adaptation                 | WIP        | Yes  | Yes  | Yes  |
+|                | HDR rendering              | Yes        | Yes  | Yes  | Yes  |
+|                | Eye Adaptation             | WIP        | Yes  | Yes  | Yes  |
+|                | Lens Effects               | WIP        | Yes  | WIP  |      |
+|                | Customizable Post-Processing| WIP        | Yes  | WIP  | Yes  |
+|                | Lut Loading                | WIP        | Yes  | WIP  | Yes  |
+|                | Motion Blur                | WIP        | Yes  | WIP  | Yes  |
+|                | HDR output                 | WIP        | No   | WIP  | No   |
 | Performance    | Upscaling Technologies     | Beta       | No*  | WIP  | No*  |
 |                | FSR AA / DLAA              | Yes        | No*  | Yes  | No*  |
 |                | Framegen (DLSS)            | Yes        | No*  | No   | No   |
-|                | Variable rate shading /FFR | WIP        | No   | WIP  | No   |
 
 \* can be achieved via 3rd party mod
 

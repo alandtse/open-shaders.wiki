@@ -17,7 +17,7 @@ Please ensure you match this to avoid compilation errors.
 |                | Procedural grass           | WIP        | No   | WIP  | No   |
 | Water          | Water Parallax             | Yes        | Yes  | Yes  | No   |
 |                | Water Blending             | Yes        | Yes  | Yes  |      |
-|                | Water caustic              | Yes        | Yes  | Yes  | No   |
+|                | Water caustics             | Yes        | Yes  | Yes  | No   |
 |                | Screen Space Reflections   | Yes        | Yes  | Yes  | No   |
 | Lights         | Particle Lights            | Yes        | Yes  | Yes  | Yes  |
 |                | Light Limit Fix            | Yes        | No   | Yes  | No   |
@@ -82,14 +82,14 @@ graph LR;
     Post[Postprocessing]
     TerraBlend[Terrain Blending]
     SSS[Subsurface Scattering]
-    SSIL[SSAO/IL]
+    SSGI[SSGI]
     Skylighting
     TOD[TOD/Weather]
     VHDR[VHDR Revamp]
     HFog[Simple Height Fog]
     PhySky[Physical Sky]
     MiscWeather[Misc. Weather Elements]
-    Vol[Volumetrics Fog/Clouds]
+    Vol[Volumetric Fog/Clouds]
     PBR
     MB[Motion Blur]
     Water[Better Water]
@@ -100,11 +100,18 @@ graph LR;
     Bloom[Better Bloom]
     WP[Water Parallax]
     SSR[Better SSR]
-    
+    Eye[Better Eye Adaptation]
+    ProcGrass[Procedural Grass]
+    IBL[Image Based Lighting]
+    LL[Linear Lighting]
+    SkySync[Sky Sync]
+    ProcSun[Procedural Sun]
+    SkinSpec[Skin Specular]
+
     SSS-->Snow
     Sparkly-->Snow
     Def-->SSS;
-    Def-->SSIL-->Skylighting
+    Def-->SSGI-->Skylighting
     Def-->Water
     Def-->SSR
     Def-->TerraBlend
@@ -116,9 +123,16 @@ graph LR;
     TOD-->Vol
     Post-->MB
     Post-->DOF
-    Post-->VHDR-->Bloom
+    Post-->Bloom
     Post-->TOD
+    Post-->Eye
     WP-->Water
+    PBR-->ProcGrass
+    IBL-->TOD
+    LL-->TOD
+    SkySync-->TOD
+    TOD-->ProcSun
+    PBR-->SkinSpec
 ```
 
 # Testing

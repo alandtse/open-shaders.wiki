@@ -85,7 +85,6 @@ graph LR;
     SSGI[SSGI]
     Skylighting
     TOD[TOD/Weather]
-    VHDR[VHDR Revamp]
     HFog[Simple Height Fog]
     PhySky[Physical Sky]
     MiscWeather[Misc. Weather Elements]
@@ -94,8 +93,7 @@ graph LR;
     MB[Motion Blur]
     Water[Better Water]
     Sparkly[Sparkly Snow]
-    Snow[Better Snow]
-    RT[Full Ray Tracing]
+    Snow[Dynamic Snow Cover]
     DOF[Depth of Field]
     Bloom[Better Bloom]
     WP[Water Parallax]
@@ -107,6 +105,8 @@ graph LR;
     SkySync[Sky Sync]
     ProcSun[Procedural Sun]
     SkinSpec[Skin Specular]
+    Wlod[Improved Water Lod]
+    RT[Full Ray Tracing]
 
     SSS-->Snow
     Sparkly-->Snow
@@ -122,6 +122,7 @@ graph LR;
     IBL-->TOD
     LL-->TOD
     SkySync-->TOD
+    Snow-->TOD
     TOD-->PhySky
     TOD-->MiscWeather
     TOD-->HFog
@@ -132,7 +133,7 @@ graph LR;
     Post-->Bloom
     Post-->TOD
     Post-->Eye
-    WP-->Water
+    WP-->Water-->Wlod
 
 ```
 

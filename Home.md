@@ -16,40 +16,42 @@ Please ensure you match this to avoid compilation errors.
 |                | Grass Lighting             | Yes        | Yes  | Yes  | No   |
 | Water          | Water Parallax             | Yes        | Yes  | Yes  | No   |
 |                | Water Blending             | Yes        | Yes  | Yes  |      |
-|                | Water caustic              | Yes        | No   | Yes  | No   |
+|                | Water caustic              | Yes        | Yes  | Yes  | No   |
 |                | Screen Space Reflections   | Yes        | Yes  | Yes  | No   |
 | Lights         | Particle Lights            | Yes        | Yes  | Yes  | Yes  |
 |                | Light Limit Fix            | Yes        | No   | Yes  | No   |
-|                | Indirect Lighting / SSGI   | Yes       | Yes  | Yes |      |
+|                | Indirect Lighting / SSGI   | Yes        | Yes  | Yes  |      |
 |                | Tree LoD Lighting          | Yes        | No   | Yes  | No   |
 | Shadows        | Normalmap Shadows          | No         | Yes  | No   | Yes  |
 |                | Screen-Space Shadows       | Yes        | Yes  | Yes  | Yes  |
 |                | Distant Shadows            | Yes        | Yes  |      | Yes  |
-|                | Ambient Occlusion          | Yes       | Yes  | Yes | Yes  |
+|                | Ambient Occlusion          | Yes        | Yes  | Yes  | Yes  |
 | Rain           | Wet Surfaces               | Yes        | Yes  | Yes  | Yes  |
 |                | Puddles                    | Yes        | No   | Yes  | No   |
-|                | Dynamic rain drops         | WIP        | No   | Yes  | No   |
-| Sky            | Sun Rays                   | Yes       | Yes  | Yes  | Yes  |
-|                | Sun Glare                  | No         | Yes  |      | Yes  |
-|                | Volumetric Rays            | Yes       | Yes  | Yes  | Yes  |
+|                | Dynamic rain drops         | Yes        | No   | Yes  | No   |
+| Sky            | Sun Rays                   | Yes        | Yes  | Yes  | Yes  |
+|                | Sun Glare                  | WIP        | Yes  |      | Yes  |
+|                | Volumetric Rays            | Yes        | Yes  | Yes  | Yes  |
 |                | Procedural Sun             | WIP        | Yes  |      | Yes  |
-|                | Cloud Shadows              | Yes       | Yes  | Yes | Yes  |
-|                | Skylighting                | Yes         | Yes  | Yes |      |
+|                | Cloud Shadows              | Yes        | Yes  | Yes  | Yes  |
+|                | Skylighting                | Yes        | Yes  | Yes  |      |
 | Terrain        | Terrain Parallax           | Yes        | Yes  | Yes  | No   |
-|                | Terrain Blending           | Yes       | Yes  | Yes  | No   |
+|                | Terrain Blending           | WIP        | Yes  | Yes  | No   |
 |                | Terrain Shadows            | Yes        | Yes  | Yes  | No   |
+|                | Terrain Helper             | Yes        | Yes  | Yes  | Yes  |
 | Actors         | Skin Specular              | WIP        | Yes  |      | Yes  |
 |                | Subsurface Scattering      | Yes        | Yes  | Yes  | Yes  |
 | Objects        | Object Parallax            | Yes        | Yes  | Yes  | Yes  |
-|                | Physically Based Rendering | Yes       | No   | Yes  | No   |
+|                | Physically Based Rendering | Yes        | No   | Yes  | No   |
 |                | Dynamic Cubemaps           | Yes        | Yes  | Yes  | Yes  |
+|                | Extended Translucency      | Yes        | No   | Yes  | No   |
 | Screen effects | Depth of Field             | No         | Yes  | n.a. | n.a. |
-|                | Bloom                      | Yes        | Yes  | Yes  | Yes  |
+|                | Bloom                      | WIP        | Yes  | Yes  | Yes  |
 |                | HDR                        | Yes        | Yes  | Yes  | Yes  |
-|                | Adaptation                 | Yes        | Yes  | Yes  | Yes  |
+|                | Adaptation                 | WIP        | Yes  | Yes  | Yes  |
 | Performance    | Upscaling Technologies     | Beta       | No*  | WIP  | No*  |
 |                | FSR AA / DLAA              | Yes        | No*  | Yes  | No*  |
-|                | Framegen (DLSS)            | Beta       | No   | No   | No   |
+|                | Framegen (DLSS)            | Yes        | No*  | No   | No   |
 |                | Variable rate shading /FFR | WIP        | No   | WIP  | No   |
 
 \* can be achieved via 3rd party mod

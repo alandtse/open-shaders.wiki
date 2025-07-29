@@ -34,7 +34,7 @@ Please ensure you match this to avoid compilation errors.
 |                | Effect Shadows             | Yes        | No   | Yes  | No   |
 | Rain           | Wet Surfaces               | Yes        | Yes  | Yes  | Yes  |
 |                | Puddles                    | Yes        | No   | Yes  | No   |
-|                | Dynamic rain drops         | Yes        | No   | Yes  | No   |
+|                | Dynamic rain drops         | Yes        | Yes  | Yes  |      |
 | Sky            | Sun Rays                   | Yes        | Yes  | Yes  | Yes  |
 |                | Sun Glare                  | WIP        | Yes  |      | Yes  |
 |                | Volumetric Rays            | Yes        | Yes  | Yes  | Yes  |

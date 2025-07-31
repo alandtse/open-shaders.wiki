@@ -119,8 +119,11 @@ graph LR;
     PBR-->Water
     PBR-->ProcGrass
     PBR-->SkinSpec
+    PBR-->LL
+    PBR-->Snow
     IBL-->TOD
     LL-->TOD
+    LL-->Post
     SkySync-->TOD
     Snow-->TOD
     TOD-->PhySky

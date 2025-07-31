@@ -107,6 +107,8 @@ graph LR;
     SkinSpec[Skin Specular]
     Wlod[Improved Water Lod]
     RT[Full Ray Tracing]
+    Tess[Tesselation]
+    Tland[Tesselated Landscape]
 
     SSS-->Snow
     Sparkly-->Snow
@@ -115,6 +117,8 @@ graph LR;
     Def-->Water
     Def-->SSR
     Def-->TerraBlend
+    Def-->Tess-->Water
+    Tess-->Tland
     PBR-->Sparkly
     PBR-->Water
     PBR-->ProcGrass

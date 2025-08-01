@@ -4,7 +4,7 @@
 
 ## Where can I find the latest CS version?</summary>
   <p>The latest stable version is always on <a href='https://www.nexusmods.com/skyrimspecialedition/mods/86492'>Nexus</a>. If you want your gameplay experience with CS to be stable, use this version.<br>
-If you are interested in trying out the latest development or testing versions, those are usually pinned in one channels in the <a href='https://discord.gg/nkrQybAsyy'>CS discord</a>, in the **community-forums** or in the **cs-testing** channel. The different channels reflect different development branches. Some are more experimental, some already further down the development road. Read the pinned or accompanying messages to find out which one is the one you would like to try.  **If you have concerns about or issues with testing builds, please post about them in the thread that you got the associated build from.**
+If you are interested in trying out the latest development or testing versions, those are usually pinned in one channels in the <a href='https://discord.gg/nkrQybAsyy'>CS discord</a>, in the <b>community-forums</b> or in the <b>cs-testing</b> channel. The different channels reflect different development branches. Some are more experimental, some already further down the development road. Read the pinned or accompanying messages to find out which one is the one you would like to try.  <b>If you have concerns about or issues with testing builds, please post about them in the thread that you got the associated build from.</b>
 </p>
 </details>
 

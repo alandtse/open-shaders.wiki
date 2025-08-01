@@ -13,7 +13,7 @@ If you are interested to try out the latest development versions, those are usua
 
 ## Why are some mods labeled as CS Official?</summary>
   <p>Because CS is open source, anyone can release their own version so long as they follow the <a href="https://github.com/doodlum/skyrim-community-shaders#license">GPL-3.0 License</a>. This is the benefit of open source.<br>
-However only mods marked as CS Official are released by the official CS team, meet our minimum quality guidelines, and will be tested or supported by the official team on discord.
+However, only mods marked as CS Official are released by the official CS team, meet our minimum quality guidelines, and will be tested or supported by the official team on discord.
 </p>
 </details>
 
@@ -68,8 +68,8 @@ Also Cubemap Reflections and Capture Warmer are not required anymore.
 <details>
   <summary>
 
-## Do I still need Lux split meshes / can I optimise draw calls here?</summary>
-  <p>Lux splits bigger meshes into smaller pieces to workaround the limit of allowing only 4 light sources per mesh/object. With smaller objects, chances are better that not too many light sources shed light on an object. However this  increases draw calls, because much more objects must be rendered. CS does not have this limit so it is better to install Lux without the mesh options in fomod.
+## Do I still need Lux split meshes / can I optimize draw calls here?</summary>
+  <p>Lux splits bigger meshes into smaller pieces to workaround the limit of allowing only 4 light sources per mesh/object. With smaller objects, chances are better that not too many light sources shed light on an object. However this  increases draw calls, because much more objects must be rendered. CS does not have this limit so it is better to install Lux without the mesh options in the FOMOD.
 </p>
 <p> Answer from author of Lux (03/11/2024): These meshes main purpose is to help with engine limitations indeed so using CS light limit fix makes them optional.
 I'm fixing a lot of vanilla meshes when optimizing them though so you won't have these fixes anymore if you're not installing them. I'm also reworking most mods texture sets because the new meshes have different trishape structures, thus keep in mind that you'll need to delete my own texture set edits on vanilla meshes or they'll be all over the place if not using my meshes.
@@ -118,8 +118,8 @@ If playing in VR, virtual keyboard does not work and the menu is not shown in VR
 <details>
   <summary>
 
-## Do I need to change ini for PP as I did for Vanilla HDR?</summary>
-  <p> No, these are not used anymore. (fLightingOutputColourClampPostSpec, fLightingOutputColourClampPostEnv, fLightingOutputColourClampPostLit)
+## Do I need to make changes for PP in the ini as I did for Vanilla HDR?</summary>
+  <p> No, these settings are not used anymore: fLightingOutputColourClampPostSpec, fLightingOutputColourClampPostEnv, fLightingOutputColourClampPostLit
 </p>
 </details>
 
@@ -179,7 +179,7 @@ Report the issue including the logs and steps to reproduce via <a href='https://
 
 ## Shaders compilation leads to CTD</summary>
 <p>
-Shader compiler comes from Microsoft and cannot be fixed by CS team. There are such cases known on weaker GPU if you max out the GPU during compiling. You can try reducing the shader compiler threads ("Background Compiler Threads" & "Compiler Threads"). Search for a file "SettingsUser.json" and edit those config values. If you have not yet successfully ran CS and do not have an own config file, edit the "SettingsDefault.json" instead. Both files are located in "SKSE/Plugins/CommunityShaders" in MO2 overwrite or Skyrim Data folder. This is not best practice and you have to change those values again after your next CS update, but it may bring you past the compilation.
+The shader compiler comes from Microsoft and cannot be fixed by CS team. There are known issues on weaker CPUs if you max out the CPU during compiling. You can try reducing the shader compiler threads ("Background Compiler Threads" & "Compiler Threads") as a workaround. Search for a file "SettingsUser.json" and edit those config values. If you have not yet successfully ran CS and do not have an own config file, edit the "SettingsDefault.json" instead. Both files are located in "SKSE/Plugins/CommunityShaders" in MO2 overwrite or Skyrim Data folder. This is not best practice, and you have to change those values again after your next CS update, but it may bring you past the compilation.
 </p>
 </details>
 
@@ -189,7 +189,7 @@ Shader compiler comes from Microsoft and cannot be fixed by CS team. There are s
 
 ## Shaders failed to compile! Red colored errors!</summary>
 <p>
-You most likely combined incompatible versions of CS and its features, or the shader cache did not regenerate after update. Either use the newest Nexus releases or a single test build from Discord, never combine them. Delete CS, its features and the "ShaderCache" folder (Overwrite folder in MO2 or Skyrim Data folder) and install CS again without combining versions. If not fixed, follow the steps in the previous answer. Additionally, ensure that no <a href='https://github.com/doodlum/skyrim-community-shaders/wiki/FAQ#which-features-are-no-longer-compatible-with-new-versions-of-cs'>deprecated features</a> are installed.
+You most likely combined incompatible versions of CS and CS features, or the shadercache did not regenerate after an update. Either use the newest Nexus releases, or a single test build from Discord, never combine them. Delete CS, its features and the "ShaderCache" folder (Overwrite folder in MO2 or Skyrim Data folder) and install CS again without combining versions. If not fixed, follow the steps in the previous answer. Additionally, ensure that no <a href='https://github.com/doodlum/skyrim-community-shaders/wiki/FAQ#which-features-are-no-longer-compatible-with-new-versions-of-cs'>deprecated features</a> are installed.
 </p>
 </details>
 <details>

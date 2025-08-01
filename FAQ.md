@@ -3,8 +3,8 @@
   <summary>
 
 ## Where can I find the latest CS version?</summary>
-  <p>The latest stable version is always on <a href='https://www.nexusmods.com/skyrimspecialedition/mods/86492'>Nexus</a>. If you want to play stable, use this.<br>
-If you are interested to try out the latest development versions, those are usually pinned in one channels on <a href='https://discord.gg/nkrQybAsyy'>CS discord</a>. The different channels reflect different development branches. Some are more experimental, some already further down the development road. Do some reading to find out which one is the one you would like to try.
+  <p>The latest stable version is always on <a href='https://www.nexusmods.com/skyrimspecialedition/mods/86492'>Nexus</a>. If you want your gameplay experience with CS to be stable, use this version.<br>
+If you are interested in trying out the latest development or testing versions, those are usually pinned in one channels in the <a href='https://discord.gg/nkrQybAsyy'>CS discord</a>, in the **community-forums** or in the **cs-testing** channel. The different channels reflect different development branches. Some are more experimental, some already further down the development road. Read the pinned or accompanying messages to find out which one is the one you would like to try.  **If you have concerns about or issues with testing builds, please post about them in the thread that you got the associated build from.**
 </p>
 </details>
 
@@ -51,17 +51,17 @@ However, only mods marked as CS Official are released by the official CS team, m
 <details>
   <summary>
 
-## In which order do I have to place CS mods?</summary>
-  <p>Does not matter for most part. Only 'Community Shaders' should be first of the pack so that other CS features overwrite it.<br>
+## What order should CS mods be in?</summary>
+  <p>The order does not matter for most part. 'Community Shaders' should be the first CS mod to load so that other CS features overwrite it.<br>
 </p>
 </details>
 
 <details>
   <summary>
 
-## Do I still need ENB Light, Cubemap Reflections or Capture Warmer with CS?</summary>
-  <p>As of the latest CS 0.7.5 beta, ENB Light is not needed anymore as LLF covers lights for those meshes.<br>
-Also Cubemap Reflections and Capture Warmer are not required anymore.
+## Are ENB Light, Cubemap Reflections, or Capture Warmer needed with CS?</summary>
+  <p>As of the latest CS 0.7.5 beta, ENB Light is not needed anymore as Light Limit Fix covers lights for those meshes.<br>
+Cubemap Reflections and Capture Warmer are also no longer required.
 </p>
 </details>
 
@@ -82,17 +82,17 @@ Be careful with injected meshes though, I'm replacing models here and there, so 
 <details>
   <summary>
 
-## Does CS work with the Skyrim Upscaler?</summary>
+## Does CS work with Skyrim Upscaler?</summary>
   <p>Yes, but only the <a href='https://www.nexusmods.com/skyrimspecialedition/mods/80343'>Nexus version</a> of the Upscaler is supported. Other versions may or may not work.
-The Frame Generation is however not supported, it needs to be disabled either in the JSON or in the menu and a restart is required before installing the upscaler. Go to the location: "SKSE\Plugins\CommunityShaders" and open "SettingsUser.json" (if not present, open "SettingsDefault.json") and set "frameGenerationMode": 0.
+Upscaler's Frame Generation is, however, not supported; it needs to be disabled either in the JSON or in the menu, and a restart is required before installing the upscaler. Go to the location: "SKSE\Plugins\CommunityShaders" and open "SettingsUser.json" (if not present, open "SettingsDefault.json") and set "frameGenerationMode": 0.
 </p>
 </details>
 
 <details>
   <summary>
 
-## Does CS work with Reshade?</summary>
-  <p>Yes, to have the Reshade effects render below the UI, be sure to rename the dxgi.dll to Reshade64.dll. This will also ensure compatibility with the Frame Generation feature.
+## Does CS work with ReShade?</summary>
+  <p>Yes. For CS to be compatible with ReShade, the "with full add-on support" version of ReShade must be installed. To have the Reshade effects render below the UI, be sure to rename the dxgi.dll to Reshade64.dll. This will also ensure compatibility with the Frame Generation feature.
 </p>
 </details>
 

@@ -162,7 +162,7 @@ Parameters:
 3. OPTIONAL Emissive color in RGB, A unused.
 4. OPTIONAL Displacement in R, GBA unused.
 5. Unused.
-6. RMAOS - Roughness in R, metallic in G, AO in B, specular in A.
+6. RMAOS - Roughness in R, metallic in G, AO in B, specular in A. Note that for AO, what you see in a baked AO texture is what you get: black/0 = full AO and white/255 = no AO.
 7. OPTIONAL Multilayer normal in RGB, roughness in A.
 8. OPTIONAL Subsurface color in RGB, subsurface opacity in A. Multilayer coat color in RGB, opacity/strength in A.
 

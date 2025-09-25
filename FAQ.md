@@ -45,6 +45,8 @@ However, only mods marked as CS Official are released by the official CS team, m
 * Water Caustics - Now part of Water Effects<br>
 * Water Parallax - Now part of Water Effects<br>
 * Tree LOD Lighting - Now part of Community Shaders core<br>
+* Light Limit Fix - Now part of Community Shaders core (1.4+)
+* Frame Generation - Now part of Upscaling
 </p>
 </details>
 
@@ -60,7 +62,7 @@ However, only mods marked as CS Official are released by the official CS team, m
   <summary>
 
 ## Are ENB Light, Cubemap Reflections, or Capture Warmer needed with CS?</summary>
-  <p>As of the latest CS 0.7.5 beta, ENB Light is not needed anymore as Light Limit Fix covers lights for those meshes.<br>
+  <p>As of CS 1.4, ENB Light is no longer supported. Please use Light Placer.<br>
 Cubemap Reflections and Capture Warmer are also no longer required.
 </p>
 </details>
@@ -83,7 +85,9 @@ Be careful with injected meshes though, I'm replacing models here and there, so 
   <summary>
 
 ## Does CS work with Skyrim Upscaler?</summary>
-  <p>Yes, but only the <a href='https://www.nexusmods.com/skyrimspecialedition/mods/80343'>Nexus version</a> of the Upscaler is supported. Other versions may or may not work.
+  <p>As of CS 1.4, please download and use the official CS Upscaling feature.
+
+For versions older than 1.4, yes, but only the <a href='https://www.nexusmods.com/skyrimspecialedition/mods/80343'>Nexus version</a> of the Upscaler is supported. Other versions may or may not work.
 Upscaler's Frame Generation is, however, not supported; it needs to be disabled either in the JSON or in the menu, and a restart is required before installing the upscaler. Go to the location: "SKSE\Plugins\CommunityShaders" and open "SettingsUser.json" (if not present, open "SettingsDefault.json") and set "frameGenerationMode": 0.
 </p>
 </details>
@@ -92,7 +96,7 @@ Upscaler's Frame Generation is, however, not supported; it needs to be disabled 
   <summary>
 
 ## Does CS work with ReShade?</summary>
-  <p>Yes. For CS to be compatible with ReShade, the "with full add-on support" version of ReShade must be installed. To have the Reshade effects render below the UI, be sure to rename the dxgi.dll to Reshade64.dll. This will also ensure compatibility with the Frame Generation feature.
+  <p>Yes. For CS to be compatible with ReShade, the "with full add-on support" version of ReShade must be installed. To have the Reshade effects render below the UI for CS versions older than 1.4, be sure to rename the dxgi.dll to Reshade64.dll. This will also ensure compatibility with the Frame Generation feature.
 </p>
 </details>
 

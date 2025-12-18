@@ -1,4 +1,6 @@
-Welcome to the skyrim-community-shaders wiki!
+**# Welcome to the skyrim-community-shaders developer wiki!**
+This wiki acts as a collection of more advanced information related to the project, aimed at mod developers.
+General users should explore https://modding.wiki/en/skyrim/developers/community-shaders before reading here.
 
 # Current list of features and versions
 

@@ -1,4 +1,7 @@
-**# Welcome to the skyrim-community-shaders developer wiki!**
+# Welcome to the skyrim-community-shaders developer wiki!
+
+***
+
 This wiki acts as a collection of more advanced information related to the project, aimed at mod developers.
 General users should explore https://modding.wiki/en/skyrim/developers/community-shaders before reading here.
 
@@ -161,3 +164,4 @@ There is a special test mode that can be activated to turn basically any cubemap
 2. Clear Disk Cache, if disk cache enabled.
 3. Clear Shader Cache.
 4. Examine an object and the environment should be reflected in the item.
+***

@@ -1,8 +1,11 @@
 This is a temporary scratch pad.
 
 # Image Shaders
+
 ## PS
+
 Based on reviewing VanillaHDR code
+
 ```cpp
 #pack(cbuffer)
 
@@ -27,4 +30,5 @@ struct cb2
 	float tintWeight;
 }
 ```
+
 Initial review of VR shows that `tintColor` and `tintWeight` appear to be 0.

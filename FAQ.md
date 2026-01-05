@@ -1,3 +1,7 @@
+# Notice
+
+This FAQ has been moved to the [Modding.wiki](https://modding.wiki/en/skyrim/developers/community-shaders/faq#what-mods-are-incompatible-with-cs). Please go to that page for the most up to date information. The following information is only provided for archive purposes, it is not up to date.
+
 # Installation & compatibility
 
 <details>

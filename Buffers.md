@@ -2,7 +2,7 @@
 DEBUG INFORMATION (hidden):
 -->
 
-# Buffer Table (generated on 2026-02-25 04:33:20)
+# Buffer Table (generated on 2026-02-25 05:17:33)
 
 |Register|Feature|                 Type                |                 Name                 |                                                                                                                            File                                                                                                                            |Shaders|                             Struct Analysis                             |
 |--------|-------|-------------------------------------|--------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|-------------------------------------------------------------------------|
@@ -59,7 +59,7 @@ DEBUG INFORMATION (hidden):
 |   b12  |       |              `cbuffer`              |               PerFrame               |                    [skyrim-community-shaders/build/ALL/aio/Shaders/Common/FrameBuffer.hlsli:7](https://github.com/doodlum/skyrim-community-shaders/blob/dev/skyrim-community-shaders/build/ALL/aio/Shaders/Common/FrameBuffer.hlsli#L7)                    | P+V+VR|               [Unmatched](#hlsl-perframe-framebufferhlsli)              |
 |   b12  |       |              `cbuffer`              |              VS\_PerFrame             |                                [skyrim-community-shaders/build/ALL/aio/Shaders/Effect.hlsl:98](https://github.com/doodlum/skyrim-community-shaders/blob/dev/skyrim-community-shaders/build/ALL/aio/Shaders/Effect.hlsl#L98)                                | P+V+VR|                [Unmatched](#hlsl-vs_perframe-effecthlsl)                |
 |   b12  |       |              `cbuffer`              |              VS\_PerFrame             |                             [skyrim-community-shaders/build/ALL/aio/Shaders/Lighting.hlsl:147](https://github.com/doodlum/skyrim-community-shaders/blob/dev/skyrim-community-shaders/build/ALL/aio/Shaders/Lighting.hlsl#L147)                             | P+V+VR|               [Unmatched](#hlsl-vs_perframe-lightinghlsl)               |
-|   b13  |       |              `cbuffer`              |               VRValues               |                            [skyrim-community-shaders/build/ALL/aio/Shaders/Common/VR.hlsli:19](https://github.com/doodlum/skyrim-community-shaders/blob/dev/skyrim-community-shaders/build/ALL/aio/Shaders/Common/VR.hlsli#L19)                            | P+V+VR|                   [Unmatched](#hlsl-vrvalues-vrhlsli)                   |
+|   b13  |       |              `cbuffer`              |               VRValues               |                            [skyrim-community-shaders/build/ALL/aio/Shaders/Common/VR.hlsli:17](https://github.com/doodlum/skyrim-community-shaders/blob/dev/skyrim-community-shaders/build/ALL/aio/Shaders/Common/VR.hlsli#L17)                            | P+V+VR|                   [Unmatched](#hlsl-vrvalues-vrhlsli)                   |
 |   b2   |       |              `cbuffer`              |               PerFrame3              |                      [skyrim-community-shaders/build/ALL/aio/Shaders/CopyShadowDataCS.hlsl:78](https://github.com/doodlum/skyrim-community-shaders/blob/dev/skyrim-community-shaders/build/ALL/aio/Shaders/CopyShadowDataCS.hlsl#L78)                      | P+V+VR|                                                                         |
 |   b2   |       |              `cbuffer`              |               PerFrame3              |    [skyrim-community-shaders/build/ALL/aio/Shaders/VolumetricShadows/CopyShadowDataCS.hlsl:78](https://github.com/doodlum/skyrim-community-shaders/blob/dev/skyrim-community-shaders/build/ALL/aio/Shaders/VolumetricShadows/CopyShadowDataCS.hlsl#L78)    | P+V+VR|                                                                         |
 |   b2   |       |              `cbuffer`              |              PerGeometry             |                         [skyrim-community-shaders/build/ALL/aio/Shaders/BloodSplatter.hlsl:63](https://github.com/doodlum/skyrim-community-shaders/blob/dev/skyrim-community-shaders/build/ALL/aio/Shaders/BloodSplatter.hlsl#L63)                         | P+V+VR|             [Unmatched](#hlsl-pergeometry-bloodsplatterhlsl)            |
@@ -1858,7 +1858,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `VRValues` (VR.hlsli)
 
-**HLSL File:** [skyrim-community-shaders/build/ALL/aio/Shaders/Common/VR.hlsli:19](https://github.com/doodlum/skyrim-community-shaders/blob/dev/skyrim-community-shaders/build/ALL/aio/Shaders/Common/VR.hlsli#L19)
+**HLSL File:** [skyrim-community-shaders/build/ALL/aio/Shaders/Common/VR.hlsli:17](https://github.com/doodlum/skyrim-community-shaders/blob/dev/skyrim-community-shaders/build/ALL/aio/Shaders/Common/VR.hlsli#L17)
 
 **No matching C++ struct found**
 
@@ -2196,7 +2196,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `WaterNormalData` (Water.hlsl)
 
-**HLSL File:** [skyrim-community-shaders/build/ALL/aio/Shaders/Water.hlsl:669](https://github.com/doodlum/skyrim-community-shaders/blob/dev/skyrim-community-shaders/build/ALL/aio/Shaders/Water.hlsl#L669)
+**HLSL File:** [skyrim-community-shaders/build/ALL/aio/Shaders/Water.hlsl:668](https://github.com/doodlum/skyrim-community-shaders/blob/dev/skyrim-community-shaders/build/ALL/aio/Shaders/Water.hlsl#L668)
 
 **No matching C++ struct found**
 
@@ -2209,7 +2209,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `DiffuseOutput` (Water.hlsl)
 
-**HLSL File:** [skyrim-community-shaders/build/ALL/aio/Shaders/Water.hlsl:928](https://github.com/doodlum/skyrim-community-shaders/blob/dev/skyrim-community-shaders/build/ALL/aio/Shaders/Water.hlsl#L928)
+**HLSL File:** [skyrim-community-shaders/build/ALL/aio/Shaders/Water.hlsl:927](https://github.com/doodlum/skyrim-community-shaders/blob/dev/skyrim-community-shaders/build/ALL/aio/Shaders/Water.hlsl#L927)
 
 **No matching C++ struct found**
 

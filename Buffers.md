@@ -2,7 +2,7 @@
 DEBUG INFORMATION (hidden):
 -->
 
-# Buffer Table (generated on 2026-02-28 08:49:24)
+# Buffer Table (generated on 2026-03-02 01:22:25)
 
 |Register|Feature|                 Type                |                 Name                 |                                                                                                                            File                                                                                                                            |Shaders|                             Struct Analysis                             |
 |--------|-------|-------------------------------------|--------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|-------------------------------------------------------------------------|
@@ -2044,7 +2044,7 @@ DEBUG INFORMATION (hidden):
 
 ### Summary:
 
-*   Total HLSL Fields: 1
+*   Total HLSL Fields: 3
 *   Status: Unmatched
 
 ***
@@ -2070,7 +2070,7 @@ DEBUG INFORMATION (hidden):
 
 ### Summary:
 
-*   Total HLSL Fields: 1
+*   Total HLSL Fields: 2
 *   Status: Unmatched
 
 ***

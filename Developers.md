@@ -81,7 +81,7 @@ Shaders are stored in https://github.com/doodlum/skyrim-community-shaders/tree/d
 
 # Register Usage
 
-[(`dev` branch, 13th Apr, 2024)](https://github.com/doodlum/skyrim-community-shaders/wiki/Buffers)
+[Buffers (updated by ci)](https://github.com/doodlum/skyrim-community-shaders/wiki/Buffers)
 
 # Debugging
 
@@ -104,12 +104,11 @@ To ensure addresses don't move, disable ASLR. This can be done with [CFF Explore
 
 ### Renderdoc
 
-[Renderdoc](https://renderdoc.org/) can be used to debug shaders.
+[Renderdoc](https://renderdoc.org/) can be used to debug shaders. You can also try [alandtse's fork](https://github.com/alandtse/renderdoc). See [extra features](https://github.com/alandtse/renderdoc/blob/dev/FORK_FEATURES.md).
 
 1.  Disable incompatible features:
     1.  [Skyrim Upscaler](https://www.nexusmods.com/skyrimspecialedition/mods/80343)
     2.  reshade
-    3.  Frame Generation - Advanced -> Disable At Boot -- This option was removed in later builds. In Dev, comment out this [line](https://github.com/doodlum/skyrim-community-shaders/blob/a587d210eb5a6d58a54a30ea35ae6a9d999455dc/src/Deferred.cpp#L352).
 2.  **Optional** Enable [Global Hooking](https://renderdoc.org/docs/window/capture_attach.html#global-process-hook). Make sure to `Enable Global Hook` which will grey out all settings. This also will prevent closing renderdoc until you disable the setting.
 3.  Set up `Launch Application` so it will find the skse.exe (or Skyrim.exe if global hooking) when it launches.
 
@@ -143,7 +142,28 @@ To ensure addresses don't move, disable ASLR. This can be done with [CFF Explore
 
 ![image](https://github.com/doodlum/skyrim-community-shaders/assets/7086117/5d47ce68-eec2-43d1-989e-f62acc09e866)
 
-# Debugging Individual Shaders
+# Agentic Debugging of Shaders with Renderdoc MCP
+
+With Claude Code or other agentic AI, you can connect RenderDoc as a MCP server to help debug hlsl shaders.
+
+1. Download [agentic-renderdoc](https://github.com/alandtse/agentic-renderdoc). This is alandtse's fork, the upstream may be better. Follow it's installation steps.
+2. Setup Claude Code with the CS repo.
+3. Confirm you can see the MCP server:
+
+```bash
+claude mcp list
+Checking MCP server health...
+renderdoc: agentic-renderdoc  - ✓ Connected
+```
+
+4. Capture the scene in renderdoc with the version of CS that is causing the issue.
+5. Make sure Claud knows about and can access the MCP. Just ask it to use the renderdoc MCP.
+6. Describe the problem to Claude to a reasonable degree to not waste tokens. Identify:
+    1. What event ID (EID)? Find exactly which shader is drawing the bad item. E.g., scroll through the timeline to what is drawing it.
+    2. What shader? Pixel/Compute etc. Check the `Pipeline State`. If you can identify the specific CS hlsl file, it'll be even more efficient.
+    3. Identify the coordinates and the texture. E.g., (Rt0 kMain at 754, 587). In the Texture viewer, you can right click to save the information in the bottom of the window.
+
+# Debugging Individual Shaders in Game
 
 It is possible to block individual shaders in game to find a faulty shader.
 

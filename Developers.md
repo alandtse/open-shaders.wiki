@@ -146,9 +146,9 @@ To ensure addresses don't move, disable ASLR. This can be done with [CFF Explore
 
 With Claude Code or other agentic AI, you can connect RenderDoc as a MCP server to help debug hlsl shaders.
 
-1. Download [agentic-renderdoc](https://github.com/alandtse/agentic-renderdoc). This is alandtse's fork, the upstream may be better. Follow it's installation steps.
-2. Setup Claude Code with the CS repo.
-3. Confirm you can see the MCP server:
+1.  Download [agentic-renderdoc](https://github.com/alandtse/agentic-renderdoc). This is alandtse's fork, the upstream may be better. Follow it's installation steps.
+2.  Setup Claude Code with the CS repo.
+3.  Confirm you can see the MCP server:
 
 ```bash
 claude mcp list
@@ -156,12 +156,12 @@ Checking MCP server health...
 renderdoc: agentic-renderdoc  - ✓ Connected
 ```
 
-4. Capture the scene in renderdoc with the version of CS that is causing the issue.
-5. Make sure Claud knows about and can access the MCP. Just ask it to use the renderdoc MCP.
-6. Describe the problem to Claude to a reasonable degree to not waste tokens. Identify:
-    1. What event ID (EID)? Find exactly which shader is drawing the bad item. E.g., scroll through the timeline to what is drawing it.
-    2. What shader? Pixel/Compute etc. Check the `Pipeline State`. If you can identify the specific CS hlsl file, it'll be even more efficient.
-    3. Identify the coordinates and the texture. E.g., (Rt0 kMain at 754, 587). In the Texture viewer, you can right click to save the information in the bottom of the window.
+4.  Capture the scene in renderdoc with the version of CS that is causing the issue.
+5.  Make sure Claud knows about and can access the MCP. Just ask it to use the renderdoc MCP.
+6.  Describe the problem to Claude to a reasonable degree to not waste tokens. Identify:
+    1.  What event ID (EID)? Find exactly which shader is drawing the bad item. E.g., scroll through the timeline to what is drawing it.
+    2.  What shader? Pixel/Compute etc. Check the `Pipeline State`. If you can identify the specific CS hlsl file, it'll be even more efficient.
+    3.  Identify the coordinates and the texture. E.g., (Rt0 kMain at 754, 587). In the Texture viewer, you can right click to save the information in the bottom of the window.
 
 # Debugging Individual Shaders in Game
 

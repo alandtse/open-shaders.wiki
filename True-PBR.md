@@ -7,7 +7,7 @@ PBR (physically based rendering) approximates how real materials react to light 
 *   Those materials can be used easily in standard tools like Blender and exported in a simple way
 *   The materials will look the same way in Skyrim as in those tools so it is easy to create consistent visuals. There is no need to experiment and adjust brightness according to Skyrim's very unique levels
 
-To use PBR you will need to obtain Community Shaders with True PBR feature (current dev build) and True PBR texture packs. Those are currently available only on the Discord. But remember, those texture packs will not work without Community Shaders enabled. If you are not a texture creator you can safely ignore everything else described below.
+To use PBR you will need to install Community Shaders and True PBR texture packs. Many PBR texture packs will require that you patch your meshes with PGPatcher. If you are not a texture creator you can safely ignore everything else described below.
 
 # True PBR for texture artists
 

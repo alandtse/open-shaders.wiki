@@ -1,3 +1,13 @@
+PBR WIKI WAS MOVED TO [https://modding.wiki/en/skyrim/developers/community-shaders/true-pbr-home](https://modding.wiki/en/skyrim/developers/community-shaders/true-pbr-home) !!!
+
+The following information may be outdated.
+
+
+
+
+
+
+
 # True PBR for modders
 
 PBR (physically based rendering) approximates how real materials react to light and is used in most modern games. True PBR is a (work in progress) part of Community Shaders that has several benefits:

@@ -2,10 +2,11 @@
 DEBUG INFORMATION (hidden):
 -->
 
-# Buffer Table (generated on 2026-04-21 02:08:21)
+# Buffer Table (generated on 2026-04-21 02:09:51)
 
 |Register|Feature|                 Type                |                 Name                 |                                                                                                                            File                                                                                                                            |Shaders|                             Struct Analysis                             |
 |--------|-------|-------------------------------------|--------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|-------------------------------------------------------------------------|
+|   b0   |       |              `cbuffer`              |             BC6HEncodeCB             |          [skyrim-community-shaders/build/ALL/aio/Shaders/DynamicCubemaps/BC6HEncodeCS.hlsl:49](https://github.com/doodlum/skyrim-community-shaders/blob/dev/skyrim-community-shaders/build/ALL/aio/Shaders/DynamicCubemaps/BC6HEncodeCS.hlsl#L49)          | P+V+VR|             [Unmatched](#hlsl-bc6hencodecb-bc6hencodecshlsl)            |
 |   b0   |       |              `cbuffer`              |              BlurBuffer              |          [skyrim-community-shaders/build/ALL/aio/Shaders/Menu/BackgroundBlurHorizontal.hlsl:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/skyrim-community-shaders/build/ALL/aio/Shaders/Menu/BackgroundBlurHorizontal.hlsl#L4)          | P+V+VR|        [Unmatched](#hlsl-blurbuffer-backgroundblurhorizontalhlsl)       |
 |   b0   |       |              `cbuffer`              |              BlurBuffer              |            [skyrim-community-shaders/build/ALL/aio/Shaders/Menu/BackgroundBlurVertical.hlsl:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/skyrim-community-shaders/build/ALL/aio/Shaders/Menu/BackgroundBlurVertical.hlsl#L4)            | P+V+VR|         [Unmatched](#hlsl-blurbuffer-backgroundblurverticalhlsl)        |
 |   b0   |       |              `cbuffer`              |                CBSize                |           [skyrim-community-shaders/build/ALL/aio/Shaders/ISVolumetricLightingBlurHCS.hlsl:15](https://github.com/doodlum/skyrim-community-shaders/blob/dev/skyrim-community-shaders/build/ALL/aio/Shaders/ISVolumetricLightingBlurHCS.hlsl#L15)           | P+V+VR|        [Unmatched](#hlsl-cbsize-isvolumetriclightingblurhcshlsl)        |
@@ -1883,6 +1884,19 @@ DEBUG INFORMATION (hidden):
 ### Summary:
 
 *   Total HLSL Fields: 4
+*   Status: Unmatched
+
+***
+
+## HLSL `BC6HEncodeCB` (BC6HEncodeCS.hlsl)
+
+**HLSL File:** [skyrim-community-shaders/build/ALL/aio/Shaders/DynamicCubemaps/BC6HEncodeCS.hlsl:49](https://github.com/doodlum/skyrim-community-shaders/blob/dev/skyrim-community-shaders/build/ALL/aio/Shaders/DynamicCubemaps/BC6HEncodeCS.hlsl#L49)
+
+**No matching C++ struct found**
+
+### Summary:
+
+*   Total HLSL Fields: 2
 *   Status: Unmatched
 
 ***

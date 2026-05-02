@@ -310,13 +310,27 @@ RC releases let you ship a pre-release for testing before committing to a stable
 
 ### RC to stable promotion
 
-When you are ready to promote an RC series to stable:
+Semantic-release computes the stable version by analyzing **all commits since the last stable tag** (`v1.5.0`), not since the last RC tag. The RC tags only exist on the `rc` channel; when running stable, semantic-release operates on the default channel and treats `v1.5.0` as the baseline.
 
-1. Make sure all fixes are merged to `dev` (there may be commits after the last RC — that is fine).
-2. Run **Release: Semantic Version** on `dev` with `release_type: stable`.
-3. Semantic-release looks at all commits since the **last stable tag** (not the last RC). Every `feat:` and `fix:` commit since `v1.5.0` is included in computing the stable version, regardless of how many RCs were cut in between.
-4. Any commits that landed on `dev` after the last RC but before this stable run are automatically included in the stable release — they do not need a separate bump.
-5. The RC tags (e.g. `v1.6.0-rc.1`) remain in git history but are superseded by `v1.6.0`.
+This means a post-RC commit can escalate the version **only if its bump level exceeds what the RC series was already targeting**:
+
+| RC was targeting | Post-RC commit | Stable result | Escalation? |
+|---|---|---|---|
+| `v1.6.0` (minor) | `feat:` | `v1.6.0` | No — already minor |
+| `v1.6.0` (minor) | `fix:` | `v1.6.0` | No |
+| `v1.5.1` (patch) | `feat:` | `v1.6.0` | **Yes — escalates to minor** |
+| `v1.6.0` (minor) | `feat!:` | `v2.0.0` | **Yes — escalates to major** |
+| `v1.5.1` (patch) | `fix:` | `v1.5.1` | No |
+
+**Cutting another RC before going stable is the safe approach when in doubt.** If a new commit could escalate the version, run RC again first — the new RC tag will reflect the escalated version (e.g. `v1.6.0-rc.1` after a `feat:` landed on a patch series), making the final stable version explicit and testable before you commit to it.
+
+Steps:
+
+1. Make sure all commits for this release are on `dev`.
+2. **Optional but recommended:** if any commits landed after the last RC, run **Release: Semantic Version** with `release_type: rc` one more time to confirm the version that stable will produce.
+3. Run **Release: Semantic Version** on `dev` with `release_type: stable`.
+4. Semantic-release produces the stable tag (e.g. `v1.6.0`). The RC tags remain in git history but are superseded.
+5. Continue from step 3 of the standard release process (trigger the build manually).
 
 ---
 

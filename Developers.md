@@ -228,3 +228,62 @@ Please note the hotreload works for changes to hlsl/hlsli files. Changes to cpp 
 *   [HLSL Tutorial](http://rbwhitaker.wikidot.com/hlsl-tutorials)
 *   [HLSL Development Cookbook](https://github.com/jjuiddong/HLSL-Development-Cookbook/tree/master)
 *   [HLSL Coordinates- World/View/Projection](https://www.codinglabs.net/article_world_view_projection_matrix.aspx)
+
+# Release Workflow
+## Hotfix Release Process
+
+### When to use
+
+Use a hotfix release when `dev` has moved forward with new unreleased features and a critical fix needs to ship against the last stable tag.
+
+If `dev` has no unreleased features yet, you can release directly from `dev` as normal.
+
+### Branch naming
+
+Hotfix branches represent a **maintenance line**, not a single patch:
+
+```
+hotfix/1.5.x   ← correct (the 1.5 line)
+hotfix/1.5.1   ← wrong (semantic-release won't match this)
+```
+
+### Step-by-step
+
+**1. Land the fix on `dev` first (normal PR flow)**
+
+```bash
+# fix merged to dev via PR as usual
+```
+
+**2. Create a hotfix branch from the stable tag**
+
+```bash
+git fetch community-shaders
+git checkout -b hotfix/1.5.x v1.5.0
+```
+
+**3. Cherry-pick the fix from `dev`**
+
+```bash
+git cherry-pick <commit-sha>   # the fix commit from dev
+git push origin hotfix/1.5.x
+```
+
+**4. Trigger the release**
+
+Go to **Actions → Semantic Release → Run workflow**, select branch `hotfix/1.5.x`, set `release_type: stable`.
+
+The workflow will:
+- Auto-bump any feature INI versions that changed on this branch
+- Run semantic-release, which sees `v1.5.0` as the baseline and produces `v1.5.1`
+- Update `CMakeLists.txt` version and commit it
+- Create a draft GitHub release tagged `v1.5.1`
+- Trigger the build and Nexus upload pipeline automatically
+
+**5. Publish the release**
+
+Review the draft release on GitHub, then publish it. The Nexus upload will trigger automatically on publish.
+
+**6. Clean up**
+
+The `hotfix/1.5.x` branch can be deleted after the release is published. All fixes should already be on `dev` from step 1.

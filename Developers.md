@@ -233,13 +233,11 @@ Please note the hotreload works for changes to hlsl/hlsli files. Changes to cpp 
 
 ## Pipeline Overview
 
-The release pipeline is intentionally split into manually-triggered steps. GitHub Actions does not allow a workflow using `GITHUB_TOKEN` to trigger other workflows, so each stage must be kicked off explicitly.
-
 | Stage | How triggered | Notes |
 |-------|--------------|-------|
 | **1. Semantic version** | Manual — `Release: Semantic Version` | Bumps INIs, tags, creates draft release |
-| **2. Build artifacts** | Manual — `Release: Build Artifacts` on the new tag | GITHUB_TOKEN limitation: tag push from step 1 does not auto-trigger this |
-| **3. Publish release** | Manual — edit and publish draft on GitHub | Review notes, attach artifacts |
+| **2. Build artifacts** | Automatic — fires on the tag push from step 1 | Requires `RELEASE_PAT` secret to be set |
+| **3. Publish release** | Manual — edit and publish draft on GitHub | Review notes, confirm artifacts attached |
 | **4. Nexus dry run** | Automatic on publish — `Release: Nexus Upload Trigger` | Always runs as `dry_run: true`; verifies versions, does not upload |
 | **5. Nexus upload** | Manual — `Nexus: Upload Release` with `dry_run: false` | Run after reviewing dry-run output |
 
@@ -275,13 +273,11 @@ The workflow will:
 - Update `CMakeLists.txt` with the new version and commit it back to `dev`
 - Push the new tag (e.g. `v1.6.0`) and create a draft GitHub release with auto-generated notes
 
-**3. Manually trigger the build**
+**3. Wait for the build to complete**
 
-Because the tag was pushed by `GITHUB_TOKEN`, GitHub will not auto-trigger `Release: Build Artifacts`. You must start it manually:
+The tag push automatically triggers `Release: Build Artifacts`. Watch it under **Actions** — it will compile the DLL, validate shaders, and upload packaged `.7z` artifacts to the draft release.
 
-Go to **Actions → Release: Build Artifacts → Run workflow**, and enter the new tag (e.g. `v1.6.0`) in the `ref` field — or select it from the tag dropdown.
-
-The build will compile the DLL, validate shaders, and upload packaged `.7z` artifacts to the draft release.
+If the build does not appear within a minute of the tag being created, see [Build artifacts are missing](#build-artifacts-are-missing-from-the-draft-release).
 
 **4. Review and publish the draft release**
 
@@ -306,7 +302,7 @@ RC releases let you ship a pre-release for testing before committing to a stable
 - Go to **Actions → Release: Semantic Version → Run workflow**, branch `dev`, `release_type: rc` (this is the default).
 - Semantic-release creates a pre-release tag like `v1.6.0-rc.1`, then `v1.6.0-rc.2` on the next run, etc.
 - RC tags are pre-releases — `Release: Nexus Upload Trigger` skips them (only stable tags, those without `-`, are uploaded).
-- Build artifacts still need to be triggered manually on the RC tag if you want packaged builds for testing.
+- `Release: Build Artifacts` fires automatically on the RC tag push — same as stable releases.
 
 ### RC to stable promotion
 
@@ -330,7 +326,7 @@ Steps:
 2. **Optional but recommended:** if any commits landed after the last RC, run **Release: Semantic Version** with `release_type: rc` one more time to confirm the version that stable will produce.
 3. Run **Release: Semantic Version** on `dev` with `release_type: stable`.
 4. Semantic-release produces the stable tag (e.g. `v1.6.0`). The RC tags remain in git history but are superseded.
-5. Continue from step 3 of the standard release process (trigger the build manually).
+5. Continue from step 3 of the standard release process (wait for the build to auto-trigger).
 
 ---
 
@@ -351,7 +347,11 @@ Then re-run the workflow.
 
 ### Build artifacts are missing from the draft release
 
-The build was not triggered. Go to **Actions → Release: Build Artifacts → Run workflow** and provide the tag. If a prior build run failed, check its log — common causes are shader validation errors or a flaky submodule checkout.
+The build auto-triggers from the tag push via `RELEASE_PAT`. If it is missing, check:
+
+1. **`RELEASE_PAT` is expired or missing** — the most common cause. Regenerate the token, update the repo secret, and manually trigger **Actions → Release: Build Artifacts** on the tag to recover this release.
+2. **The build ran but failed** — check the Actions log. Common causes are shader validation errors or a flaky submodule checkout. Fix and re-run.
+3. **Branch protection bypass not set** — if the PAT owner is not in the bypass list, the `chore(release):` push fails and no tag is created, so no build triggers. Check the `Release: Semantic Version` run log.
 
 ### Nexus upload fails with permission error
 

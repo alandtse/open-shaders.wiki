@@ -231,6 +231,20 @@ Please note the hotreload works for changes to hlsl/hlsli files. Changes to cpp 
 
 # Release Workflow
 
+## Pipeline Overview
+
+The release pipeline is intentionally split into manually-triggered steps. GitHub Actions does not allow a workflow using `GITHUB_TOKEN` to trigger other workflows, so each stage must be kicked off explicitly.
+
+| Stage | How triggered | Notes |
+|-------|--------------|-------|
+| **1. Semantic version** | Manual — `Release: Semantic Version` | Bumps INIs, tags, creates draft release |
+| **2. Build artifacts** | Manual — `Release: Build Artifacts` on the new tag | GITHUB_TOKEN limitation: tag push from step 1 does not auto-trigger this |
+| **3. Publish release** | Manual — edit and publish draft on GitHub | Review notes, attach artifacts |
+| **4. Nexus dry run** | Automatic on publish — `Release: Nexus Upload Trigger` | Always runs as `dry_run: true`; verifies versions, does not upload |
+| **5. Nexus upload** | Manual — `Nexus: Upload Release` with `dry_run: false` | Run after reviewing dry-run output |
+
+---
+
 ## Standard Release Process
 
 ### When to use
@@ -241,31 +255,109 @@ Use the standard process for every normal release — new features, improvements
 
 **1. Merge all work to `dev` via normal PRs**
 
-All commits that should ship must be on `dev`. Semantic-release reads conventional commit messages (`feat:`, `fix:`, `chore:`, etc.) to determine the version bump, so commit message format matters.
+All commits that should ship must be on `dev`. Semantic-release reads conventional commit messages (`feat:`, `fix:`, `chore:`, etc.) to determine the version bump:
 
-**2. Trigger the release workflow**
+- `feat:` → minor bump (e.g. `1.5.x` → `1.6.0`)
+- `fix:` → patch bump (e.g. `1.5.0` → `1.5.1`)
+- `feat!:` or `BREAKING CHANGE:` → major bump
 
-Go to **Actions → Release: Semantic Version → Run workflow**, select branch `dev`, set `release_type: stable`.
+`chore:`, `docs:`, `style:`, etc. produce no version bump on their own.
+
+**2. Trigger the semantic version workflow**
+
+Go to **Actions → Release: Semantic Version → Run workflow**, select branch `dev`.
+
+> **Important:** The `release_type` input defaults to `rc`. Set it to `stable` for a production release.
 
 The workflow will:
 - Auto-bump any feature `.ini` versions whose shaders or code changed since the last tag
 - Run `semantic-release`, which determines the next version from commit history (e.g. `v1.6.0`)
-- Update `CMakeLists.txt` with the new version and commit it
-- Create a draft GitHub release with auto-generated release notes
+- Update `CMakeLists.txt` with the new version and commit it back to `dev`
+- Push the new tag (e.g. `v1.6.0`) and create a draft GitHub release with auto-generated notes
 
-**3. Build and package**
+**3. Manually trigger the build**
 
-The `Release: Build Artifacts` workflow triggers automatically on the new tag and uploads the packaged `.7z` artifacts to the draft release.
+Because the tag was pushed by `GITHUB_TOKEN`, GitHub will not auto-trigger `Release: Build Artifacts`. You must start it manually:
+
+Go to **Actions → Release: Build Artifacts → Run workflow**, and enter the new tag (e.g. `v1.6.0`) in the `ref` field — or select it from the tag dropdown.
+
+The build will compile the DLL, validate shaders, and upload packaged `.7z` artifacts to the draft release.
 
 **4. Review and publish the draft release**
 
-Open the draft release on GitHub, review the release notes, then publish it.
+Open the draft release on GitHub. Review the auto-generated release notes, edit as needed, then publish.
 
-**5. Nexus upload triggers automatically**
+**5. Nexus dry run fires automatically**
 
-Publishing the release triggers `Release: Nexus Upload Trigger`, which calls `Nexus: Upload Release` for each mod that changed since the previous tag. Core and any features with a bumped version are uploaded automatically.
+Publishing triggers `Release: Nexus Upload Trigger`, which always runs as a **dry run**. It queries Nexus for each mod and prints a version table in the Actions summary — no files are uploaded. Review it to confirm the planned versions look correct.
 
-To verify before publishing, run `Nexus: Upload Release` manually with `dry_run: true` — it queries Nexus and shows planned vs current versions without uploading anything.
+**6. Run the real Nexus upload**
+
+Go to **Actions → Nexus: Upload Release → Run workflow**. Enter the tag, set `dry_run: false`, and run.
+
+The workflow uploads core and any features with a bumped `.ini` version. Already-present versions are skipped automatically, so re-running is always safe.
+
+---
+
+## RC Releases
+
+RC releases let you ship a pre-release for testing before committing to a stable version.
+
+- Go to **Actions → Release: Semantic Version → Run workflow**, branch `dev`, `release_type: rc` (this is the default).
+- Semantic-release creates a pre-release tag like `v1.6.0-rc.1`, then `v1.6.0-rc.2` on the next run, etc.
+- RC tags are pre-releases — `Release: Nexus Upload Trigger` skips them (only stable tags, those without `-`, are uploaded).
+- Build artifacts still need to be triggered manually on the RC tag if you want packaged builds for testing.
+
+### RC to stable promotion
+
+When you are ready to promote an RC series to stable:
+
+1. Make sure all fixes are merged to `dev` (there may be commits after the last RC — that is fine).
+2. Run **Release: Semantic Version** on `dev` with `release_type: stable`.
+3. Semantic-release looks at all commits since the **last stable tag** (not the last RC). Every `feat:` and `fix:` commit since `v1.5.0` is included in computing the stable version, regardless of how many RCs were cut in between.
+4. Any commits that landed on `dev` after the last RC but before this stable run are automatically included in the stable release — they do not need a separate bump.
+5. The RC tags (e.g. `v1.6.0-rc.1`) remain in git history but are superseded by `v1.6.0`.
+
+---
+
+## Troubleshooting
+
+### Semantic-release reports "no release needed"
+
+Semantic-release found no `feat:` or `fix:` commits since the last tag. Either:
+- The new commits are all `chore:` / `docs:` / `style:` — these intentionally produce no release.
+- You are running on the wrong branch or against the wrong base tag.
+
+If you need to force a patch release anyway, add an empty fix commit:
+```bash
+git commit --allow-empty -m "fix: trigger release"
+git push origin dev
+```
+Then re-run the workflow.
+
+### Build artifacts are missing from the draft release
+
+The build was not triggered. Go to **Actions → Release: Build Artifacts → Run workflow** and provide the tag. If a prior build run failed, check its log — common causes are shader validation errors or a flaky submodule checkout.
+
+### Nexus upload fails with permission error
+
+`unex` reports "You don't have permission to upload". The `UNEX_NEXUSMODS_SESSION_COOKIE` secret belongs to an account that does not own those mod pages. The session cookie must come from the Nexus account that owns each mod. Update the secret and re-run.
+
+### Nexus upload skips a mod with "version already exists"
+
+Expected behaviour — `check_existing: true` prevents double-uploads. If you need to replace the file, do it manually through the Nexus web UI.
+
+### Semantic-release fails mid-run (dirty working tree or push rejected)
+
+The feature version auto-bump step may have produced a conflict, or the bot account lacks push access to `dev`. Check the `Apply feature version bumps` step log. If the bump commit was partially applied, reset `dev` to the last good commit and re-run.
+
+### Draft release has wrong or missing release notes
+
+Edit the draft release body directly on GitHub before publishing. The notes are generated from conventional commits; you can add context, screenshots, or upgrade instructions by hand.
+
+### RC artifacts are stale when promoting to stable
+
+The stable build runs from the stable tag, not from an RC tag, so it always produces a fresh build. RC artifacts in GitHub releases are separate and are not reused.
 
 ---
 

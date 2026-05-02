@@ -241,7 +241,7 @@ Please note the hotreload works for changes to hlsl/hlsli files. Changes to cpp 
 | **4. Nexus dry run** | Automatic on publish — `Release: Nexus Upload Trigger` | Always runs as `dry_run: true`; verifies versions, does not upload |
 | **5. Nexus upload** | Manual — `Nexus: Upload Release` with `dry_run: false` | Run after reviewing dry-run output |
 
----
+***
 
 ## Standard Release Process
 
@@ -255,9 +255,9 @@ Use the standard process for every normal release — new features, improvements
 
 All commits that should ship must be on `dev`. Semantic-release reads conventional commit messages (`feat:`, `fix:`, `chore:`, etc.) to determine the version bump:
 
-- `feat:` → minor bump (e.g. `1.5.x` → `1.6.0`)
-- `fix:` → patch bump (e.g. `1.5.0` → `1.5.1`)
-- `feat!:` or `BREAKING CHANGE:` → major bump
+*   `feat:` → minor bump (e.g. `1.5.x` → `1.6.0`)
+*   `fix:` → patch bump (e.g. `1.5.0` → `1.5.1`)
+*   `feat!:` or `BREAKING CHANGE:` → major bump
 
 `chore:`, `docs:`, `style:`, etc. produce no version bump on their own.
 
@@ -268,10 +268,11 @@ Go to **Actions → Release: Semantic Version → Run workflow**, select branch 
 > **Important:** The `release_type` input defaults to `rc`. Set it to `stable` for a production release.
 
 The workflow will:
-- Auto-bump any feature `.ini` versions whose shaders or code changed since the last tag
-- Run `semantic-release`, which determines the next version from commit history (e.g. `v1.6.0`)
-- Update `CMakeLists.txt` with the new version and commit it back to `dev`
-- Push the new tag (e.g. `v1.6.0`) and create a draft GitHub release with auto-generated notes
+
+*   Auto-bump any feature `.ini` versions whose shaders or code changed since the last tag
+*   Run `semantic-release`, which determines the next version from commit history (e.g. `v1.6.0`)
+*   Update `CMakeLists.txt` with the new version and commit it back to `dev`
+*   Push the new tag (e.g. `v1.6.0`) and create a draft GitHub release with auto-generated notes
 
 **3. Wait for the build to complete**
 
@@ -293,16 +294,16 @@ Go to **Actions → Nexus: Upload Release → Run workflow**. Enter the tag, set
 
 The workflow uploads core and any features with a bumped `.ini` version. Already-present versions are skipped automatically, so re-running is always safe.
 
----
+***
 
 ## RC Releases
 
 RC releases let you ship a pre-release for testing before committing to a stable version.
 
-- Go to **Actions → Release: Semantic Version → Run workflow**, branch `dev`, `release_type: rc` (this is the default).
-- Semantic-release creates a pre-release tag like `v1.6.0-rc.1`, then `v1.6.0-rc.2` on the next run, etc.
-- RC tags are pre-releases — `Release: Nexus Upload Trigger` skips them (only stable tags, those without `-`, are uploaded).
-- `Release: Build Artifacts` fires automatically on the RC tag push — same as stable releases.
+*   Go to **Actions → Release: Semantic Version → Run workflow**, branch `dev`, `release_type: rc` (this is the default).
+*   Semantic-release creates a pre-release tag like `v1.6.0-rc.1`, then `v1.6.0-rc.2` on the next run, etc.
+*   RC tags are pre-releases — `Release: Nexus Upload Trigger` skips them (only stable tags, those without `-`, are uploaded).
+*   `Release: Build Artifacts` fires automatically on the RC tag push — same as stable releases.
 
 ### RC to stable promotion
 
@@ -322,36 +323,39 @@ This means a post-RC commit can escalate the version **only if its bump level ex
 
 Steps:
 
-1. Make sure all commits for this release are on `dev`.
-2. **Optional but recommended:** if any commits landed after the last RC, run **Release: Semantic Version** with `release_type: rc` one more time to confirm the version that stable will produce.
-3. Run **Release: Semantic Version** on `dev` with `release_type: stable`.
-4. Semantic-release produces the stable tag (e.g. `v1.6.0`). The RC tags remain in git history but are superseded.
-5. Continue from step 3 of the standard release process (wait for the build to auto-trigger).
+1.  Make sure all commits for this release are on `dev`.
+2.  **Optional but recommended:** if any commits landed after the last RC, run **Release: Semantic Version** with `release_type: rc` one more time to confirm the version that stable will produce.
+3.  Run **Release: Semantic Version** on `dev` with `release_type: stable`.
+4.  Semantic-release produces the stable tag (e.g. `v1.6.0`). The RC tags remain in git history but are superseded.
+5.  Continue from step 3 of the standard release process (wait for the build to auto-trigger).
 
----
+***
 
 ## Troubleshooting
 
 ### Semantic-release reports "no release needed"
 
 Semantic-release found no `feat:` or `fix:` commits since the last tag. Either:
-- The new commits are all `chore:` / `docs:` / `style:` — these intentionally produce no release.
-- You are running on the wrong branch or against the wrong base tag.
+
+*   The new commits are all `chore:` / `docs:` / `style:` — these intentionally produce no release.
+*   You are running on the wrong branch or against the wrong base tag.
 
 If you need to force a patch release anyway, add an empty fix commit:
+
 ```bash
 git commit --allow-empty -m "fix: trigger release"
 git push origin dev
 ```
+
 Then re-run the workflow.
 
 ### Build artifacts are missing from the draft release
 
 The build auto-triggers from the tag push via `RELEASE_PAT`. If it is missing, check:
 
-1. **`RELEASE_PAT` is expired or missing** — the most common cause. Regenerate the token, update the repo secret, and manually trigger **Actions → Release: Build Artifacts** on the tag to recover this release.
-2. **The build ran but failed** — check the Actions log. Common causes are shader validation errors or a flaky submodule checkout. Fix and re-run.
-3. **Branch protection bypass not set** — if the PAT owner is not in the bypass list, the `chore(release):` push fails and no tag is created, so no build triggers. Check the `Release: Semantic Version` run log.
+1.  **`RELEASE_PAT` is expired or missing** — the most common cause. Regenerate the token, update the repo secret, and manually trigger **Actions → Release: Build Artifacts** on the tag to recover this release.
+2.  **The build ran but failed** — check the Actions log. Common causes are shader validation errors or a flaky submodule checkout. Fix and re-run.
+3.  **Branch protection bypass not set** — if the PAT owner is not in the bypass list, the `chore(release):` push fails and no tag is created, so no build triggers. Check the `Release: Semantic Version` run log.
 
 ### Nexus upload fails with permission error
 
@@ -373,7 +377,7 @@ Edit the draft release body directly on GitHub before publishing. The notes are 
 
 The stable build runs from the stable tag, not from an RC tag, so it always produces a fresh build. RC artifacts in GitHub releases are separate and are not reused.
 
----
+***
 
 ## Hotfix Release Process
 
@@ -387,10 +391,8 @@ If `dev` has no unreleased features yet, you can release directly from `dev` as 
 
 Hotfix branches represent a **maintenance line**, not a single patch:
 
-```
-hotfix/1.5.x   ← correct (the 1.5 line)
-hotfix/1.5.1   ← wrong (semantic-release won't match this)
-```
+    hotfix/1.5.x   ← correct (the 1.5 line)
+    hotfix/1.5.1   ← wrong (semantic-release won't match this)
 
 ### Step-by-step
 
@@ -419,11 +421,12 @@ git push origin hotfix/1.5.x
 Go to **Actions → Release: Semantic Version → Run workflow**, select branch `hotfix/1.5.x`, set `release_type: stable`.
 
 The workflow will:
-- Auto-bump any feature INI versions that changed on this branch
-- Run semantic-release, which sees `v1.5.0` as the baseline and produces `v1.5.1`
-- Update `CMakeLists.txt` version and commit it
-- Create a draft GitHub release tagged `v1.5.1`
-- Trigger the build and Nexus upload pipeline automatically
+
+*   Auto-bump any feature INI versions that changed on this branch
+*   Run semantic-release, which sees `v1.5.0` as the baseline and produces `v1.5.1`
+*   Update `CMakeLists.txt` version and commit it
+*   Create a draft GitHub release tagged `v1.5.1`
+*   Trigger the build and Nexus upload pipeline automatically
 
 **5. Publish the release**
 

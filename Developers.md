@@ -230,6 +230,45 @@ Please note the hotreload works for changes to hlsl/hlsli files. Changes to cpp 
 *   [HLSL Coordinates- World/View/Projection](https://www.codinglabs.net/article_world_view_projection_matrix.aspx)
 
 # Release Workflow
+
+## Standard Release Process
+
+### When to use
+
+Use the standard process for every normal release — new features, improvements, or non-urgent fixes that have accumulated on `dev`.
+
+### Step-by-step
+
+**1. Merge all work to `dev` via normal PRs**
+
+All commits that should ship must be on `dev`. Semantic-release reads conventional commit messages (`feat:`, `fix:`, `chore:`, etc.) to determine the version bump, so commit message format matters.
+
+**2. Trigger the release workflow**
+
+Go to **Actions → Release: Semantic Version → Run workflow**, select branch `dev`, set `release_type: stable`.
+
+The workflow will:
+- Auto-bump any feature `.ini` versions whose shaders or code changed since the last tag
+- Run `semantic-release`, which determines the next version from commit history (e.g. `v1.6.0`)
+- Update `CMakeLists.txt` with the new version and commit it
+- Create a draft GitHub release with auto-generated release notes
+
+**3. Build and package**
+
+The `Release: Build Artifacts` workflow triggers automatically on the new tag and uploads the packaged `.7z` artifacts to the draft release.
+
+**4. Review and publish the draft release**
+
+Open the draft release on GitHub, review the release notes, then publish it.
+
+**5. Nexus upload triggers automatically**
+
+Publishing the release triggers `Release: Nexus Upload Trigger`, which calls `Nexus: Upload Release` for each mod that changed since the previous tag. Core and any features with a bumped version are uploaded automatically.
+
+To verify before publishing, run `Nexus: Upload Release` manually with `dry_run: true` — it queries Nexus and shows planned vs current versions without uploading anything.
+
+---
+
 ## Hotfix Release Process
 
 ### When to use
@@ -271,7 +310,7 @@ git push origin hotfix/1.5.x
 
 **4. Trigger the release**
 
-Go to **Actions → Semantic Release → Run workflow**, select branch `hotfix/1.5.x`, set `release_type: stable`.
+Go to **Actions → Release: Semantic Version → Run workflow**, select branch `hotfix/1.5.x`, set `release_type: stable`.
 
 The workflow will:
 - Auto-bump any feature INI versions that changed on this branch

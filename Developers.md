@@ -243,11 +243,25 @@ Please note the hotreload works for changes to hlsl/hlsli files. Changes to cpp 
 
 ***
 
+## Branch model
+
+| Branch         | Role                                  | Releases it produces                          |
+|----------------|---------------------------------------|-----------------------------------------------|
+| `main`         | Stable release channel                | `vX.Y.Z`                                      |
+| `dev`          | Integration / RC                      | `vX.Y.Z-rc.N` prereleases                     |
+| `hotfix/X.Y.x` | Maintenance for **older** release lines | `vX.Y.Z` on the `X.Y` channel               |
+
+`semantic-release` infers behavior from the branch the workflow is dispatched on. There is no `release_type` input. `hotfix/X.Y.x` is only valid once `main` has shipped a release on a newer minor/major — to patch the current line, use the "Patch current line" flow below, not the hotfix workflow.
+
+`main` and `dev` stay aligned by **fast-forwards only** — no rebases of shared branches, no back-merges, no force pushes. The `Release: Semantic Version` workflow takes care of both FF directions at promotion time.
+
+***
+
 ## Standard Release Process
 
 ### When to use
 
-Use the standard process for every normal release — new features, improvements, or non-urgent fixes that have accumulated on `dev`.
+Use the standard process for the next minor or major — new features that have accumulated on `dev` and you're ready to promote to stable.
 
 ### Step-by-step
 
@@ -261,34 +275,40 @@ All commits that should ship must be on `dev`. Semantic-release reads convention
 
 `chore:`, `docs:`, `style:`, etc. produce no version bump on their own.
 
-**2. Trigger the semantic version workflow**
+**2. Cut a final RC for confirmation (recommended)**
 
-Go to **Actions → Release: Semantic Version → Run workflow**, select branch `dev`.
+Go to **Actions → Release: Semantic Version → Run workflow**, branch `dev`, leave `ff_target` empty. This produces `vX.Y.Z-rc.N` and confirms the version stable will produce. Install and verify.
 
-> **Important:** The `release_type` input defaults to `rc`. Set it to `stable` for a production release.
+**3. Promote dev → main**
+
+Copy the SHA of the verified RC (or `dev`'s current HEAD). Go to **Actions → Release: Semantic Version → Run workflow**, branch `main`, paste the SHA into the `ff_target` input.
 
 The workflow will:
 
-*   Auto-bump any feature `.ini` versions whose shaders or code changed since the last tag
-*   Run `semantic-release`, which determines the next version from commit history (e.g. `v1.6.0`)
-*   Update `CMakeLists.txt` with the new version and commit it back to `dev`
-*   Push the new tag (e.g. `v1.6.0`) and create a draft GitHub release with auto-generated notes
+*   Fast-forward `main` to that SHA (no PR, no merge commit)
+*   Auto-bump any feature `.ini` versions whose shaders or code changed since the last stable tag
+*   Run `semantic-release`, which determines the next stable version (e.g. `v1.6.0`)
+*   Update `CMakeLists.txt` and commit `chore(release):` back to `main`
+*   Push the new tag (`v1.6.0`) and create a draft GitHub release with auto-generated notes
+*   Fast-forward `dev` to absorb the release commit so the two branches reconverge
 
-**3. Wait for the build to complete**
+If `dev` was pushed to during the promotion, the dev FF is skipped with a warning and a one-line manual-reconcile snippet appears in the run summary.
+
+**4. Wait for the build to complete**
 
 The tag push automatically triggers `Release: Build Artifacts`. Watch it under **Actions** — it will compile the DLL, validate shaders, and upload packaged `.7z` artifacts to the draft release.
 
 If the build does not appear within a minute of the tag being created, see [Build artifacts are missing](#build-artifacts-are-missing-from-the-draft-release).
 
-**4. Review and publish the draft release**
+**5. Review and publish the draft release**
 
 Open the draft release on GitHub. Review the auto-generated release notes, edit as needed, then publish.
 
-**5. Nexus dry run fires automatically**
+**6. Nexus dry run fires automatically**
 
 Publishing triggers `Release: Nexus Upload Trigger`, which always runs as a **dry run**. It queries Nexus for each mod and prints a version table in the Actions summary — no files are uploaded. Review it to confirm the planned versions look correct.
 
-**6. Run the real Nexus upload**
+**7. Run the real Nexus upload**
 
 Go to **Actions → Nexus: Upload Release → Run workflow**. Enter the tag, set `dry_run: false`, and run.
 
@@ -296,18 +316,42 @@ The workflow uploads core and any features with a bumped `.ini` version. Already
 
 ***
 
+## Patch Current Line
+
+Use this when a fix is needed on the current stable line and you do **not** want to drag dev's unreleased features into the release.
+
+**1. Land the fix on `dev` first (normal PR flow)**
+
+This keeps dev current and gives semantic-release a `fix:` commit to use later when it sees dev again.
+
+**2. Cherry-pick to `main`**
+
+On the merged dev PR's page, scroll to the merge box and click **"Cherry-pick changes"**. Pick `main` as the target. GitHub opens a new PR against `main` with the fix applied. Review and merge it.
+
+(If the cherry-pick conflicts, GitHub creates the branch with conflict markers — resolve them in the web editor or locally and push.)
+
+**3. Dispatch the release**
+
+Go to **Actions → Release: Semantic Version → Run workflow**, branch `main`, leave `ff_target` empty. Semantic-release cuts `vX.Y.(Z+1)` from `main`.
+
+**4–7. Build, publish, Nexus** — same as steps 4–7 of the standard process above.
+
+The release commit on `main` and the next promotion's tail-FF reconcile cleanly; semantic-release's patch-id-dedup collapses the duplicate fix commit when dev next merges to main.
+
+***
+
 ## RC Releases
 
 RC releases let you ship a pre-release for testing before committing to a stable version.
 
-*   Go to **Actions → Release: Semantic Version → Run workflow**, branch `dev`, `release_type: rc` (this is the default).
+*   Go to **Actions → Release: Semantic Version → Run workflow**, branch `dev`, leave `ff_target` empty.
 *   Semantic-release creates a pre-release tag like `v1.6.0-rc.1`, then `v1.6.0-rc.2` on the next run, etc.
 *   RC tags are pre-releases — `Release: Nexus Upload Trigger` skips them (only stable tags, those without `-`, are uploaded).
 *   `Release: Build Artifacts` fires automatically on the RC tag push — same as stable releases.
 
-### RC to stable promotion
+### Version escalation between RC and stable
 
-Semantic-release computes the stable version by analyzing **all commits since the last stable tag** (`v1.5.0`), not since the last RC tag. The RC tags only exist on the `rc` channel; when running stable, semantic-release operates on the default channel and treats `v1.5.0` as the baseline.
+Semantic-release computes the stable version by analyzing **all commits since the last stable tag** on `main`, not since the last RC tag. The RC tags only exist on the `rc` channel; when running stable on `main`, semantic-release operates on the default channel and treats the last stable tag as the baseline.
 
 This means a post-RC commit can escalate the version **only if its bump level exceeds what the RC series was already targeting**:
 
@@ -319,15 +363,9 @@ This means a post-RC commit can escalate the version **only if its bump level ex
 | `v1.6.0` (minor) | `feat!:` | `v2.0.0` | **Yes — escalates to major** |
 | `v1.5.1` (patch) | `fix:` | `v1.5.1` | No |
 
-**Cutting another RC before going stable is the safe approach when in doubt.** If a new commit could escalate the version, run RC again first — the new RC tag will reflect the escalated version (e.g. `v1.6.0-rc.1` after a `feat:` landed on a patch series), making the final stable version explicit and testable before you commit to it.
+**Cutting another RC before going stable is the safe approach when in doubt.** If a new commit could escalate the version, run RC again first — the new RC tag will reflect the escalated version, making the final stable version explicit and testable before you commit to it.
 
-Steps:
-
-1.  Make sure all commits for this release are on `dev`.
-2.  **Optional but recommended:** if any commits landed after the last RC, run **Release: Semantic Version** with `release_type: rc` one more time to confirm the version that stable will produce.
-3.  Run **Release: Semantic Version** on `dev` with `release_type: stable`.
-4.  Semantic-release produces the stable tag (e.g. `v1.6.0`). The RC tags remain in git history but are superseded.
-5.  Continue from step 3 of the standard release process (wait for the build to auto-trigger).
+To promote an RC to stable, follow steps 2–7 of the [Standard Release Process](#standard-release-process) — dispatch on `main` with the verified RC's SHA in `ff_target`.
 
 ***
 
@@ -367,7 +405,15 @@ Expected behaviour — `check_existing: true` prevents double-uploads. If you ne
 
 ### Semantic-release fails mid-run (dirty working tree or push rejected)
 
-The feature version auto-bump step may have produced a conflict, or the bot account lacks push access to `dev`. Check the `Apply feature version bumps` step log. If the bump commit was partially applied, reset `dev` to the last good commit and re-run.
+The feature version auto-bump step may have produced a conflict, or the bot account lacks push access to the branch being released. Check the `Apply feature version bumps` step log. If the bump commit was partially applied, reset the branch to the last good commit and re-run.
+
+### "The release X.Y.Z on branch hotfix/X.Y.x cannot be published as it is out of range"
+
+Semantic-release's maintenance-branch contract: `hotfix/X.Y.x` is only valid once `main` has shipped a release on a newer minor or major. If `main` is still on the same line as the hotfix branch, the maintenance range is empty and semantic-release refuses to publish. Use [Patch Current Line](#patch-current-line) instead — cherry-pick the fix to `main` and release from `main`.
+
+### `ff_target` rejected with "not an ancestor"
+
+The promotion mode validates that `main` is an ancestor of `ff_target` *and* `ff_target` is an ancestor of `dev`. If either check fails, `main` and `dev` have diverged — usually because something landed directly on `main` (a current-line patch) that hasn't been reconciled back to `dev`. Reconcile first: `git fetch && git checkout dev && git merge --ff-only origin/main && git push`. If `dev` no longer FF's main, you'll need to manually merge or resolve.
 
 ### Draft release has wrong or missing release notes
 
@@ -381,11 +427,11 @@ The stable build runs from the stable tag, not from an RC tag, so it always prod
 
 ## Hotfix Release Process
 
-### When to use
+Hotfixes are for **older** release lines — patching `v1.5.x` after `main` has already shipped `v1.6.0` or beyond.
 
-Use a hotfix release when `dev` has moved forward with new unreleased features and a critical fix needs to ship against the last stable tag.
-
-If `dev` has no unreleased features yet, you can release directly from `dev` as normal.
+> **Precondition:** `main` must have shipped a release on a newer minor or major than the hotfix line. Semantic-release's maintenance-branch contract requires the hotfix line to be **strictly older** than the project's stable branch; if `main` is still on the same line, semantic-release fails with `The release X.Y.Z on branch hotfix/X.Y.x cannot be published as it is out of range`.
+>
+> **To patch the current stable line, do not use the hotfix workflow.** Use [Patch Current Line](#patch-current-line) instead — cherry-pick the fix from `dev` to `main` via GitHub's "Cherry-pick changes" button, merge, dispatch `Release: Semantic Version` on `main`.
 
 ### Branch naming
 
@@ -398,40 +444,43 @@ Hotfix branches represent a **maintenance line**, not a single patch:
 
 **1. Land the fix on `dev` first (normal PR flow)**
 
-```bash
-# fix merged to dev via PR as usual
-```
+If the fix is also relevant to current `dev`/`main`, it lands there too via normal flow. Skip this step if the fix only applies to the older line.
 
-**2. Create a hotfix branch from the stable tag**
+**2. Dispatch the hotfix candidate workflow**
 
-```bash
-git fetch community-shaders
-git checkout -b hotfix/1.5.x v1.5.0
-```
+Go to **Actions → Release: Hotfix Candidate → Run workflow**. Inputs:
 
-**3. Cherry-pick the fix from `dev`**
+*   `release_line`: e.g. `1.5`. Leave empty to auto-detect the latest stable tag.
+*   `scope`: which commit types to cherry-pick from `dev` (`fix-only` is the default and safest).
+*   `commits`: optional explicit list of SHAs to cherry-pick instead of the scope filter.
+*   `dry_run`: true to plan only.
 
-```bash
-git cherry-pick <commit-sha>   # the fix commit from dev
-git push origin hotfix/1.5.x
-```
+The workflow creates `hotfix/X.Y.x` from the latest stable tag on that line if it doesn't already exist, cherry-picks eligible commits, and opens a PR against `hotfix/X.Y.x`. Breaking changes are always skipped.
 
-**4. Trigger the release**
+**3. Install the prerelease and verify**
 
-Go to **Actions → Release: Semantic Version → Run workflow**, select branch `hotfix/1.5.x`, set `release_type: stable`.
+PR checks build the candidate and publish a `vX.Y.Z-prNNNN` prerelease. Install it, verify the fix works, and check for regressions. If the candidate is bad, **close the PR** and re-dispatch (auto-supersedes prior candidates on the same line).
+
+**4. Merge the candidate PR**
+
+Standard PR merge against `hotfix/X.Y.x`.
+
+**5. Trigger the release**
+
+Go to **Actions → Release: Semantic Version → Run workflow**, select branch `hotfix/X.Y.x`, leave `ff_target` empty.
 
 The workflow will:
 
 *   Auto-bump any feature INI versions that changed on this branch
-*   Run semantic-release, which sees `v1.5.0` as the baseline and produces `v1.5.1`
+*   Run semantic-release, which sees the latest stable on the line as the baseline and produces the next patch (e.g. `v1.5.1` → `v1.5.2`)
 *   Update `CMakeLists.txt` version and commit it
-*   Create a draft GitHub release tagged `v1.5.1`
+*   Create a draft GitHub release on the `X.Y` channel
 *   Trigger the build and Nexus upload pipeline automatically
 
-**5. Publish the release**
+**6. Publish the release**
 
 Review the draft release on GitHub, then publish it. The Nexus upload will trigger automatically on publish.
 
-**6. Clean up**
+**7. Clean up**
 
-The `hotfix/1.5.x` branch can be deleted after the release is published. All fixes should already be on `dev` from step 1.
+The `hotfix/X.Y.x` branch can be left in place for future patches on the same older line, or deleted if no further patches are expected. All fixes should already be on `dev` from step 1 (where applicable).

@@ -316,27 +316,44 @@ The workflow uploads core and any features with a bumped `.ini` version. Already
 
 ***
 
-## Patch Current Line
+## Patch Release Process (any line)
 
-Use this when a fix is needed on the current stable line and you do **not** want to drag dev's unreleased features into the release.
+Use this for any patch — current line *or* an older line. The flow is identical except for the final dispatch target. The hotfix branch acts as a verification staging area; the auto-built `-prNNNN` prerelease from PR checks gives you a real artifact to install and test before cutting the release.
 
-**1. Land the fix on `dev` first (normal PR flow)**
+**1. Land the fix on `dev` first (normal PR flow), if applicable**
 
-This keeps dev current and gives semantic-release a `fix:` commit to use later when it sees dev again.
+If the fix is also relevant to current `dev`/`main`, land it on `dev` via normal flow. Skip if the fix only applies to an older line that no longer matches `dev`.
 
-**2. Cherry-pick to `main`**
+**2. Dispatch the hotfix candidate workflow**
 
-On the merged dev PR's page, scroll to the merge box and click **"Cherry-pick changes"**. Pick `main` as the target. GitHub opens a new PR against `main` with the fix applied. Review and merge it.
+Go to **Actions → Release: Hotfix Candidate → Run workflow**. Inputs:
 
-(If the cherry-pick conflicts, GitHub creates the branch with conflict markers — resolve them in the web editor or locally and push.)
+*   `release_line`: e.g. `1.5`. Leave empty to auto-detect the latest stable tag.
+*   `scope`: `fix-only` is the default and safest.
+*   `commits`: optional explicit SHAs to cherry-pick instead of the scope filter.
+*   `dry_run`: true to plan only.
 
-**3. Dispatch the release**
+The workflow creates `hotfix/X.Y.x` from the latest stable tag on that line if it doesn't already exist, cherry-picks eligible commits from `dev`, and opens a PR against `hotfix/X.Y.x`. Breaking changes are always skipped. Multiple fixes can be batched in one candidate by re-dispatching before merging.
 
-Go to **Actions → Release: Semantic Version → Run workflow**, branch `main`, leave `ff_target` empty. Semantic-release cuts `vX.Y.(Z+1)` from `main`.
+**3. Install the prerelease and verify**
 
-**4–7. Build, publish, Nexus** — same as steps 4–7 of the standard process above.
+PR checks build the candidate and publish a `vX.Y.Z-prNNNN` prerelease. Install it, verify the fix, and check for regressions. If the candidate is bad, close the PR and re-dispatch (auto-supersedes prior candidates on the same line).
 
-The release commit on `main` and the next promotion's tail-FF reconcile cleanly; semantic-release's patch-id-dedup collapses the duplicate fix commit when dev next merges to main.
+**4. Merge the candidate PR**
+
+Standard PR merge against `hotfix/X.Y.x`.
+
+**5. Cut the release** — branches depending on whether you're patching the **current** stable line or an **older** line:
+
+*   **Current line** (`main` is still on `X.Y`): dispatch **Release: Semantic Version**, branch `main`, paste the tip SHA of `hotfix/X.Y.x` into `ff_target`. The workflow fast-forwards `main` to that SHA, runs semantic-release to cut `vX.Y.Z+1`, and publishes a draft release. The dev FF-reconcile is automatically skipped — the cherry-picked commits on main have new SHAs, so semantic-release's patch-id-dedup will collapse the duplicates when dev next merges to main.
+
+*   **Older line** (`main` has shipped a newer minor/major): dispatch **Release: Semantic Version**, branch `hotfix/X.Y.x`, leave `ff_target` empty. Semantic-release sees the latest stable on the `X.Y` channel as the baseline and produces the next patch.
+
+**6. Build, publish, Nexus** — same as steps 4–7 of the [Standard Release Process](#standard-release-process).
+
+**7. Clean up**
+
+The `hotfix/X.Y.x` branch can be left in place for future patches on the same line (the candidate workflow reuses it) or deleted if no further patches are expected.
 
 ***
 
@@ -425,62 +442,11 @@ The stable build runs from the stable tag, not from an RC tag, so it always prod
 
 ***
 
-## Hotfix Release Process
-
-Hotfixes are for **older** release lines — patching `v1.5.x` after `main` has already shipped `v1.6.0` or beyond.
-
-> **Precondition:** `main` must have shipped a release on a newer minor or major than the hotfix line. Semantic-release's maintenance-branch contract requires the hotfix line to be **strictly older** than the project's stable branch; if `main` is still on the same line, semantic-release fails with `The release X.Y.Z on branch hotfix/X.Y.x cannot be published as it is out of range`.
->
-> **To patch the current stable line, do not use the hotfix workflow.** Use [Patch Current Line](#patch-current-line) instead — cherry-pick the fix from `dev` to `main` via GitHub's "Cherry-pick changes" button, merge, dispatch `Release: Semantic Version` on `main`.
-
-### Branch naming
+## Hotfix branch naming
 
 Hotfix branches represent a **maintenance line**, not a single patch:
 
     hotfix/1.5.x   ← correct (the 1.5 line)
     hotfix/1.5.1   ← wrong (semantic-release won't match this)
 
-### Step-by-step
-
-**1. Land the fix on `dev` first (normal PR flow)**
-
-If the fix is also relevant to current `dev`/`main`, it lands there too via normal flow. Skip this step if the fix only applies to the older line.
-
-**2. Dispatch the hotfix candidate workflow**
-
-Go to **Actions → Release: Hotfix Candidate → Run workflow**. Inputs:
-
-*   `release_line`: e.g. `1.5`. Leave empty to auto-detect the latest stable tag.
-*   `scope`: which commit types to cherry-pick from `dev` (`fix-only` is the default and safest).
-*   `commits`: optional explicit list of SHAs to cherry-pick instead of the scope filter.
-*   `dry_run`: true to plan only.
-
-The workflow creates `hotfix/X.Y.x` from the latest stable tag on that line if it doesn't already exist, cherry-picks eligible commits, and opens a PR against `hotfix/X.Y.x`. Breaking changes are always skipped.
-
-**3. Install the prerelease and verify**
-
-PR checks build the candidate and publish a `vX.Y.Z-prNNNN` prerelease. Install it, verify the fix works, and check for regressions. If the candidate is bad, **close the PR** and re-dispatch (auto-supersedes prior candidates on the same line).
-
-**4. Merge the candidate PR**
-
-Standard PR merge against `hotfix/X.Y.x`.
-
-**5. Trigger the release**
-
-Go to **Actions → Release: Semantic Version → Run workflow**, select branch `hotfix/X.Y.x`, leave `ff_target` empty.
-
-The workflow will:
-
-*   Auto-bump any feature INI versions that changed on this branch
-*   Run semantic-release, which sees the latest stable on the line as the baseline and produces the next patch (e.g. `v1.5.1` → `v1.5.2`)
-*   Update `CMakeLists.txt` version and commit it
-*   Create a draft GitHub release on the `X.Y` channel
-*   Trigger the build and Nexus upload pipeline automatically
-
-**6. Publish the release**
-
-Review the draft release on GitHub, then publish it. The Nexus upload will trigger automatically on publish.
-
-**7. Clean up**
-
-The `hotfix/X.Y.x` branch can be left in place for future patches on the same older line, or deleted if no further patches are expected. All fixes should already be on `dev` from step 1 (where applicable).
+See [Patch Release Process](#patch-release-process-any-line) for how patches are cut on either the current line (via `ff_target` into `main`) or an older line (semantic-release directly on `hotfix/X.Y.x`).

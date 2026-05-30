@@ -2,7 +2,7 @@
 DEBUG INFORMATION (hidden):
 -->
 
-# Buffer Table (generated on 2026-05-30 05:39:08)
+# Buffer Table (generated on 2026-05-30 08:37:14)
 
 |Register|Feature|                     Type                     |                 Name                 |                                                                                         File                                                                                         |Shaders|                             Struct Analysis                             |
 |--------|-------|----------------------------------------------|--------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|-------------------------------------------------------------------------|
@@ -2478,7 +2478,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `ClusterAABB` (Common.hlsli)
 
-**HLSL File:** [LightLimitFix/Common.hlsli:23](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightLimitFix/Common.hlsli#L23)
+**HLSL File:** [LightLimitFix/Common.hlsli:26](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightLimitFix/Common.hlsli#L26)
 
 **No matching C++ struct found**
 
@@ -2491,7 +2491,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `Light` (Common.hlsli)
 
-**HLSL File:** [LightLimitFix/Common.hlsli:36](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightLimitFix/Common.hlsli#L36)
+**HLSL File:** [LightLimitFix/Common.hlsli:39](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightLimitFix/Common.hlsli#L39)
 
 **No matching C++ struct found**
 
@@ -2504,7 +2504,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `LightGrid` (Common.hlsli)
 
-**HLSL File:** [LightLimitFix/Common.hlsli:29](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightLimitFix/Common.hlsli#L29)
+**HLSL File:** [LightLimitFix/Common.hlsli:32](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightLimitFix/Common.hlsli#L32)
 
 **No matching C++ struct found**
 
@@ -2517,7 +2517,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `LLFDebugInfo` (Common.hlsli)
 
-**HLSL File:** [LightLimitFix/Common.hlsli:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightLimitFix/Common.hlsli#L60)
+**HLSL File:** [LightLimitFix/Common.hlsli:63](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightLimitFix/Common.hlsli#L63)
 
 **No matching C++ struct found**
 

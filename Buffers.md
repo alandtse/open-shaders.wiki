@@ -2,7 +2,7 @@
 DEBUG INFORMATION (hidden):
 -->
 
-# Buffer Table (generated on 2026-05-30 05:38:04)
+# Buffer Table (generated on 2026-05-30 05:39:08)
 
 |Register|Feature|                     Type                     |                 Name                 |                                                                                         File                                                                                         |Shaders|                             Struct Analysis                             |
 |--------|-------|----------------------------------------------|--------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|-------------------------------------------------------------------------|
@@ -41,7 +41,7 @@ DEBUG INFORMATION (hidden):
 |   b1   |       |                   `cbuffer`                  |              PerFrameSSS             |               [SubsurfaceScattering/SeparableSSSCS.hlsl:11](https://github.com/doodlum/skyrim-community-shaders/blob/dev/SubsurfaceScattering/SeparableSSSCS.hlsl#L11)               | P+V+VR|            [Unmatched](#hlsl-perframesss-separablessscshlsl)            |
 |   b1   |       |                   `cbuffer`                  |              PerMaterial             |                                           [Effect.hlsl:468](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effect.hlsl#L468)                                           | P+V+VR|                [Unmatched](#hlsl-permaterial-effecthlsl)                |
 |   b1   |       |                   `cbuffer`                  |              PerMaterial             |                                         [Lighting.hlsl:560](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Lighting.hlsl#L560)                                         | P+V+VR|               [Unmatched](#hlsl-permaterial-lightinghlsl)               |
-|   b1   |       |                   `cbuffer`                  |              PerMaterial             |                                         [RunGrass.hlsl:458](https://github.com/doodlum/skyrim-community-shaders/blob/dev/RunGrass.hlsl#L458)                                         | P+V+VR|               [Unmatched](#hlsl-permaterial-rungrasshlsl)               |
+|   b1   |       |                   `cbuffer`                  |              PerMaterial             |                                         [RunGrass.hlsl:460](https://github.com/doodlum/skyrim-community-shaders/blob/dev/RunGrass.hlsl#L460)                                         | P+V+VR|               [Unmatched](#hlsl-permaterial-rungrasshlsl)               |
 |   b1   |       |                   `cbuffer`                  |              PerMaterial             |                                          [Utility.hlsl:323](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Utility.hlsl#L323)                                          | P+V+VR|                [Unmatched](#hlsl-permaterial-utilityhlsl)               |
 |   b1   |       |                   `cbuffer`                  |              PerMaterial             |                                            [Water.hlsl:369](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Water.hlsl#L369)                                            | P+V+VR|                 [Unmatched](#hlsl-permaterial-waterhlsl)                |
 |   b1   |       |                   `cbuffer`                  |                SSGICB                |                             [ScreenSpaceGI/common.hlsli:26](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ScreenSpaceGI/common.hlsli#L26)                             | P+V+VR|                  [Unmatched](#hlsl-ssgicb-commonhlsli)                  |
@@ -1509,7 +1509,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `PerMaterial` (RunGrass.hlsl)
 
-**HLSL File:** [RunGrass.hlsl:458](https://github.com/doodlum/skyrim-community-shaders/blob/dev/RunGrass.hlsl#L458)
+**HLSL File:** [RunGrass.hlsl:460](https://github.com/doodlum/skyrim-community-shaders/blob/dev/RunGrass.hlsl#L460)
 
 **No matching C++ struct found**
 

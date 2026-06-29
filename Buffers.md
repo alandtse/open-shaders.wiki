@@ -2,7 +2,7 @@
 DEBUG INFORMATION (hidden):
 -->
 
-# Buffer Table (generated on 2026-06-28 06:38:44)
+# Buffer Table (generated on 2026-06-29 01:31:37)
 
 |Register|Feature|                     Type                     |                     Name                    |                                                                                           File                                                                                           |Shaders|                                 Struct Analysis                                |
 |--------|-------|----------------------------------------------|---------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|--------------------------------------------------------------------------------|
@@ -1843,7 +1843,7 @@ DEBUG INFORMATION (hidden):
 
 #### Summary:
 
-*   Total HLSL Fields: 11
+*   Total HLSL Fields: 10
 *   Status: Unmatched
 
 ### HLSL `ExtendedTranslucencySettings` (SharedData.hlsli)

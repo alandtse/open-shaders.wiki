@@ -2,7 +2,7 @@
 DEBUG INFORMATION (hidden):
 -->
 
-# Buffer Table (generated on 2026-07-04 06:04:00)
+# Buffer Table (generated on 2026-07-04 06:35:29)
 
 |Register|Feature|                     Type                     |                     Name                    |                                                                                           File                                                                                           |Shaders|                                 Struct Analysis                                |
 |--------|-------|----------------------------------------------|---------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|--------------------------------------------------------------------------------|
@@ -2541,7 +2541,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `StereoBilateralResult` (VR.hlsli)
 
-**HLSL File:** [Common/VR.hlsli:528](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/VR.hlsli#L528)
+**HLSL File:** [Common/VR.hlsli:529](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/VR.hlsli#L529)
 
 **No matching C++ struct found**
 
@@ -2554,7 +2554,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `StereoSyncParams` (VR.hlsli)
 
-**HLSL File:** [Common/VR.hlsli:637](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/VR.hlsli#L637)
+**HLSL File:** [Common/VR.hlsli:638](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/VR.hlsli#L638)
 
 **No matching C++ struct found**
 

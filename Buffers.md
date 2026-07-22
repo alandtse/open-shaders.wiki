@@ -2,7 +2,7 @@
 DEBUG INFORMATION (hidden):
 -->
 
-# Buffer Table (generated on 2026-07-18 09:12:42)
+# Buffer Table (generated on 2026-07-22 00:43:03)
 
 |Register|Feature|                     Type                     |                     Name                    |                                                                                           File                                                                                           |Shaders|                                 Struct Analysis                                |
 |--------|-------|----------------------------------------------|---------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|--------------------------------------------------------------------------------|
@@ -489,7 +489,8 @@ DEBUG INFORMATION (hidden):
 |   t10  |       |              `Texture2D<float4>`             |                TexProjDetail                |                                           [Lighting.hlsl:524](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Lighting.hlsl#L524)                                           | P+V+VR|                                                                                |
 |   t10  |       |              `Texture2D<float4>`             |                TintMask10Tex                |                                        [ISAlphaBlend.hlsl:38](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISAlphaBlend.hlsl#L38)                                        | P+V+VR|                                                                                |
 |  t100  |       |              `Texture2D<float4>`             |                  Collision                  |                       [GrassCollision/GrassCollision.hlsli:3](https://github.com/doodlum/skyrim-community-shaders/blob/dev/GrassCollision/GrassCollision.hlsli#L3)                       | P+V+VR|                                                                                |
-|  t102  |       |      `StructuredBuffer<ShadowLightData>`     |                   Shadows                   |                       [LightLimitFix/LightLimitFix.hlsli:158](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightLimitFix/LightLimitFix.hlsli#L158)                       | P+V+VR|              [Unmatched](#hlsl-shadowlightdata-lightlimitfixhlsli)             |
+|  t102  |       |      `StructuredBuffer<ShadowLightData>`     |                   Shadows                   |                       [LightLimitFix/LightLimitFix.hlsli:161](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightLimitFix/LightLimitFix.hlsli#L161)                       | P+V+VR|              [Unmatched](#hlsl-shadowlightdata-lightlimitfixhlsli)             |
+|  t104  |       |              `Texture2D<float>`              |                ShadowAtlasTex               |                       [LightLimitFix/LightLimitFix.hlsli:163](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightLimitFix/LightLimitFix.hlsli#L163)                       | P+V+VR|                                                                                |
 |   t11  |       |              `Texture2D<float4>`             |             RawSSRReflectionTex             |                                              [Water.hlsl:351](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Water.hlsl#L351)                                              | P+V+VR|                                                                                |
 |   t11  |       |              `Texture2D<float4>`             |                 SsgiYTexture                |                                 [DeferredCompositeCS.hlsl:45](https://github.com/doodlum/skyrim-community-shaders/blob/dev/DeferredCompositeCS.hlsl#L45)                                 | P+V+VR|                                                                                |
 |   t11  |       |              `Texture2D<float4>`             |      TexCharacterLightProjNoiseSampler      |                                           [Lighting.hlsl:527](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Lighting.hlsl#L527)                                           | P+V+VR|                                                                                |
@@ -2716,7 +2717,7 @@ DEBUG INFORMATION (hidden):
 
 ### Summary:
 
-*   Total HLSL Fields: 3
+*   Total HLSL Fields: 4
 *   Status: Unmatched
 
 ***

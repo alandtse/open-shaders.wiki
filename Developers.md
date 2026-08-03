@@ -238,8 +238,7 @@ Please note the hotreload works for changes to hlsl/hlsli files. Changes to cpp 
 | **1. Semantic version** | Manual — `Release: Semantic Version` | Bumps INIs, tags, creates draft release |
 | **2. Build artifacts** | Automatic — fires on the tag push from step 1 | Requires `RELEASE_PAT` secret to be set |
 | **3. Publish release** | Manual — edit and publish draft on GitHub | Review notes, confirm artifacts attached |
-| **4. Nexus dry run** | Automatic on publish — `Release: Nexus Upload Trigger` | Always runs as `dry_run: true`; verifies versions, does not upload |
-| **5. Nexus upload** | Manual — `Nexus: Upload Release` with `dry_run: false` | Run after reviewing dry-run output |
+| **4. Nexus upload** | Automatic on publish — `nexus-upload` job in `Release: Build Artifacts` chains into `Nexus: Upload Release` (`dry_run: false`) | Real upload, no manual step. Stable tags only (skips any tag containing `-`); `check_existing` makes re-runs safe. |
 
 ***
 
@@ -304,15 +303,11 @@ If the build does not appear within a minute of the tag being created, see [Buil
 
 Open the draft release on GitHub. Review the auto-generated release notes, edit as needed, then publish.
 
-**6. Nexus dry run fires automatically**
+**6. Nexus upload fires automatically**
 
-Publishing triggers `Release: Nexus Upload Trigger`, which always runs as a **dry run**. It queries Nexus for each mod and prints a version table in the Actions summary — no files are uploaded. Review it to confirm the planned versions look correct.
+Publishing a stable release (no `-` in the tag) chains straight into a real Nexus upload — no manual dispatch, no separate dry-run step. `Release: Build Artifacts`'s `nexus-upload` job runs after `release` succeeds and calls `Nexus: Upload Release` with `dry_run: false` directly, uploading the AIO and its changelog to mod 180419. `check_existing` skips a version already on Nexus, so re-published or re-run releases are safe.
 
-**7. Run the real Nexus upload**
-
-Go to **Actions → Nexus: Upload Release → Run workflow**. Enter the tag, set `dry_run: false`, and run.
-
-The workflow uploads core and any features with a bumped `.ini` version. Already-present versions are skipped automatically, so re-running is always safe.
+Watch it under **Actions → Nexus: Upload Release** (it will appear as a run nested under the `Release: Build Artifacts` workflow). To upload manually instead — e.g. to retry a failed run, or to push a matrix upload — dispatch **Actions → Nexus: Upload Release → Run workflow** directly.
 
 ***
 
@@ -349,7 +344,7 @@ Standard PR merge against `hotfix/X.Y.x`.
 
 *   **Older line** (`main` has shipped a newer minor/major): dispatch **Release: Semantic Version**, branch `hotfix/X.Y.x`, leave `ff_target` empty. Semantic-release sees the latest stable on the `X.Y` channel as the baseline and produces the next patch.
 
-**6. Build, publish, Nexus** — same as steps 4–7 of the [Standard Release Process](#standard-release-process).
+**6. Build, publish, Nexus** — same as steps 4–6 of the [Standard Release Process](#standard-release-process).
 
 **7. Clean up**
 
@@ -363,7 +358,7 @@ RC releases let you ship a pre-release for testing before committing to a stable
 
 *   Go to **Actions → Release: Semantic Version → Run workflow**, branch `dev`, leave `ff_target` empty.
 *   Semantic-release creates a pre-release tag like `v1.6.0-rc.1`, then `v1.6.0-rc.2` on the next run, etc.
-*   RC tags are pre-releases — `Release: Nexus Upload Trigger` skips them (only stable tags, those without `-`, are uploaded).
+*   RC tags are pre-releases — the `nexus-upload` job's own guard skips any tag containing `-`, so only stable tags trigger a Nexus upload.
 *   `Release: Build Artifacts` fires automatically on the RC tag push — same as stable releases.
 
 ### Version escalation between RC and stable

@@ -2,7 +2,7 @@
 DEBUG INFORMATION (hidden):
 -->
 
-# Buffer Table (generated on 2026-08-13 04:51:57)
+# Buffer Table (generated on 2026-08-15 09:29:26)
 
 |Register|Feature|                     Type                     |                     Name                    |                                                                                             File                                                                                             |Shaders|                                 Struct Analysis                                |
 |--------|-------|----------------------------------------------|---------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|--------------------------------------------------------------------------------|
@@ -65,7 +65,7 @@ DEBUG INFORMATION (hidden):
 |   b1   |       |                   `cbuffer`                  |              LensFlareConstants             |             [PostProcessing/LensFlare/lensflare\_fft.cs.hlsl:40](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/LensFlare/lensflare_fft.cs.hlsl#L40)             | P+V+VR|            [Unmatched](#hlsl-lensflareconstants-lensflare_fftcshlsl)           |
 |   b1   |       |                   `cbuffer`                  |               LocalExposureCB               |         [PostProcessing/LocalExposure/localexposure.cs.hlsl:13](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/LocalExposure/localexposure.cs.hlsl#L13)         | P+V+VR|             [Unmatched](#hlsl-localexposurecb-localexposurecshlsl)             |
 |   b1   |       |                   `cbuffer`                  |                   PerFrame                  |                         [ScreenSpaceShadows/RaymarchCS.hlsl:16](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ScreenSpaceShadows/RaymarchCS.hlsl#L16)                         | P+V+VR|                   [Unmatched](#hlsl-perframe-raymarchcshlsl)                   |
-|   b1   |       |                   `cbuffer`                  |                 PerFrameSSS                 |                       [SubsurfaceScattering/SSSCommon.hlsli:12](https://github.com/doodlum/skyrim-community-shaders/blob/dev/SubsurfaceScattering/SSSCommon.hlsli#L12)                       | P+V+VR|                  [Unmatched](#hlsl-perframesss-ssscommonhlsli)                 |
+|   b1   |       |                   `cbuffer`                  |                 PerFrameSSS                 |                       [SubsurfaceScattering/SSSCommon.hlsli:13](https://github.com/doodlum/skyrim-community-shaders/blob/dev/SubsurfaceScattering/SSSCommon.hlsli#L13)                       | P+V+VR|                  [Unmatched](#hlsl-perframesss-ssscommonhlsli)                 |
 |   b1   |       |                   `cbuffer`                  |                 PerMaterial                 |                                               [Effect.hlsl:476](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effect.hlsl#L476)                                               | P+V+VR|                    [Unmatched](#hlsl-permaterial-effecthlsl)                   |
 |   b1   |       |                   `cbuffer`                  |                 PerMaterial                 |                                             [Lighting.hlsl:558](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Lighting.hlsl#L558)                                             | P+V+VR|                   [Unmatched](#hlsl-permaterial-lightinghlsl)                  |
 |   b1   |       |                   `cbuffer`                  |                 PerMaterial                 |                                             [RunGrass.hlsl:461](https://github.com/doodlum/skyrim-community-shaders/blob/dev/RunGrass.hlsl#L461)                                             | P+V+VR|                   [Unmatched](#hlsl-permaterial-rungrasshlsl)                  |
@@ -2755,7 +2755,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `PerFrameSSS` (SSSCommon.hlsli)
 
-**HLSL File:** [SubsurfaceScattering/SSSCommon.hlsli:12](https://github.com/doodlum/skyrim-community-shaders/blob/dev/SubsurfaceScattering/SSSCommon.hlsli#L12)
+**HLSL File:** [SubsurfaceScattering/SSSCommon.hlsli:13](https://github.com/doodlum/skyrim-community-shaders/blob/dev/SubsurfaceScattering/SSSCommon.hlsli#L13)
 
 **No matching C++ struct found**
 
@@ -2976,7 +2976,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `WaterNormalData` (Water.hlsl)
 
-**HLSL File:** [Water.hlsl:699](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Water.hlsl#L699)
+**HLSL File:** [Water.hlsl:690](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Water.hlsl#L690)
 
 **No matching C++ struct found**
 
@@ -2989,7 +2989,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `DiffuseOutput` (Water.hlsl)
 
-**HLSL File:** [Water.hlsl:958](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Water.hlsl#L958)
+**HLSL File:** [Water.hlsl:954](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Water.hlsl#L954)
 
 **No matching C++ struct found**
 

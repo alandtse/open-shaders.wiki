@@ -2,7 +2,7 @@
 DEBUG INFORMATION (hidden):
 -->
 
-# Buffer Table (generated on 2026-08-19 21:09:05)
+# Buffer Table (generated on 2026-08-19 21:33:12)
 
 |Register|Feature|                     Type                     |                     Name                    |                                                                                             File                                                                                             |Shaders|                                 Struct Analysis                                |
 |--------|-------|----------------------------------------------|---------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|--------------------------------------------------------------------------------|
@@ -840,7 +840,7 @@ DEBUG INFORMATION (hidden):
 |   u0   |       |             `RWTexture2D<float2>`            |                OutputTexture                |                         [VolumetricShadows/BlurShadowCS.hlsl:6](https://github.com/doodlum/skyrim-community-shaders/blob/dev/VolumetricShadows/BlurShadowCS.hlsl#L6)                         | P+V+VR|                                                                                |
 |   u0   |       |             `RWTexture2D<float2>`            |                OutputTexture                |                   [VolumetricShadows/DownsampleShadowCS.hlsl:3](https://github.com/doodlum/skyrim-community-shaders/blob/dev/VolumetricShadows/DownsampleShadowCS.hlsl#L3)                   | P+V+VR|                                                                                |
 |   u0   |       |          `RWStructuredBuffer<uint>`          |              RWBufferHistogram              |     [PostProcessing/HistogramAutoExposure/histogram.cs.hlsl:10](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/HistogramAutoExposure/histogram.cs.hlsl#L10)     | P+V+VR|                                                                                |
-|   u0   |       |             `RWTexture3D<float4>`            |                    RWLUT                    |          [PostProcessing/ColorGrading/colorgrading.cs.hlsl:862](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/ColorGrading/colorgrading.cs.hlsl#L862)          | P+V+VR|                                                                                |
+|   u0   |       |             `RWTexture3D<float4>`            |                    RWLUT                    |          [PostProcessing/ColorGrading/colorgrading.cs.hlsl:864](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/ColorGrading/colorgrading.cs.hlsl#L864)          | P+V+VR|                                                                                |
 |   u0   |       |             `RWTexture2D<float2>`            |                RWTexAperture                |              [PostProcessing/PhysicalGlare/aperture.cs.hlsl:27](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/PhysicalGlare/aperture.cs.hlsl#L27)              | P+V+VR|                                                                                |
 |   u0   |       |             `RWTexture2D<float2>`            |                RWTexAperture                |               [PostProcessing/PhysicalGlare/tearfilm.cs.hlsl:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/PhysicalGlare/tearfilm.cs.hlsl#L4)               | P+V+VR|                                                                                |
 |   u0   |       |             `RWTexture2D<float4>`            |                RWTexBloomOut                |                      [PostProcessing/CODBloom/bloom.cs.hlsl:10](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/CODBloom/bloom.cs.hlsl#L10)                      | P+V+VR|                                                                                |
@@ -3467,7 +3467,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `GTToneMappingCurveV2` (GT7ToneMapping.hlsli)
 
-**HLSL File:** [PostProcessing/ColorGrading/Include/GT7ToneMapping.hlsli:71](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/ColorGrading/Include/GT7ToneMapping.hlsli#L71)
+**HLSL File:** [PostProcessing/ColorGrading/Include/GT7ToneMapping.hlsli:73](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/ColorGrading/Include/GT7ToneMapping.hlsli#L73)
 
 **No matching C++ struct found**
 
@@ -3480,7 +3480,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `GT7ToneMapper` (GT7ToneMapping.hlsli)
 
-**HLSL File:** [PostProcessing/ColorGrading/Include/GT7ToneMapping.hlsli:266](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/ColorGrading/Include/GT7ToneMapping.hlsli#L266)
+**HLSL File:** [PostProcessing/ColorGrading/Include/GT7ToneMapping.hlsli:270](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/ColorGrading/Include/GT7ToneMapping.hlsli#L270)
 
 **No matching C++ struct found**
 

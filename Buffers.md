@@ -2,7 +2,7 @@
 DEBUG INFORMATION (hidden):
 -->
 
-# Buffer Table (generated on 2026-08-18 08:31:25)
+# Buffer Table (generated on 2026-08-19 07:01:37)
 
 |Register|Feature|                     Type                     |                     Name                    |                                                                                             File                                                                                             |Shaders|                                 Struct Analysis                                |
 |--------|-------|----------------------------------------------|---------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|--------------------------------------------------------------------------------|
@@ -14,7 +14,8 @@ DEBUG INFORMATION (hidden):
 |   b0   |       |                   `cbuffer`                  |                    CBSize                   |                           [ISVolumetricLightingBlurVCS.hlsl:15](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISVolumetricLightingBlurVCS.hlsl#L15)                           | P+V+VR|            [Unmatched](#hlsl-cbsize-isvolumetriclightingblurvcshlsl)           |
 |   b0   |       |                   `cbuffer`                  |                ClearHMDMaskCB               |                               [Upscaling/ClearHMDMaskCS.hlsl:8](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/ClearHMDMaskCS.hlsl#L8)                               | P+V+VR|              [Unmatched](#hlsl-clearhmdmaskcb-clearhmdmaskcshlsl)              |
 |   b0   |       |                   `cbuffer`                  |            ColorCorrectionParams            |                            [Effects11/ColorCorrectionCS.hlsl:1](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/ColorCorrectionCS.hlsl#L1)                            | P+V+VR|         [Unmatched](#hlsl-colorcorrectionparams-colorcorrectioncshlsl)         |
-|   b0   |       |                   `cbuffer`                  |                 DitherParams                |                                       [Effects11/CopyPS.hlsl:3](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/CopyPS.hlsl#L3)                                       | P+V+VR|                   [Unmatched](#hlsl-ditherparams-copypshlsl)                   |
+|   b0   |       |                   `cbuffer`                  |                 DitherParams                |                                       [Effects11/CopyPS.hlsl:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/CopyPS.hlsl#L4)                                       | P+V+VR|                   [Unmatched](#hlsl-ditherparams-copypshlsl)                   |
+|   b0   |       |                   `cbuffer`                  |                EyeCropParams                |                                [Effects11/EyeCropCopyPS.hlsl:5](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/EyeCropCopyPS.hlsl#L5)                                | P+V+VR|               [Unmatched](#hlsl-eyecropparams-eyecropcopypshlsl)               |
 |   b0   |       |                   `cbuffer`                  |                   JitterCB                  |                    [Upscaling/DepthRefractionUpscalePS.hlsl:25](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/DepthRefractionUpscalePS.hlsl#L25)                    | P+V+VR|            [Unmatched](#hlsl-jittercb-depthrefractionupscalepshlsl)            |
 |   b0   |       |                   `cbuffer`                  |                   JitterCB                  |                     [Upscaling/UnderwaterMaskUpscalePS.hlsl:22](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/UnderwaterMaskUpscalePS.hlsl#L22)                     | P+V+VR|             [Unmatched](#hlsl-jittercb-underwatermaskupscalepshlsl)            |
 |   b0   |       |                   `cbuffer`                  |                 MatrixBuffer                |                                   [VR/InSceneOverlay.vs.hlsl:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/VR/InSceneOverlay.vs.hlsl#L4)                                   | P+V+VR|              [Unmatched](#hlsl-matrixbuffer-insceneoverlayvshlsl)              |
@@ -80,7 +81,8 @@ DEBUG INFORMATION (hidden):
 |   b1   |       |                   `cbuffer`                  |                 StereoSyncCB                |                       [ScreenSpaceShadows/StereoSyncCS.hlsl:29](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ScreenSpaceShadows/StereoSyncCS.hlsl#L29)                       | P+V+VR|                [Unmatched](#hlsl-stereosynccb-stereosynccshlsl)                |
 |   b1   |       |                   `cbuffer`                  |                    VLData                   |                           [ISVolumetricLightingBlurHCS.hlsl:21](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISVolumetricLightingBlurHCS.hlsl#L21)                           | P+V+VR|            [Unmatched](#hlsl-vldata-isvolumetriclightingblurhcshlsl)           |
 |   b1   |       |                   `cbuffer`                  |                    VLData                   |                           [ISVolumetricLightingBlurVCS.hlsl:21](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISVolumetricLightingBlurVCS.hlsl#L21)                           | P+V+VR|            [Unmatched](#hlsl-vldata-isvolumetriclightingblurvcshlsl)           |
-|   b1   |       |                   `cbuffer`                  |                    VLData                   |                       [Effects11/ApplyVolumetricRaysPS.hlsl:12](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/ApplyVolumetricRaysPS.hlsl#L12)                       | P+V+VR|               [Unmatched](#hlsl-vldata-applyvolumetricrayspshlsl)              |
+|   b1   |       |                   `cbuffer`                  |                    VLData                   |                       [Effects11/ApplyVolumetricRaysPS.hlsl:13](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/ApplyVolumetricRaysPS.hlsl#L13)                       | P+V+VR|               [Unmatched](#hlsl-vldata-applyvolumetricrayspshlsl)              |
+|   b1   |       |                   `cbuffer`                  |                    VLData                   |                    [Effects11/RaymarchVolumetricRaysPS.hlsl:11](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/RaymarchVolumetricRaysPS.hlsl#L11)                    | P+V+VR|             [Unmatched](#hlsl-vldata-raymarchvolumetricrayspshlsl)             |
 |   b1   |       |                   `cbuffer`                  |               VRPostProcessCB               |                                    [VR/VRPostProcessCS.hlsl:19](https://github.com/doodlum/skyrim-community-shaders/blob/dev/VR/VRPostProcessCS.hlsl#L19)                                    | P+V+VR|             [Unmatched](#hlsl-vrpostprocesscb-vrpostprocesscshlsl)             |
 |   b1   |       |                   `cbuffer`                  |              VRStereoOptParams              |                        [VRStereoOptimizations/cbuffers.hlsli:7](https://github.com/doodlum/skyrim-community-shaders/blob/dev/VRStereoOptimizations/cbuffers.hlsli#L7)                        | P+V+VR|               [Unmatched](#hlsl-vrstereooptparams-cbuffershlsli)               |
 |   b1   |       |                   `cbuffer`                  |                  VignetteCB                 |                    [PostProcessing/Vignette/vignette.cs.hlsl:7](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/Vignette/vignette.cs.hlsl#L7)                    | P+V+VR|                  [Unmatched](#hlsl-vignettecb-vignettecshlsl)                  |
@@ -182,6 +184,7 @@ DEBUG INFORMATION (hidden):
 |   s0   |       |                `SamplerState`                |                LinearSampler                |                           [UnderwaterFogToDepthOfField.hlsl:24](https://github.com/doodlum/skyrim-community-shaders/blob/dev/UnderwaterFogToDepthOfField.hlsl#L24)                           | P+V+VR|                                                                                |
 |   s0   |       |                `SamplerState`                |                LinearSampler                |                        [DynamicCubemaps/InferCubemapCS.hlsl:10](https://github.com/doodlum/skyrim-community-shaders/blob/dev/DynamicCubemaps/InferCubemapCS.hlsl#L10)                        | P+V+VR|                                                                                |
 |   s0   |       |                `SamplerState`                |                LinearSampler                |                       [DynamicCubemaps/UpdateCubemapCS.hlsl:13](https://github.com/doodlum/skyrim-community-shaders/blob/dev/DynamicCubemaps/UpdateCubemapCS.hlsl#L13)                       | P+V+VR|                                                                                |
+|   s0   |       |                `SamplerState`                |                LinearSampler                |                                       [Effects11/CopyPS.hlsl:2](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/CopyPS.hlsl#L2)                                       | P+V+VR|                                                                                |
 |   s0   |       |                `SamplerState`                |                LinearSampler                |                                 [Effects11/DownsamplePS.hlsl:2](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/DownsamplePS.hlsl#L2)                                 | P+V+VR|                                                                                |
 |   s0   |       |                `SamplerState`                |                LinearSampler                |    [ExponentialHeightFog/VolumetricFogLightScatteringCS.hlsl:1](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ExponentialHeightFog/VolumetricFogLightScatteringCS.hlsl#L1)    | P+V+VR|                                                                                |
 |   s0   |       |                `SamplerState`                |                LinearSampler                |                                       [IBL/DiffuseIBLCS.hlsl:9](https://github.com/doodlum/skyrim-community-shaders/blob/dev/IBL/DiffuseIBLCS.hlsl#L9)                                       | P+V+VR|                                                                                |
@@ -225,7 +228,7 @@ DEBUG INFORMATION (hidden):
 |   s0   |       |                `SamplerState`                |                 WrapSampler                 |                   [PostProcessing/PhysicalGlare/psf.cs.hlsl:23](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/PhysicalGlare/psf.cs.hlsl#L23)                   | P+V+VR|                                                                                |
 |   s0   |       |           `SamplerComparisonState`           |              comparisonSampler              |                            [Skylighting/UpdateProbesCS.hlsl:27](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Skylighting/UpdateProbesCS.hlsl#L27)                            | P+V+VR|                                                                                |
 |   s0   |       |                `SamplerState`                |             currentFrameSampler             |                                          [ISTemporalAA.hlsl:24](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISTemporalAA.hlsl#L24)                                          | P+V+VR|                                                                                |
-|   s0   |       |                `SamplerState`                |                defaultSampler               |                     [Effects11/RaymarchVolumetricRaysPS.hlsl:6](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/RaymarchVolumetricRaysPS.hlsl#L6)                     | P+V+VR|                                                                                |
+|   s0   |       |                `SamplerState`                |                defaultSampler               |                     [Effects11/RaymarchVolumetricRaysPS.hlsl:7](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/RaymarchVolumetricRaysPS.hlsl#L7)                     | P+V+VR|                                                                                |
 |   s0   |       |                `SamplerState`                |                 depthSampler                |                                             [ISSnowSSS.hlsl:13](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISSnowSSS.hlsl#L13)                                             | P+V+VR|                                                                                |
 |   s0   |       |                `SamplerState`                |             linear\_wrap\_sampler             |                  [DynamicCubemaps/SpecularIrradianceCS.hlsl:23](https://github.com/doodlum/skyrim-community-shaders/blob/dev/DynamicCubemaps/SpecularIrradianceCS.hlsl#L23)                  | P+V+VR|                                                                                |
 |   s0   |       |                `SamplerState`                |                  sampleType                 |                                   [VR/InSceneOverlay.ps.hlsl:5](https://github.com/doodlum/skyrim-community-shaders/blob/dev/VR/InSceneOverlay.ps.hlsl#L5)                                   | P+V+VR|                                                                                |
@@ -376,7 +379,7 @@ DEBUG INFORMATION (hidden):
 |   s9   |       |                `SamplerState`                |               SampColorSampler              |                                       [ISSAOComposite.hlsl:134](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISSAOComposite.hlsl#L134)                                       | P+V+VR|                                                                                |
 |   s9   |       |                `SamplerState`                |               TintMask9Sampler              |                                          [ISAlphaBlend.hlsl:20](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISAlphaBlend.hlsl#L20)                                          | P+V+VR|                                                                                |
 |   t0   |       |              `Texture2D<float4>`             |                  AlbedoTex                  |                                   [ISLightingComposite.hlsl:20](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISLightingComposite.hlsl#L20)                                   | P+V+VR|                                                                                |
-|   t0   |       |              `Texture2D<float>`              |             BlurredShadowTexture            |                        [Effects11/ApplyVolumetricRaysPS.hlsl:8](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/ApplyVolumetricRaysPS.hlsl#L8)                        | P+V+VR|                                                                                |
+|   t0   |       |              `Texture2D<float>`              |             BlurredShadowTexture            |                        [Effects11/ApplyVolumetricRaysPS.hlsl:9](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/ApplyVolumetricRaysPS.hlsl#L9)                        | P+V+VR|                                                                                |
 |   t0   |       |     `StructuredBuffer<BoundingBoxPacked>`    |            CollisionBoundingBoxes           |                      [GrassCollision/CollisionUpdateCS.hlsl:26](https://github.com/doodlum/skyrim-community-shaders/blob/dev/GrassCollision/CollisionUpdateCS.hlsl#L26)                      | P+V+VR|           [Unmatched](#hlsl-boundingboxpacked-collisionupdatecshlsl)           |
 |   t0   |       |              `Texture2D<float4>`             |                 ColorTexture                |               [SubsurfaceScattering/DiffuseExtractionCS.hlsl:3](https://github.com/doodlum/skyrim-community-shaders/blob/dev/SubsurfaceScattering/DiffuseExtractionCS.hlsl#L3)               | P+V+VR|                                                                                |
 |   t0   |       |              `Texture2D<float4>`             |                 ColorTexture                |                    [SubsurfaceScattering/SeparableSSSCS.hlsl:3](https://github.com/doodlum/skyrim-community-shaders/blob/dev/SubsurfaceScattering/SeparableSSSCS.hlsl#L3)                    | P+V+VR|                                                                                |
@@ -441,6 +444,7 @@ DEBUG INFORMATION (hidden):
 |   t0   |       |              `Texture2D<float4>`             |                  SourceTex                  |                       [Upscaling/PerfMode/MenuBGBlitPS.hlsl:20](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/PerfMode/MenuBGBlitPS.hlsl#L20)                       | P+V+VR|                                                                                |
 |   t0   |       |                  `Texture2D`                 |                SourceTexture                |                                       [Effects11/CopyPS.hlsl:1](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/CopyPS.hlsl#L1)                                       | P+V+VR|                                                                                |
 |   t0   |       |              `Texture2D<float4>`             |                SourceTexture                |                                 [Effects11/DownsamplePS.hlsl:1](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/DownsamplePS.hlsl#L1)                                 | P+V+VR|                                                                                |
+|   t0   |       |              `Texture2D<float4>`             |                SourceTexture                |                                [Effects11/EyeCropCopyPS.hlsl:1](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/EyeCropCopyPS.hlsl#L1)                                | P+V+VR|                                                                                |
 |   t0   |       |              `Texture2D<float3>`             |               SpecularTexture               |                                   [DeferredCompositeCS.hlsl:12](https://github.com/doodlum/skyrim-community-shaders/blob/dev/DeferredCompositeCS.hlsl#L12)                                   | P+V+VR|                                                                                |
 |   t0   |       |              `Texture2D<float4>`             |                   Src0Tex                   |                                        [ISDoubleVision.hlsl:15](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISDoubleVision.hlsl#L15)                                        | P+V+VR|                                                                                |
 |   t0   |       |              `Texture2D<float4>`             |                   Src0Tex                   |                                                 [ISMap.hlsl:13](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISMap.hlsl#L13)                                                 | P+V+VR|                                                                                |
@@ -532,7 +536,7 @@ DEBUG INFORMATION (hidden):
 |   t1   |       |              `Texture2D<float4>`             |            PreviousFrameSourceTex           |                                          [ISDownsample.hlsl:18](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISDownsample.hlsl#L18)                                          | P+V+VR|                                                                                |
 |   t1   |       |              `Texture2D<float4>`             |               PreviousFrameTex              |                             [ISApplyVolumetricLighting.hlsl:22](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISApplyVolumetricLighting.hlsl#L22)                             | P+V+VR|                                                                                |
 |   t1   |       |              `Texture2D<float4>`             |                   RampsTex                  |                                         [ISIBLensFlare.hlsl:17](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISIBLensFlare.hlsl#L17)                                         | P+V+VR|                                                                                |
-|   t1   |       |              `Texture2D<float>`              |             RaymarchDepthTexture            |                        [Effects11/ApplyVolumetricRaysPS.hlsl:9](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/ApplyVolumetricRaysPS.hlsl#L9)                        | P+V+VR|                                                                                |
+|   t1   |       |              `Texture2D<float>`              |             RaymarchDepthTexture            |                       [Effects11/ApplyVolumetricRaysPS.hlsl:10](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/ApplyVolumetricRaysPS.hlsl#L10)                       | P+V+VR|                                                                                |
 |   t1   |       |             `TextureCube<float4>`            |              ReflectionsTexture             |                         [DynamicCubemaps/InferCubemapCS.hlsl:5](https://github.com/doodlum/skyrim-community-shaders/blob/dev/DynamicCubemaps/InferCubemapCS.hlsl#L5)                         | P+V+VR|                                                                                |
 |   t1   |       |              `Texture2D<float4>`             |                RefractionTex                |                                                [Water.hlsl:361](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Water.hlsl#L361)                                                | P+V+VR|                                                                                |
 |   t1   |       |              `Texture2D<float4>`             |                    SAOTex                   |                                        [ISSAOComposite.hlsl:23](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISSAOComposite.hlsl#L23)                                        | P+V+VR|                                                                                |
@@ -2293,7 +2297,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `VLData` (ApplyVolumetricRaysPS.hlsl)
 
-**HLSL File:** [Effects11/ApplyVolumetricRaysPS.hlsl:12](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/ApplyVolumetricRaysPS.hlsl#L12)
+**HLSL File:** [Effects11/ApplyVolumetricRaysPS.hlsl:13](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/ApplyVolumetricRaysPS.hlsl#L13)
 
 **No matching C++ struct found**
 
@@ -2319,13 +2323,39 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `DitherParams` (CopyPS.hlsl)
 
-**HLSL File:** [Effects11/CopyPS.hlsl:3](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/CopyPS.hlsl#L3)
+**HLSL File:** [Effects11/CopyPS.hlsl:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/CopyPS.hlsl#L4)
 
 **No matching C++ struct found**
 
 ### Summary:
 
 *   Total HLSL Fields: 1
+*   Status: Unmatched
+
+***
+
+## HLSL `EyeCropParams` (EyeCropCopyPS.hlsl)
+
+**HLSL File:** [Effects11/EyeCropCopyPS.hlsl:5](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/EyeCropCopyPS.hlsl#L5)
+
+**No matching C++ struct found**
+
+### Summary:
+
+*   Total HLSL Fields: 1
+*   Status: Unmatched
+
+***
+
+## HLSL `VLData` (RaymarchVolumetricRaysPS.hlsl)
+
+**HLSL File:** [Effects11/RaymarchVolumetricRaysPS.hlsl:11](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/RaymarchVolumetricRaysPS.hlsl#L11)
+
+**No matching C++ struct found**
+
+### Summary:
+
+*   Total HLSL Fields: 2
 *   Status: Unmatched
 
 ***
@@ -3214,9 +3244,22 @@ DEBUG INFORMATION (hidden):
 
 ***
 
+## HLSL `EyeUV` (VR.hlsli)
+
+**HLSL File:** [Common/VR.hlsli:118](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/VR.hlsli#L118)
+
+**No matching C++ struct found**
+
+### Summary:
+
+*   Total HLSL Fields: 2
+*   Status: Unmatched
+
+***
+
 ## HLSL `StereoBilateralResult` (VR.hlsli)
 
-**HLSL File:** [Common/VR.hlsli:557](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/VR.hlsli#L557)
+**HLSL File:** [Common/VR.hlsli:578](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/VR.hlsli#L578)
 
 **No matching C++ struct found**
 
@@ -3229,7 +3272,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `StereoSyncParams` (VR.hlsli)
 
-**HLSL File:** [Common/VR.hlsli:683](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/VR.hlsli#L683)
+**HLSL File:** [Common/VR.hlsli:704](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/VR.hlsli#L704)
 
 **No matching C++ struct found**
 
@@ -3255,7 +3298,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `VS_OUTPUT_POST` (ApplyVolumetricRaysPS.hlsl)
 
-**HLSL File:** [Effects11/ApplyVolumetricRaysPS.hlsl:18](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/ApplyVolumetricRaysPS.hlsl#L18)
+**HLSL File:** [Effects11/ApplyVolumetricRaysPS.hlsl:19](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/ApplyVolumetricRaysPS.hlsl#L19)
 
 **No matching C++ struct found**
 
@@ -3281,7 +3324,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `VS_OUTPUT_POST` (RaymarchVolumetricRaysPS.hlsl)
 
-**HLSL File:** [Effects11/RaymarchVolumetricRaysPS.hlsl:10](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/RaymarchVolumetricRaysPS.hlsl#L10)
+**HLSL File:** [Effects11/RaymarchVolumetricRaysPS.hlsl:19](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/RaymarchVolumetricRaysPS.hlsl#L19)
 
 **No matching C++ struct found**
 

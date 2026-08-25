@@ -2,7 +2,7 @@
 DEBUG INFORMATION (hidden):
 -->
 
-# Buffer Table (generated on 2026-08-22 20:25:44)
+# Buffer Table (generated on 2026-08-25 07:53:01)
 
 |Register|Feature|                     Type                     |                     Name                    |                                                                                             File                                                                                             |Shaders|                                 Struct Analysis                                |
 |--------|-------|----------------------------------------------|---------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|--------------------------------------------------------------------------------|
@@ -15,6 +15,7 @@ DEBUG INFORMATION (hidden):
 |   b0   |       |                   `cbuffer`                  |                ClearHMDMaskCB               |                               [Upscaling/ClearHMDMaskCS.hlsl:8](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/ClearHMDMaskCS.hlsl#L8)                               | P+V+VR|              [Unmatched](#hlsl-clearhmdmaskcb-clearhmdmaskcshlsl)              |
 |   b0   |       |                   `cbuffer`                  |            ColorCorrectionParams            |                            [Effects11/ColorCorrectionCS.hlsl:1](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/ColorCorrectionCS.hlsl#L1)                            | P+V+VR|         [Unmatched](#hlsl-colorcorrectionparams-colorcorrectioncshlsl)         |
 |   b0   |       |                   `cbuffer`                  |                 DitherParams                |                                       [Effects11/CopyPS.hlsl:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/CopyPS.hlsl#L4)                                       | P+V+VR|                   [Unmatched](#hlsl-ditherparams-copypshlsl)                   |
+|   b0   |       |                   `cbuffer`                  |                EyeCropParams                |                           [Effects11/EyeCropCopyDepthPS.hlsl:5](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/EyeCropCopyDepthPS.hlsl#L5)                           | P+V+VR|             [Unmatched](#hlsl-eyecropparams-eyecropcopydepthpshlsl)            |
 |   b0   |       |                   `cbuffer`                  |                EyeCropParams                |                                [Effects11/EyeCropCopyPS.hlsl:5](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/EyeCropCopyPS.hlsl#L5)                                | P+V+VR|               [Unmatched](#hlsl-eyecropparams-eyecropcopypshlsl)               |
 |   b0   |       |                   `cbuffer`                  |                   JitterCB                  |                    [Upscaling/DepthRefractionUpscalePS.hlsl:25](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/DepthRefractionUpscalePS.hlsl#L25)                    | P+V+VR|            [Unmatched](#hlsl-jittercb-depthrefractionupscalepshlsl)            |
 |   b0   |       |                   `cbuffer`                  |                   JitterCB                  |                     [Upscaling/UnderwaterMaskUpscalePS.hlsl:22](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/UnderwaterMaskUpscalePS.hlsl#L22)                     | P+V+VR|             [Unmatched](#hlsl-jittercb-underwatermaskupscalepshlsl)            |
@@ -444,6 +445,7 @@ DEBUG INFORMATION (hidden):
 |   t0   |       |              `Texture2D<float4>`             |                  SourceTex                  |                       [Upscaling/PerfMode/MenuBGBlitPS.hlsl:20](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/PerfMode/MenuBGBlitPS.hlsl#L20)                       | P+V+VR|                                                                                |
 |   t0   |       |                  `Texture2D`                 |                SourceTexture                |                                       [Effects11/CopyPS.hlsl:1](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/CopyPS.hlsl#L1)                                       | P+V+VR|                                                                                |
 |   t0   |       |              `Texture2D<float4>`             |                SourceTexture                |                                 [Effects11/DownsamplePS.hlsl:1](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/DownsamplePS.hlsl#L1)                                 | P+V+VR|                                                                                |
+|   t0   |       |              `Texture2D<float>`              |                SourceTexture                |                           [Effects11/EyeCropCopyDepthPS.hlsl:1](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/EyeCropCopyDepthPS.hlsl#L1)                           | P+V+VR|                                                                                |
 |   t0   |       |              `Texture2D<float4>`             |                SourceTexture                |                                [Effects11/EyeCropCopyPS.hlsl:1](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/EyeCropCopyPS.hlsl#L1)                                | P+V+VR|                                                                                |
 |   t0   |       |              `Texture2D<float3>`             |               SpecularTexture               |                                   [DeferredCompositeCS.hlsl:12](https://github.com/doodlum/skyrim-community-shaders/blob/dev/DeferredCompositeCS.hlsl#L12)                                   | P+V+VR|                                                                                |
 |   t0   |       |              `Texture2D<float4>`             |                   Src0Tex                   |                                        [ISDoubleVision.hlsl:15](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISDoubleVision.hlsl#L15)                                        | P+V+VR|                                                                                |
@@ -2324,6 +2326,19 @@ DEBUG INFORMATION (hidden):
 ## HLSL `DitherParams` (CopyPS.hlsl)
 
 **HLSL File:** [Effects11/CopyPS.hlsl:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/CopyPS.hlsl#L4)
+
+**No matching C++ struct found**
+
+### Summary:
+
+*   Total HLSL Fields: 1
+*   Status: Unmatched
+
+***
+
+## HLSL `EyeCropParams` (EyeCropCopyDepthPS.hlsl)
+
+**HLSL File:** [Effects11/EyeCropCopyDepthPS.hlsl:5](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/EyeCropCopyDepthPS.hlsl#L5)
 
 **No matching C++ struct found**
 

@@ -2,7 +2,7 @@
 DEBUG INFORMATION (hidden):
 -->
 
-# Buffer Table (generated on 2026-08-26 02:04:20)
+# Buffer Table (generated on 2026-08-26 04:30:52)
 
 |Register|Feature|                     Type                     |                     Name                    |                                                                                             File                                                                                             |Shaders|                                 Struct Analysis                                |
 |--------|-------|----------------------------------------------|---------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|--------------------------------------------------------------------------------|
@@ -145,7 +145,7 @@ DEBUG INFORMATION (hidden):
 |   b2   |       |                   `cbuffer`                  |                 PerGeometry                 |                                                [Water.hlsl:408](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Water.hlsl#L408)                                                | P+V+VR|                    [Unmatched](#hlsl-pergeometry-waterhlsl)                    |
 |   b3   |       |                   `cbuffer`                  |             CSUtilityPerGeometry            |                                         [Common/Color.hlsli:23](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/Color.hlsli#L23)                                         | P+V+VR|               [Unmatched](#hlsl-csutilitypergeometry-colorhlsli)               |
 |   b3   |       |                   `cbuffer`                  |               StrictLightData               |                          [LightLimitFix/LightLimitFix.hlsli:12](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightLimitFix/LightLimitFix.hlsli#L12)                          | P+V+VR|                                                                                |
-|   b4   |       |                   `cbuffer`                  |                  PerShader                  |                                   [Common/Permutation.hlsli:93](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/Permutation.hlsli#L93)                                   | P+V+VR|                  [Unmatched](#hlsl-pershader-permutationhlsli)                 |
+|   b4   |       |                   `cbuffer`                  |                  PerShader                  |                                   [Common/Permutation.hlsli:95](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/Permutation.hlsli#L95)                                   | P+V+VR|                  [Unmatched](#hlsl-pershader-permutationhlsli)                 |
 |   b5   |       |                   `cbuffer`                  |            GrassCollisionPerFrame           |                         [GrassCollision/GrassCollision.hlsli:5](https://github.com/doodlum/skyrim-community-shaders/blob/dev/GrassCollision/GrassCollision.hlsli#L5)                         | P+V+VR|          [Unmatched](#hlsl-grasscollisionperframe-grasscollisionhlsli)         |
 |   b5   |       |                   `cbuffer`                  |                  SharedData                 |                                    [Common/SharedData.hlsli:10](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/SharedData.hlsli#L10)                                    | P+V+VR|                  [Unmatched](#hlsl-shareddata-shareddatahlsli)                 |
 |   b6   |       |                   `cbuffer`                  |                 FeatureData                 |                                   [Common/SharedData.hlsli:442](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/SharedData.hlsli#L442)                                   | P+V+VR|                                                                                |
@@ -1918,7 +1918,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `PerShader` (Permutation.hlsli)
 
-**HLSL File:** [Common/Permutation.hlsli:93](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/Permutation.hlsli#L93)
+**HLSL File:** [Common/Permutation.hlsli:95](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/Permutation.hlsli#L95)
 
 **No matching C++ struct found**
 

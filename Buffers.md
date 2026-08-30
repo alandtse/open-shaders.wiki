@@ -2,7 +2,7 @@
 DEBUG INFORMATION (hidden):
 -->
 
-# Buffer Table (generated on 2026-08-30 23:17:56)
+# Buffer Table (generated on 2026-08-30 23:32:12)
 
 |Register|Feature|                     Type                     |                     Name                    |                                                                                             File                                                                                             |Shaders|                                 Struct Analysis                                |
 |--------|-------|----------------------------------------------|---------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|--------------------------------------------------------------------------------|
@@ -78,7 +78,6 @@ DEBUG INFORMATION (hidden):
 |   b1   |       |                   `cbuffer`                  |                 PerMaterial                 |                                                [Water.hlsl:390](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Water.hlsl#L390)                                                | P+V+VR|                    [Unmatched](#hlsl-permaterial-waterhlsl)                    |
 |   b1   |       |                   `cbuffer`                  |                    SSGICB                   |                                 [ScreenSpaceGI/common.hlsli:26](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ScreenSpaceGI/common.hlsli#L26)                                 | P+V+VR|                      [Unmatched](#hlsl-ssgicb-commonhlsli)                     |
 |   b1   |       |                   `cbuffer`                  |                StereoBlendCB                |                                      [VR/StereoBlendCS.hlsl:23](https://github.com/doodlum/skyrim-community-shaders/blob/dev/VR/StereoBlendCS.hlsl#L23)                                      | P+V+VR|               [Unmatched](#hlsl-stereoblendcb-stereoblendcshlsl)               |
-|   b1   |       |                   `cbuffer`                  |                 StereoSyncCB                |                  [ScreenSpaceShadows/ShadowReprojectCS.hlsl:23](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ScreenSpaceShadows/ShadowReprojectCS.hlsl#L23)                  | P+V+VR|              [Unmatched](#hlsl-stereosynccb-shadowreprojectcshlsl)             |
 |   b1   |       |                   `cbuffer`                  |                 StereoSyncCB                |                       [ScreenSpaceShadows/StereoSyncCS.hlsl:30](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ScreenSpaceShadows/StereoSyncCS.hlsl#L30)                       | P+V+VR|                [Unmatched](#hlsl-stereosynccb-stereosynccshlsl)                |
 |   b1   |       |                   `cbuffer`                  |                    VLData                   |                           [ISVolumetricLightingBlurHCS.hlsl:21](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISVolumetricLightingBlurHCS.hlsl#L21)                           | P+V+VR|            [Unmatched](#hlsl-vldata-isvolumetriclightingblurhcshlsl)           |
 |   b1   |       |                   `cbuffer`                  |                    VLData                   |                           [ISVolumetricLightingBlurVCS.hlsl:21](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISVolumetricLightingBlurVCS.hlsl#L21)                           | P+V+VR|            [Unmatched](#hlsl-vldata-isvolumetriclightingblurvcshlsl)           |
@@ -451,7 +450,6 @@ DEBUG INFORMATION (hidden):
 |   t0   |       |              `Texture2D<float4>`             |                   Src0Tex                   |                                        [ISDoubleVision.hlsl:15](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISDoubleVision.hlsl#L15)                                        | P+V+VR|                                                                                |
 |   t0   |       |              `Texture2D<float4>`             |                   Src0Tex                   |                                                 [ISMap.hlsl:13](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISMap.hlsl#L13)                                                 | P+V+VR|                                                                                |
 |   t0   |       |              `Texture2D<float4>`             |                   Src0Tex                   |                                          [ISRefraction.hlsl:17](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISRefraction.hlsl#L17)                                          | P+V+VR|                                                                                |
-|   t0   |       |              `Texture2D<float>`              |               SrcDepthTexture               |                  [ScreenSpaceShadows/ShadowReprojectCS.hlsl:14](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ScreenSpaceShadows/ShadowReprojectCS.hlsl#L14)                  | P+V+VR|                                                                                |
 |   t0   |       |              `Texture2D<float>`              |               SrcDepthTexture               |                       [ScreenSpaceShadows/StereoSyncCS.hlsl:22](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ScreenSpaceShadows/StereoSyncCS.hlsl#L22)                       | P+V+VR|                                                                                |
 |   t0   |       |              `Texture2D<float4>`             |                    SrcTex                   |               [Upscaling/FoveatedRender/SubrectBlendCS.hlsl:20](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/FoveatedRender/SubrectBlendCS.hlsl#L20)               | P+V+VR|                                                                                |
 |   t0   |       |              `Texture2D<float4>`             |                    SrcTex                   |             [Upscaling/FoveatedRender/SubrectStretchCS.hlsl:24](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/FoveatedRender/SubrectStretchCS.hlsl#L24)             | P+V+VR|                                                                                |
@@ -639,7 +637,6 @@ DEBUG INFORMATION (hidden):
 |   t2   |       |              `Texture2D<float4>`             |               MotionVectorsTex              |                                          [ISDownsample.hlsl:19](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISDownsample.hlsl#L19)                                          | P+V+VR|                                                                                |
 |   t2   |       |              `Texture2D<float4>`             |                   MvecTex                   |    [Upscaling/FoveatedRender/PeripheryTemporalSmoothCS.hlsl:19](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/FoveatedRender/PeripheryTemporalSmoothCS.hlsl#L19)    | P+V+VR|                                                                                |
 |   t2   |       |              `Texture2D<float4>`             |                 SpecularTex                 |                                   [ISLightingComposite.hlsl:22](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISLightingComposite.hlsl#L22)                                   | P+V+VR|                                                                                |
-|   t2   |       |               `Texture2D<uint>`              |                SrcModeTexture               |                  [ScreenSpaceShadows/ShadowReprojectCS.hlsl:19](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ScreenSpaceShadows/ShadowReprojectCS.hlsl#L19)                  | P+V+VR|                                                                                |
 |   t2   |       |               `Texture2D<uint>`              |                  StencilTex                 |                    [Upscaling/DepthRefractionUpscalePS.hlsl:22](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/DepthRefractionUpscalePS.hlsl#L22)                    | P+V+VR|                                                                                |
 |   t2   |       |              `Texture2D<float4>`             |            TexDepthUtilitySampler           |                                              [Utility.hlsl:307](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Utility.hlsl#L307)                                              | P+V+VR|                                                                                |
 |   t2   |       |              `Texture2D<float4>`             |                   TexFlare                  |                 [PostProcessing/Composite/composite.cs.hlsl:17](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/Composite/composite.cs.hlsl#L17)                 | P+V+VR|                                                                                |
@@ -2868,19 +2865,6 @@ DEBUG INFORMATION (hidden):
 ### Summary:
 
 *   Total HLSL Fields: 15
-*   Status: Unmatched
-
-***
-
-## HLSL `StereoSyncCB` (ShadowReprojectCS.hlsl)
-
-**HLSL File:** [ScreenSpaceShadows/ShadowReprojectCS.hlsl:23](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ScreenSpaceShadows/ShadowReprojectCS.hlsl#L23)
-
-**No matching C++ struct found**
-
-### Summary:
-
-*   Total HLSL Fields: 7
 *   Status: Unmatched
 
 ***

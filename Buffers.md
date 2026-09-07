@@ -2,14 +2,12 @@
 DEBUG INFORMATION (hidden):
 -->
 
-# Buffer Table (generated on 2026-09-06 19:42:46)
+# Buffer Table (generated on 2026-09-07 19:07:52)
 
 |Register|Feature|                     Type                     |                     Name                    |                                                                                             File                                                                                             |Shaders|                                 Struct Analysis                                |
 |--------|-------|----------------------------------------------|---------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|--------------------------------------------------------------------------------|
 |   b0   |       |                   `cbuffer`                  |                 BC6HEncodeCB                |                          [DynamicCubemaps/BC6HEncodeCS.hlsl:49](https://github.com/doodlum/skyrim-community-shaders/blob/dev/DynamicCubemaps/BC6HEncodeCS.hlsl#L49)                          | P+V+VR|                [Unmatched](#hlsl-bc6hencodecb-bc6hencodecshlsl)                |
 |   b0   |       |                   `cbuffer`                  |                   BlendCB                   |                [Upscaling/FoveatedRender/SubrectBlendCS.hlsl:7](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/FoveatedRender/SubrectBlendCS.hlsl#L7)                | P+V+VR|                  [Unmatched](#hlsl-blendcb-subrectblendcshlsl)                 |
-|   b0   |       |                   `cbuffer`                  |                  BlurBuffer                 |                          [Menu/BackgroundBlurHorizontal.hlsl:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Menu/BackgroundBlurHorizontal.hlsl#L4)                          | P+V+VR|           [Unmatched](#hlsl-blurbuffer-backgroundblurhorizontalhlsl)           |
-|   b0   |       |                   `cbuffer`                  |                  BlurBuffer                 |                            [Menu/BackgroundBlurVertical.hlsl:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Menu/BackgroundBlurVertical.hlsl#L4)                            | P+V+VR|            [Unmatched](#hlsl-blurbuffer-backgroundblurverticalhlsl)            |
 |   b0   |       |                   `cbuffer`                  |                    CBSize                   |                           [ISVolumetricLightingBlurHCS.hlsl:15](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISVolumetricLightingBlurHCS.hlsl#L15)                           | P+V+VR|            [Unmatched](#hlsl-cbsize-isvolumetriclightingblurhcshlsl)           |
 |   b0   |       |                   `cbuffer`                  |                    CBSize                   |                           [ISVolumetricLightingBlurVCS.hlsl:15](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISVolumetricLightingBlurVCS.hlsl#L15)                           | P+V+VR|            [Unmatched](#hlsl-cbsize-isvolumetriclightingblurvcshlsl)           |
 |   b0   |       |                   `cbuffer`                  |                ClearHMDMaskCB               |                               [Upscaling/ClearHMDMaskCS.hlsl:8](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/ClearHMDMaskCS.hlsl#L8)                               | P+V+VR|              [Unmatched](#hlsl-clearhmdmaskcb-clearhmdmaskcshlsl)              |
@@ -52,6 +50,7 @@ DEBUG INFORMATION (hidden):
 |   b1   |       |                   `cbuffer`                  |                AutoExposureCB               |                 [PostProcessing/Composite/composite.cs.hlsl:85](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/Composite/composite.cs.hlsl#L85)                 | P+V+VR|                [Unmatched](#hlsl-autoexposurecb-compositecshlsl)               |
 |   b1   |       |                   `cbuffer`                  |                AutoExposureCB               |           [PostProcessing/HistogramAutoExposure/common.hlsli:1](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/HistogramAutoExposure/common.hlsli#L1)           | P+V+VR|                  [Unmatched](#hlsl-autoexposurecb-commonhlsli)                 |
 |   b1   |       |                   `cbuffer`                  |                   BloomCB                   |                      [PostProcessing/CODBloom/bloom.cs.hlsl:12](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/CODBloom/bloom.cs.hlsl#L12)                      | P+V+VR|                     [Unmatched](#hlsl-bloomcb-bloomcshlsl)                     |
+|   b1   |       |                   `cbuffer`                  |                  BlurBuffer                 |                                   [Menu/BackgroundBlur.hlsli:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Menu/BackgroundBlur.hlsli#L4)                                   | P+V+VR|                [Unmatched](#hlsl-blurbuffer-backgroundblurhlsli)               |
 |   b1   |       |                   `cbuffer`                  |                   BorderCB                  |                       [PostProcessing/Border/border.cs.hlsl:10](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/Border/border.cs.hlsl#L10)                       | P+V+VR|                    [Unmatched](#hlsl-bordercb-bordercshlsl)                    |
 |   b1   |       |                   `cbuffer`                  |                   BorderCB                  |               [PostProcessing/Border/border\_clear\_mv.cs.hlsl:8](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/Border/border_clear_mv.cs.hlsl#L8)               | P+V+VR|                [Unmatched](#hlsl-bordercb-border_clear_mvcshlsl)               |
 |   b1   |       |                   `cbuffer`                  |                   CameraCB                  |                        [PostProcessing/Camera/camera.cs.hlsl:9](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/Camera/camera.cs.hlsl#L9)                        | P+V+VR|                    [Unmatched](#hlsl-cameracb-cameracshlsl)                    |
@@ -86,7 +85,6 @@ DEBUG INFORMATION (hidden):
 |   b1   |       |                   `cbuffer`                  |               VRPostProcessCB               |                                    [VR/VRPostProcessCS.hlsl:20](https://github.com/doodlum/skyrim-community-shaders/blob/dev/VR/VRPostProcessCS.hlsl#L20)                                    | P+V+VR|             [Unmatched](#hlsl-vrpostprocesscb-vrpostprocesscshlsl)             |
 |   b1   |       |                   `cbuffer`                  |              VRStereoOptParams              |                        [VRStereoOptimizations/cbuffers.hlsli:7](https://github.com/doodlum/skyrim-community-shaders/blob/dev/VRStereoOptimizations/cbuffers.hlsli#L7)                        | P+V+VR|               [Unmatched](#hlsl-vrstereooptparams-cbuffershlsli)               |
 |   b1   |       |                   `cbuffer`                  |                  VignetteCB                 |                    [PostProcessing/Vignette/vignette.cs.hlsl:7](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/Vignette/vignette.cs.hlsl#L7)                    | P+V+VR|                  [Unmatched](#hlsl-vignettecb-vignettecshlsl)                  |
-|   b1   |       |                   `cbuffer`                  |                 WindowBuffer                |                           [Menu/BackgroundBlurComposite.hlsl:6](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Menu/BackgroundBlurComposite.hlsl#L6)                           | P+V+VR|           [Unmatched](#hlsl-windowbuffer-backgroundblurcompositehlsl)          |
 |   b10  |       |                   `cbuffer`                  |                 BonesBuffer                 |                                        [Common/Skinned.hlsli:9](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/Skinned.hlsli#L9)                                        | P+V+VR|                   [Unmatched](#hlsl-bonesbuffer-skinnedhlsli)                  |
 |   b11  |       |                   `cbuffer`                  |              AlphaTestRefBuffer             |                                             [Lighting.hlsl:648](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Lighting.hlsl#L648)                                             | P+V+VR|               [Unmatched](#hlsl-alphatestrefbuffer-lightinghlsl)               |
 |   b11  |       |                   `cbuffer`                  |                AlphaTestRefCB               |                                          [DistantTree.hlsl:129](https://github.com/doodlum/skyrim-community-shaders/blob/dev/DistantTree.hlsl#L129)                                          | P+V+VR|                [Unmatched](#hlsl-alphatestrefcb-distanttreehlsl)               |
@@ -189,9 +187,7 @@ DEBUG INFORMATION (hidden):
 |   s0   |       |                `SamplerState`                |                LinearSampler                |                                 [Effects11/DownsamplePS.hlsl:2](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/DownsamplePS.hlsl#L2)                                 | P+V+VR|                                                                                |
 |   s0   |       |                `SamplerState`                |                LinearSampler                |    [ExponentialHeightFog/VolumetricFogLightScatteringCS.hlsl:1](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ExponentialHeightFog/VolumetricFogLightScatteringCS.hlsl#L1)    | P+V+VR|                                                                                |
 |   s0   |       |                `SamplerState`                |                LinearSampler                |                                       [IBL/DiffuseIBLCS.hlsl:9](https://github.com/doodlum/skyrim-community-shaders/blob/dev/IBL/DiffuseIBLCS.hlsl#L9)                                       | P+V+VR|                                                                                |
-|   s0   |       |                `SamplerState`                |                LinearSampler                |                          [Menu/BackgroundBlurComposite.hlsl:12](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Menu/BackgroundBlurComposite.hlsl#L12)                          | P+V+VR|                                                                                |
-|   s0   |       |                `SamplerState`                |                LinearSampler                |                         [Menu/BackgroundBlurHorizontal.hlsl:10](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Menu/BackgroundBlurHorizontal.hlsl#L10)                         | P+V+VR|                                                                                |
-|   s0   |       |                `SamplerState`                |                LinearSampler                |                           [Menu/BackgroundBlurVertical.hlsl:10](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Menu/BackgroundBlurVertical.hlsl#L10)                           | P+V+VR|                                                                                |
+|   s0   |       |                `SamplerState`                |                LinearSampler                |                                  [Menu/BackgroundBlur.hlsli:11](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Menu/BackgroundBlur.hlsli#L11)                                  | P+V+VR|                                                                                |
 |   s0   |       |                `SamplerState`                |                LinearSampler                |           [PostProcessing/ColorGrading/colorgrading.cs.hlsl:12](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/ColorGrading/colorgrading.cs.hlsl#L12)           | P+V+VR|                                                                                |
 |   s0   |       |                `SamplerState`                |                LinearSampler                |                            [PostProcessing/DoF/dof.cs.hlsl:128](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/DoF/dof.cs.hlsl#L128)                            | P+V+VR|                                                                                |
 |   s0   |       |                `SamplerState`                |                LinearSampler                |         [PostProcessing/LocalExposure/localexposure.cs.hlsl:47](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/LocalExposure/localexposure.cs.hlsl#L47)         | P+V+VR|                                                                                |
@@ -418,9 +414,7 @@ DEBUG INFORMATION (hidden):
 |   t0   |       |              `Texture2D<float4>`             |                   ImageTex                  |                                            [ISWorldMap.hlsl:15](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISWorldMap.hlsl#L15)                                            | P+V+VR|                                                                                |
 |   t0   |       |              `Texture2D<float>`              |                 InVLTexture                 |                            [ISVolumetricLightingBlurHCS.hlsl:1](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISVolumetricLightingBlurHCS.hlsl#L1)                            | P+V+VR|                                                                                |
 |   t0   |       |              `Texture2D<float>`              |                 InVLTexture                 |                            [ISVolumetricLightingBlurVCS.hlsl:1](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISVolumetricLightingBlurVCS.hlsl#L1)                            | P+V+VR|                                                                                |
-|   t0   |       |                  `Texture2D`                 |                 InputTexture                |                          [Menu/BackgroundBlurComposite.hlsl:13](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Menu/BackgroundBlurComposite.hlsl#L13)                          | P+V+VR|                                                                                |
-|   t0   |       |                  `Texture2D`                 |                 InputTexture                |                         [Menu/BackgroundBlurHorizontal.hlsl:11](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Menu/BackgroundBlurHorizontal.hlsl#L11)                         | P+V+VR|                                                                                |
-|   t0   |       |                  `Texture2D`                 |                 InputTexture                |                           [Menu/BackgroundBlurVertical.hlsl:11](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Menu/BackgroundBlurVertical.hlsl#L11)                           | P+V+VR|                                                                                |
+|   t0   |       |              `Texture2D<float4>`             |                 InputTexture                |                                  [Menu/BackgroundBlur.hlsli:12](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Menu/BackgroundBlur.hlsli#L12)                                  | P+V+VR|                                                                                |
 |   t0   |       |              `Texture2D<float4>`             |                 InputTexture                |                        [PostProcessing/Border/border.cs.hlsl:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/Border/border.cs.hlsl#L4)                        | P+V+VR|                                                                                |
 |   t0   |       |              `Texture2D<float4>`             |                 InputTexture                |                       [PostProcessing/Camera/camera.cs.hlsl:26](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/Camera/camera.cs.hlsl#L26)                       | P+V+VR|                                                                                |
 |   t0   |       |              `Texture2D<float4>`             |                 InputTexture                |                  [PostProcessing/LensFlare/lensflare.cs.hlsl:8](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/LensFlare/lensflare.cs.hlsl#L8)                  | P+V+VR|                                                                                |
@@ -2506,41 +2500,15 @@ DEBUG INFORMATION (hidden):
 
 ***
 
-## HLSL `WindowBuffer` (BackgroundBlurComposite.hlsl)
+## HLSL `BlurBuffer` (BackgroundBlur.hlsli)
 
-**HLSL File:** [Menu/BackgroundBlurComposite.hlsl:6](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Menu/BackgroundBlurComposite.hlsl#L6)
-
-**No matching C++ struct found**
-
-### Summary:
-
-*   Total HLSL Fields: 2
-*   Status: Unmatched
-
-***
-
-## HLSL `BlurBuffer` (BackgroundBlurHorizontal.hlsl)
-
-**HLSL File:** [Menu/BackgroundBlurHorizontal.hlsl:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Menu/BackgroundBlurHorizontal.hlsl#L4)
+**HLSL File:** [Menu/BackgroundBlur.hlsli:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Menu/BackgroundBlur.hlsli#L4)
 
 **No matching C++ struct found**
 
 ### Summary:
 
-*   Total HLSL Fields: 2
-*   Status: Unmatched
-
-***
-
-## HLSL `BlurBuffer` (BackgroundBlurVertical.hlsl)
-
-**HLSL File:** [Menu/BackgroundBlurVertical.hlsl:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Menu/BackgroundBlurVertical.hlsl#L4)
-
-**No matching C++ struct found**
-
-### Summary:
-
-*   Total HLSL Fields: 2
+*   Total HLSL Fields: 3
 *   Status: Unmatched
 
 ***

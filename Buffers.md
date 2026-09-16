@@ -2,7 +2,7 @@
 DEBUG INFORMATION (hidden):
 -->
 
-# Buffer Table (generated on 2026-09-16 02:55:21)
+# Buffer Table (generated on 2026-09-16 02:55:48)
 
 |Register|Feature|                     Type                     |                     Name                    |                                                                                             File                                                                                             |Shaders|                                 Struct Analysis                                |
 |--------|-------|----------------------------------------------|---------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|--------------------------------------------------------------------------------|
@@ -3304,7 +3304,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `DirectContext` (LightingCommon.hlsli)
 
-**HLSL File:** [Common/LightingCommon.hlsli:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/LightingCommon.hlsli#L4)
+**HLSL File:** [Common/LightingCommon.hlsli:6](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/LightingCommon.hlsli#L6)
 
 **No matching C++ struct found**
 
@@ -3317,7 +3317,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `IndirectContext` (LightingCommon.hlsli)
 
-**HLSL File:** [Common/LightingCommon.hlsli:25](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/LightingCommon.hlsli#L25)
+**HLSL File:** [Common/LightingCommon.hlsli:27](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/LightingCommon.hlsli#L27)
 
 **No matching C++ struct found**
 
@@ -3330,7 +3330,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `DirectLightingOutput` (LightingCommon.hlsli)
 
-**HLSL File:** [Common/LightingCommon.hlsli:32](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/LightingCommon.hlsli#L32)
+**HLSL File:** [Common/LightingCommon.hlsli:34](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/LightingCommon.hlsli#L34)
 
 **No matching C++ struct found**
 
@@ -3343,7 +3343,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `IndirectLobeWeights` (LightingCommon.hlsli)
 
-**HLSL File:** [Common/LightingCommon.hlsli:42](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/LightingCommon.hlsli#L42)
+**HLSL File:** [Common/LightingCommon.hlsli:44](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/LightingCommon.hlsli#L44)
 
 **No matching C++ struct found**
 
@@ -3356,7 +3356,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `MaterialProperties` (LightingCommon.hlsli)
 
-**HLSL File:** [Common/LightingCommon.hlsli:59](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/LightingCommon.hlsli#L59)
+**HLSL File:** [Common/LightingCommon.hlsli:61](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/LightingCommon.hlsli#L61)
 
 **No matching C++ struct found**
 

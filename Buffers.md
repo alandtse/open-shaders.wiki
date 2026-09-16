@@ -2,7 +2,7 @@
 DEBUG INFORMATION (hidden):
 -->
 
-# Buffer Table (generated on 2026-09-16 02:54:54)
+# Buffer Table (generated on 2026-09-16 02:54:59)
 
 |Register|Feature|                     Type                     |                     Name                    |                                                                                             File                                                                                             |Shaders|                                 Struct Analysis                                |
 |--------|-------|----------------------------------------------|---------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|--------------------------------------------------------------------------------|
@@ -2124,7 +2124,7 @@ DEBUG INFORMATION (hidden):
 
 #### Summary:
 
-*   Total HLSL Fields: 5
+*   Total HLSL Fields: 6
 *   Status: Unmatched
 
 ### HLSL `LODBlendingSettings` (SharedData.hlsli)

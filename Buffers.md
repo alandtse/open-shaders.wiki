@@ -2,7 +2,7 @@
 DEBUG INFORMATION (hidden):
 -->
 
-# Buffer Table (generated on 2026-09-24 02:32:52)
+# Buffer Table (generated on 2026-09-24 02:34:07)
 
 |Register|Feature|                     Type                     |                     Name                    |                                                                                             File                                                                                             |Shaders|                                 Struct Analysis                                |
 |--------|-------|----------------------------------------------|---------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|--------------------------------------------------------------------------------|
@@ -152,7 +152,7 @@ DEBUG INFORMATION (hidden):
 |   b3   |       |                   `cbuffer`                  |               StrictLightData               |                          [LightLimitFix/LightLimitFix.hlsli:12](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightLimitFix/LightLimitFix.hlsli#L12)                          | P+V+VR|                                                                                |
 |   b4   |       |                   `cbuffer`                  |                  PerShader                  |                                  [Common/Permutation.hlsli:100](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/Permutation.hlsli#L100)                                  | P+V+VR|                  [Unmatched](#hlsl-pershader-permutationhlsli)                 |
 |   b5   |       |                   `cbuffer`                  |                  SharedData                 |                                    [Common/SharedData.hlsli:12](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/SharedData.hlsli#L12)                                    | P+V+VR|                  [Unmatched](#hlsl-shareddata-shareddatahlsli)                 |
-|   b6   |       |                   `cbuffer`                  |                 FeatureData                 |                                   [Common/SharedData.hlsli:533](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/SharedData.hlsli#L533)                                   | P+V+VR|                                                                                |
+|   b6   |       |                   `cbuffer`                  |                 FeatureData                 |                                   [Common/SharedData.hlsli:531](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/SharedData.hlsli#L531)                                   | P+V+VR|                                                                                |
 |   b7   |       |                   `cbuffer`                  |           GrassOptimizationsEyeCB           |                                             [RunGrass.hlsl:133](https://github.com/doodlum/skyrim-community-shaders/blob/dev/RunGrass.hlsl#L133)                                             | P+V+VR|             [Unmatched](#hlsl-grassoptimizationseyecb-rungrasshlsl)            |
 |   b7   |       |                   `cbuffer`                  |               SkinPerGeometry               |                                            [Skin/Skin.hlsli:21](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Skin/Skin.hlsli#L21)                                            | P+V+VR|                  [Unmatched](#hlsl-skinpergeometry-skinhlsli)                  |
 |   b7   |       |                   `cbuffer`                  |                     cb7                     |                                             [RunGrass.hlsl:140](https://github.com/doodlum/skyrim-community-shaders/blob/dev/RunGrass.hlsl#L140)                                             | P+V+VR|                       [Unmatched](#hlsl-cb7-rungrasshlsl)                      |
@@ -635,14 +635,14 @@ DEBUG INFORMATION (hidden):
 |   t15  |       |              `Texture2D<float4>`             |            TexLandLodNoiseSampler           |                                             [Lighting.hlsl:623](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Lighting.hlsl#L623)                                             | P+V+VR|                                                                                |
 |   t15  |       |              `Texture2D<float4>`             |                TintMask15Tex                |                                          [ISAlphaBlend.hlsl:43](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISAlphaBlend.hlsl#L43)                                          | P+V+VR|                                                                                |
 |   t16  |       |              `Texture2D<float>`              |                TexGatherCoC2                |                            [PostProcessing/DoF/dof.cs.hlsl:146](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/DoF/dof.cs.hlsl#L146)                            | P+V+VR|                                                                                |
-|   t17  |       |              `Texture2D<float4>`             |                 DepthTexture                |                                   [Common/SharedData.hlsli:565](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/SharedData.hlsli#L565)                                   | P+V+VR|                                                                                |
+|   t17  |       |              `Texture2D<float4>`             |                 DepthTexture                |                                   [Common/SharedData.hlsli:563](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/SharedData.hlsli#L563)                                   | P+V+VR|                                                                                |
 |   t17  |       |              `Texture2D<float>`              |               TexDepthSampler               |                                                  [Sky.hlsl:249](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Sky.hlsl#L249)                                                  | P+V+VR|                                                                                |
 |   t17  |       |              `Texture2D<float>`              |                TexGatherCoC3                |                            [PostProcessing/DoF/dof.cs.hlsl:147](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/DoF/dof.cs.hlsl#L147)                            | P+V+VR|                                                                                |
 |   t18  |       |              `Texture2D<float4>`             |             GrassWindSpringDebug            |                                   [DeferredCompositeCS.hlsl:19](https://github.com/doodlum/skyrim-community-shaders/blob/dev/DeferredCompositeCS.hlsl#L19)                                   | P+V+VR|                                                                                |
 |   t18  |       |              `Texture2D<float2>`             |               SharedShadowMap               |                   [VolumetricShadows/VolumetricShadows.hlsli:9](https://github.com/doodlum/skyrim-community-shaders/blob/dev/VolumetricShadows/VolumetricShadows.hlsli#L9)                   | P+V+VR|                                                                                |
 |   t18  |       |              `Texture2D<float>`              |              TexReduceCoCInput              |                            [PostProcessing/DoF/dof.cs.hlsl:148](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/DoF/dof.cs.hlsl#L148)                            | P+V+VR|                                                                                |
 |   t19  |       |          `StructuredBuffer<float4>`          |                 BokehSamples                |                            [PostProcessing/DoF/dof.cs.hlsl:152](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/DoF/dof.cs.hlsl#L152)                            | P+V+VR|                                                                                |
-|   t19  |       |              `Texture3D<float4>`             |ExponentialHeightFogIntegratedLightScattering|            [ExponentialHeightFog/ExponentialHeightFog.hlsli:18](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ExponentialHeightFog/ExponentialHeightFog.hlsli#L18)            | P+V+VR|                                                                                |
+|   t19  |       |              `Texture3D<float4>`             |ExponentialHeightFogIntegratedLightScattering|            [ExponentialHeightFog/ExponentialHeightFog.hlsli:14](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ExponentialHeightFog/ExponentialHeightFog.hlsli#L14)            | P+V+VR|                                                                                |
 |   t2   |       |              `Texture2D<float4>`             |                    AvgTex                   |                                                 [ISHDR.hlsl:29](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISHDR.hlsl#L29)                                                 | P+V+VR|                                                                                |
 |   t2   |       |             `TextureCube<float4>`            |                DefaultCubemap               |                         [DynamicCubemaps/InferCubemapCS.hlsl:6](https://github.com/doodlum/skyrim-community-shaders/blob/dev/DynamicCubemaps/InferCubemapCS.hlsl#L6)                         | P+V+VR|                                                                                |
 |   t2   |       |              `Texture2D<float>`              |                   DepthTex                  |                                        [ISDepthOfField.hlsl:23](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISDepthOfField.hlsl#L23)                                        | P+V+VR|                                                                                |
@@ -2258,12 +2258,12 @@ DEBUG INFORMATION (hidden):
 
 #### Summary:
 
-*   Total HLSL Fields: 47
+*   Total HLSL Fields: 44
 *   Status: Unmatched
 
 ### HLSL `TruePBRSettings` (SharedData.hlsli)
 
-**HLSL File:** [Common/SharedData.hlsli:459](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/SharedData.hlsli#L459)
+**HLSL File:** [Common/SharedData.hlsli:457](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/SharedData.hlsli#L457)
 
 **No matching C++ struct found**
 
@@ -2274,7 +2274,7 @@ DEBUG INFORMATION (hidden):
 
 ### HLSL `FoliageLightingSettings` (SharedData.hlsli)
 
-**HLSL File:** [Common/SharedData.hlsli:465](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/SharedData.hlsli#L465)
+**HLSL File:** [Common/SharedData.hlsli:463](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/SharedData.hlsli#L463)
 
 **No matching C++ struct found**
 
@@ -2285,7 +2285,7 @@ DEBUG INFORMATION (hidden):
 
 ### HLSL `SkinData` (SharedData.hlsli)
 
-**HLSL File:** [Common/SharedData.hlsli:475](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/SharedData.hlsli#L475)
+**HLSL File:** [Common/SharedData.hlsli:473](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/SharedData.hlsli#L473)
 
 **No matching C++ struct found**
 
@@ -2296,7 +2296,7 @@ DEBUG INFORMATION (hidden):
 
 ### HLSL `VanillaFresnelSettings` (SharedData.hlsli)
 
-**HLSL File:** [Common/SharedData.hlsli:486](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/SharedData.hlsli#L486)
+**HLSL File:** [Common/SharedData.hlsli:484](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/SharedData.hlsli#L484)
 
 **No matching C++ struct found**
 
@@ -2307,7 +2307,7 @@ DEBUG INFORMATION (hidden):
 
 ### HLSL `BloomSettings` (SharedData.hlsli)
 
-**HLSL File:** [Common/SharedData.hlsli:502](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/SharedData.hlsli#L502)
+**HLSL File:** [Common/SharedData.hlsli:500](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/SharedData.hlsli#L500)
 
 **No matching C++ struct found**
 
@@ -2318,7 +2318,7 @@ DEBUG INFORMATION (hidden):
 
 ### HLSL `PostProcessingSettings` (SharedData.hlsli)
 
-**HLSL File:** [Common/SharedData.hlsli:516](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/SharedData.hlsli#L516)
+**HLSL File:** [Common/SharedData.hlsli:514](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/SharedData.hlsli#L514)
 
 **No matching C++ struct found**
 
@@ -2329,7 +2329,7 @@ DEBUG INFORMATION (hidden):
 
 ### HLSL `GrassCollisionData` (SharedData.hlsli)
 
-**HLSL File:** [Common/SharedData.hlsli:522](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/SharedData.hlsli#L522)
+**HLSL File:** [Common/SharedData.hlsli:520](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/SharedData.hlsli#L520)
 
 **No matching C++ struct found**
 

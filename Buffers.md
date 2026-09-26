@@ -2,7 +2,7 @@
 DEBUG INFORMATION (hidden):
 -->
 
-# Buffer Table (generated on 2026-09-26 05:43:25)
+# Buffer Table (generated on 2026-09-26 17:51:38)
 
 |Register|Feature|                     Type                     |                     Name                    |                                                                                             File                                                                                             |Shaders|                                 Struct Analysis                                |
 |--------|-------|----------------------------------------------|---------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|--------------------------------------------------------------------------------|
@@ -13,6 +13,7 @@ DEBUG INFORMATION (hidden):
 |   b0   |       |                   `cbuffer`                  |                ClearHMDMaskCB               |                               [Upscaling/ClearHMDMaskCS.hlsl:8](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/ClearHMDMaskCS.hlsl#L8)                               | P+V+VR|              [Unmatched](#hlsl-clearhmdmaskcb-clearhmdmaskcshlsl)              |
 |   b0   |       |                   `cbuffer`                  |            ColorCorrectionParams            |                            [Effects11/ColorCorrectionCS.hlsl:1](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/ColorCorrectionCS.hlsl#L1)                            | P+V+VR|         [Unmatched](#hlsl-colorcorrectionparams-colorcorrectioncshlsl)         |
 |   b0   |       |                   `cbuffer`                  |                  CullParams                 |                     [GrassOptimizations/GrassCullingCS.hlsl:10](https://github.com/doodlum/skyrim-community-shaders/blob/dev/GrassOptimizations/GrassCullingCS.hlsl#L10)                     | P+V+VR|                [Unmatched](#hlsl-cullparams-grasscullingcshlsl)                |
+|   b0   |       |                   `cbuffer`                  |              DepthCopyConstants             |               [Upscaling/FoveatedRender/DepthToPerEyeCS.hlsl:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/FoveatedRender/DepthToPerEyeCS.hlsl#L4)               | P+V+VR|            [Unmatched](#hlsl-depthcopyconstants-depthtopereyecshlsl)           |
 |   b0   |       |                   `cbuffer`                  |                 DitherParams                |                                       [Effects11/CopyPS.hlsl:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/CopyPS.hlsl#L4)                                       | P+V+VR|                   [Unmatched](#hlsl-ditherparams-copypshlsl)                   |
 |   b0   |       |                   `cbuffer`                  |                EyeCropParams                |                           [Effects11/EyeCropCopyDepthPS.hlsl:5](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/EyeCropCopyDepthPS.hlsl#L5)                           | P+V+VR|             [Unmatched](#hlsl-eyecropparams-eyecropcopydepthpshlsl)            |
 |   b0   |       |                   `cbuffer`                  |                EyeCropParams                |                                [Effects11/EyeCropCopyPS.hlsl:5](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/EyeCropCopyPS.hlsl#L5)                                | P+V+VR|               [Unmatched](#hlsl-eyecropparams-eyecropcopypshlsl)               |
@@ -450,6 +451,7 @@ DEBUG INFORMATION (hidden):
 |   t0   |       |              `Texture2D<float>`              |              SceneDepthTexture              |                     [VRStereoOptimizations/DepthFillPS.hlsl:14](https://github.com/doodlum/skyrim-community-shaders/blob/dev/VRStereoOptimizations/DepthFillPS.hlsl#L14)                     | P+V+VR|                                                                                |
 |   t0   |       |              `Texture2D<float4>`             |                   SceneTex                  |                                [HDRDisplay/HDROutputCS.hlsl:11](https://github.com/doodlum/skyrim-community-shaders/blob/dev/HDRDisplay/HDROutputCS.hlsl#L11)                                | P+V+VR|                                                                                |
 |   t0   |       |              `Texture2D<float4>`             |                    Source                   |                                   [Upscaling/RCAS/RCAS.hlsl:32](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/RCAS/RCAS.hlsl#L32)                                   | P+V+VR|                                                                                |
+|   t0   |       |              `Texture2D<float>`              |                 SourceDepth                 |               [Upscaling/FoveatedRender/DepthToPerEyeCS.hlsl:1](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/FoveatedRender/DepthToPerEyeCS.hlsl#L1)               | P+V+VR|                                                                                |
 |   t0   |       |              `Texture2D<float4>`             |                  SourceTex                  |                                           [ISBasicCopy.hlsl:13](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISBasicCopy.hlsl#L13)                                           | P+V+VR|                                                                                |
 |   t0   |       |              `Texture2D<float4>`             |                  SourceTex                  |                                          [ISDownsample.hlsl:17](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISDownsample.hlsl#L17)                                          | P+V+VR|                                                                                |
 |   t0   |       |              `Texture2D<float4>`             |                  SourceTex                  |                           [UnderwaterFogToDepthOfField.hlsl:27](https://github.com/doodlum/skyrim-community-shaders/blob/dev/UnderwaterFogToDepthOfField.hlsl#L27)                           | P+V+VR|                                                                                |
@@ -851,6 +853,7 @@ DEBUG INFORMATION (hidden):
 |   u0   |       |             `RWTexture3D<float>`             |                  DensityRW                  |                        [ISVolumetricLightingGenerateCS.hlsl:16](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISVolumetricLightingGenerateCS.hlsl#L16)                        | P+V+VR|                                                                                |
 |   u0   |       |             `RWTexture3D<float>`             |                  DensityRW                  |                         [ISVolumetricLightingRaymarchCS.hlsl:2](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISVolumetricLightingRaymarchCS.hlsl#L2)                         | P+V+VR|                                                                                |
 |   u0   |       |             `RWTexture2D<float4>`            |                     Dest                    |                                   [Upscaling/RCAS/RCAS.hlsl:33](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/RCAS/RCAS.hlsl#L33)                                   | P+V+VR|                                                                                |
+|   u0   |       |             `RWTexture2D<float>`             |               DestinationDepth              |               [Upscaling/FoveatedRender/DepthToPerEyeCS.hlsl:2](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/FoveatedRender/DepthToPerEyeCS.hlsl#L2)               | P+V+VR|                                                                                |
 |   u0   |       |             `RWTexture2D<float4>`            |                    DstTex                   |               [Upscaling/FoveatedRender/SubrectBlendCS.hlsl:21](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/FoveatedRender/SubrectBlendCS.hlsl#L21)               | P+V+VR|                                                                                |
 |   u0   |       |             `RWTexture2D<float4>`            |                    DstTex                   |             [Upscaling/FoveatedRender/SubrectStretchCS.hlsl:26](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/FoveatedRender/SubrectStretchCS.hlsl#L26)             | P+V+VR|                                                                                |
 |   u0   |       |          `RWStructuredBuffer<uint4>`         |                  EyeResults                 |                                   [VR/DynamicNearClipCS.hlsl:3](https://github.com/doodlum/skyrim-community-shaders/blob/dev/VR/DynamicNearClipCS.hlsl#L3)                                   | P+V+VR|                                                                                |
@@ -3134,6 +3137,19 @@ DEBUG INFORMATION (hidden):
 ### Summary:
 
 *   Total HLSL Fields: 2
+*   Status: Unmatched
+
+***
+
+## HLSL `DepthCopyConstants` (DepthToPerEyeCS.hlsl)
+
+**HLSL File:** [Upscaling/FoveatedRender/DepthToPerEyeCS.hlsl:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/FoveatedRender/DepthToPerEyeCS.hlsl#L4)
+
+**No matching C++ struct found**
+
+### Summary:
+
+*   Total HLSL Fields: 4
 *   Status: Unmatched
 
 ***

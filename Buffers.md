@@ -2,7 +2,7 @@
 DEBUG INFORMATION (hidden):
 -->
 
-# Buffer Table (generated on 2026-09-27 09:18:32)
+# Buffer Table (generated on 2026-09-27 22:01:42)
 
 |Register|Feature|                     Type                     |                     Name                    |                                                                                             File                                                                                             |Shaders|                                 Struct Analysis                                |
 |--------|-------|----------------------------------------------|---------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|--------------------------------------------------------------------------------|
@@ -61,7 +61,7 @@ DEBUG INFORMATION (hidden):
 |   b1   |       |                   `cbuffer`                  |                   CameraCB                  |                       [PostProcessing/Camera/camera.ps.hlsl:14](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/Camera/camera.ps.hlsl#L14)                       | P+V+VR|                    [Unmatched](#hlsl-cameracb-camerapshlsl)                    |
 |   b1   |       |                   `cbuffer`                  |            CameraMotionVectorsCB            |                        [Upscaling/CameraMotionVectorsPS.hlsl:7](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/CameraMotionVectorsPS.hlsl#L7)                        | P+V+VR|       [Unmatched](#hlsl-cameramotionvectorscb-cameramotionvectorspshlsl)       |
 |   b1   |       |                   `cbuffer`                  |                   ColorCB                   |              [PostProcessing/ColorGrading/colorgrading.hlsl:16](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/ColorGrading/colorgrading.hlsl#L16)              | P+V+VR|                                                                                |
-|   b1   |       |                   `cbuffer`                  |                CopyConstants                |                                 [PostProcessing/copy.ps.hlsl:8](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/copy.ps.hlsl#L8)                                 | P+V+VR|                   [Unmatched](#hlsl-copyconstants-copypshlsl)                  |
+|   b1   |       |                   `cbuffer`                  |                CopyConstants                |                                [PostProcessing/copy.ps.hlsl:10](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/copy.ps.hlsl#L10)                                | P+V+VR|                   [Unmatched](#hlsl-copyconstants-copypshlsl)                  |
 |   b1   |       |                   `cbuffer`                  |                  CullBucket                 |                     [GrassOptimizations/GrassCullingCS.hlsl:51](https://github.com/doodlum/skyrim-community-shaders/blob/dev/GrassOptimizations/GrassCullingCS.hlsl#L51)                     | P+V+VR|                [Unmatched](#hlsl-cullbucket-grasscullingcshlsl)                |
 |   b1   |       |                   `cbuffer`                  |                    DoFCB                    |                            [PostProcessing/DoF/dof.cs.hlsl:154](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/DoF/dof.cs.hlsl#L154)                            | P+V+VR|                       [Unmatched](#hlsl-dofcb-dofcshlsl)                       |
 |   b1   |       |                   `cbuffer`                  |                   GlareCB                   |              [PostProcessing/PhysicalGlare/aperture.cs.hlsl:29](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/PhysicalGlare/aperture.cs.hlsl#L29)              | P+V+VR|                    [Unmatched](#hlsl-glarecb-aperturecshlsl)                   |
@@ -236,6 +236,7 @@ DEBUG INFORMATION (hidden):
 |   s0   |       |                `SamplerState`                |             currentFrameSampler             |                                          [ISTemporalAA.hlsl:24](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISTemporalAA.hlsl#L24)                                          | P+V+VR|                                                                                |
 |   s0   |       |                `SamplerState`                |                defaultSampler               |                     [Effects11/RaymarchVolumetricRaysPS.hlsl:7](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/RaymarchVolumetricRaysPS.hlsl#L7)                     | P+V+VR|                                                                                |
 |   s0   |       |                `SamplerState`                |                 depthSampler                |                                             [ISSnowSSS.hlsl:13](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISSnowSSS.hlsl#L13)                                             | P+V+VR|                                                                                |
+|   s0   |       |                `SamplerState`                |                linearSampler                |                                 [PostProcessing/copy.ps.hlsl:9](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/copy.ps.hlsl#L9)                                 | P+V+VR|                                                                                |
 |   s0   |       |                `SamplerState`                |             linear\_wrap\_sampler             |                  [DynamicCubemaps/SpecularIrradianceCS.hlsl:23](https://github.com/doodlum/skyrim-community-shaders/blob/dev/DynamicCubemaps/SpecularIrradianceCS.hlsl#L23)                  | P+V+VR|                                                                                |
 |   s0   |       |                `SamplerState`                |                  sampleType                 |                                   [VR/InSceneOverlay.ps.hlsl:5](https://github.com/doodlum/skyrim-community-shaders/blob/dev/VR/InSceneOverlay.ps.hlsl#L5)                                   | P+V+VR|                                                                                |
 |   s0   |       |                `SamplerState`                |              samplerPointClamp              |                                 [ScreenSpaceGI/common.hlsli:69](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ScreenSpaceGI/common.hlsli#L69)                                 | P+V+VR|                                                                                |
@@ -525,7 +526,7 @@ DEBUG INFORMATION (hidden):
 |   t0   |       |              `Texture2D<float4>`             |              srcNormalRoughness             |                       [ScreenSpaceGI/prefilterNormal.cs.hlsl:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ScreenSpaceGI/prefilterNormal.cs.hlsl#L4)                       | P+V+VR|                                                                                |
 |   t0   |       |              `Texture2D<float3>`             |                 srcRadiance                 |                    [ScreenSpaceGI/prefilterRadiance.cs.hlsl:18](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ScreenSpaceGI/prefilterRadiance.cs.hlsl#L18)                    | P+V+VR|                                                                                |
 |   t0   |       |              `Texture2D<float>`              |               srcWorkingDepth               |                                   [ScreenSpaceGI/gi.cs.hlsl:38](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ScreenSpaceGI/gi.cs.hlsl#L38)                                   | P+V+VR|                                                                                |
-|   t0   |       |              `Texture2D<float4>`             |                    texSrc                   |                                 [PostProcessing/copy.ps.hlsl:7](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/copy.ps.hlsl#L7)                                 | P+V+VR|                                                                                |
+|   t0   |       |              `Texture2D<float4>`             |                    texSrc                   |                                 [PostProcessing/copy.ps.hlsl:8](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/copy.ps.hlsl#L8)                                 | P+V+VR|                                                                                |
 |   t1   |       |              `Texture2D<float4>`             |                   AdaptTex                  |                                                 [ISHDR.hlsl:25](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISHDR.hlsl#L25)                                                 | P+V+VR|                                                                                |
 |   t1   |       |           `StructuredBuffer<float>`          |               AdaptedLuminance              |                                   [Upscaling/RCAS/RCAS.hlsl:38](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/RCAS/RCAS.hlsl#L38)                                   | P+V+VR|                                                                                |
 |   t1   |       |              `Texture2D<float4>`             |                  AvgLumTex                  |                                                [ISBlur.hlsl:17](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISBlur.hlsl#L17)                                                | P+V+VR|                                                                                |
@@ -2676,13 +2677,13 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `CopyConstants` (copy.ps.hlsl)
 
-**HLSL File:** [PostProcessing/copy.ps.hlsl:8](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/copy.ps.hlsl#L8)
+**HLSL File:** [PostProcessing/copy.ps.hlsl:10](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/copy.ps.hlsl#L10)
 
 **No matching C++ struct found**
 
 ### Summary:
 
-*   Total HLSL Fields: 3
+*   Total HLSL Fields: 4
 *   Status: Unmatched
 
 ***
@@ -2773,7 +2774,7 @@ DEBUG INFORMATION (hidden):
 
 ### Summary:
 
-*   Total HLSL Fields: 29
+*   Total HLSL Fields: 30
 *   Status: Unmatched
 
 ***
@@ -3885,7 +3886,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `FocusInfo` (dof.cs.hlsl)
 
-**HLSL File:** [PostProcessing/DoF/dof.cs.hlsl:210](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/DoF/dof.cs.hlsl#L210)
+**HLSL File:** [PostProcessing/DoF/dof.cs.hlsl:211](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/DoF/dof.cs.hlsl#L211)
 
 **No matching C++ struct found**
 
@@ -3898,7 +3899,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `AdaptiveBokehSample` (dof.cs.hlsl)
 
-**HLSL File:** [PostProcessing/DoF/dof.cs.hlsl:717](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/DoF/dof.cs.hlsl#L717)
+**HLSL File:** [PostProcessing/DoF/dof.cs.hlsl:718](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/DoF/dof.cs.hlsl#L718)
 
 **No matching C++ struct found**
 

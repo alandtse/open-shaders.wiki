@@ -2,7 +2,7 @@
 DEBUG INFORMATION (hidden):
 -->
 
-# Buffer Table (generated on 2026-10-08 16:28:29)
+# Buffer Table (generated on 2026-10-11 08:23:54)
 
 |Register|Feature|                     Type                     |                     Name                    |                                                                                             File                                                                                             |Shaders|                                 Struct Analysis                                |
 |--------|-------|----------------------------------------------|---------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|--------------------------------------------------------------------------------|
@@ -3786,7 +3786,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `StochasticOffsets` (TerrainVariation.hlsli)
 
-**HLSL File:** [TerrainVariation/TerrainVariation.hlsli:27](https://github.com/doodlum/skyrim-community-shaders/blob/dev/TerrainVariation/TerrainVariation.hlsli#L27)
+**HLSL File:** [TerrainVariation/TerrainVariation.hlsli:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/TerrainVariation/TerrainVariation.hlsli#L28)
 
 **No matching C++ struct found**
 
@@ -4046,7 +4046,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `StochasticCorner` (TerrainVariation.hlsli)
 
-**HLSL File:** [TerrainVariation/TerrainVariation.hlsli:38](https://github.com/doodlum/skyrim-community-shaders/blob/dev/TerrainVariation/TerrainVariation.hlsli#L38)
+**HLSL File:** [TerrainVariation/TerrainVariation.hlsli:39](https://github.com/doodlum/skyrim-community-shaders/blob/dev/TerrainVariation/TerrainVariation.hlsli#L39)
 
 **No matching C++ struct found**
 

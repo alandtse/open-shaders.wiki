@@ -2,7 +2,7 @@
 DEBUG INFORMATION (hidden):
 -->
 
-# Buffer Table (generated on 2026-10-15 20:24:05)
+# Buffer Table (generated on 2026-10-15 23:01:45)
 
 |Register|Feature|                     Type                     |                      Name                      |                                                                                             File                                                                                             |Shaders|                                 Struct Analysis                                |
 |--------|-------|----------------------------------------------|------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|--------------------------------------------------------------------------------|
@@ -14,6 +14,7 @@ DEBUG INFORMATION (hidden):
 |   b0   |       |                   `cbuffer`                  |                 ClearHMDMaskCB                 |                              [Upscaling/ClearHMDMaskCS.hlsl:10](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/ClearHMDMaskCS.hlsl#L10)                              | P+V+VR|              [Unmatched](#hlsl-clearhmdmaskcb-clearhmdmaskcshlsl)              |
 |   b0   |       |                   `cbuffer`                  |              ColorCorrectionParams             |                            [Effects11/ColorCorrectionCS.hlsl:1](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/ColorCorrectionCS.hlsl#L1)                            | P+V+VR|         [Unmatched](#hlsl-colorcorrectionparams-colorcorrectioncshlsl)         |
 |   b0   |       |                   `cbuffer`                  |                  ColorTransfer                 |               [Upscaling/NeuralRendering/ColorTransfer.hlsli:9](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/NeuralRendering/ColorTransfer.hlsli#L9)               | P+V+VR|               [Unmatched](#hlsl-colortransfer-colortransferhlsli)              |
+|   b0   |       |                   `cbuffer`                  |                   CopyParams                   |                         [LightLimitFix/ShadowDepthCopy.hlsl:12](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightLimitFix/ShadowDepthCopy.hlsl#L12)                         | P+V+VR|                [Unmatched](#hlsl-copyparams-shadowdepthcopyhlsl)               |
 |   b0   |       |                   `cbuffer`                  |                   CullParams                   |                     [GrassOptimizations/GrassCullingCS.hlsl:11](https://github.com/doodlum/skyrim-community-shaders/blob/dev/GrassOptimizations/GrassCullingCS.hlsl#L11)                     | P+V+VR|                [Unmatched](#hlsl-cullparams-grasscullingcshlsl)                |
 |   b0   |       |                   `cbuffer`                  |               DepthCopyConstants               |               [Upscaling/FoveatedRender/DepthToPerEyeCS.hlsl:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/FoveatedRender/DepthToPerEyeCS.hlsl#L4)               | P+V+VR|            [Unmatched](#hlsl-depthcopyconstants-depthtopereyecshlsl)           |
 |   b0   |       |                   `cbuffer`                  |                  DitherParams                  |                                       [Effects11/CopyPS.hlsl:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/CopyPS.hlsl#L4)                                       | P+V+VR|                   [Unmatched](#hlsl-ditherparams-copypshlsl)                   |
@@ -47,6 +48,7 @@ DEBUG INFORMATION (hidden):
 |   b0   |       |                   `cbuffer`                  |                  PerTechnique                  |                                                [Water.hlsl:393](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Water.hlsl#L393)                                                | P+V+VR|                    [Unmatched](#hlsl-pertechnique-waterhlsl)                   |
 |   b0   |       |                   `cbuffer`                  |                 ProbeConstants                 |                                  [VR/DynamicNearClipCS.hlsl:11](https://github.com/doodlum/skyrim-community-shaders/blob/dev/VR/DynamicNearClipCS.hlsl#L11)                                  | P+V+VR|             [Unmatched](#hlsl-probeconstants-dynamicnearclipcshlsl)            |
 |   b0   |       |                   `cbuffer`                  |                   RCASConfig                   |                                   [Upscaling/RCAS/RCAS.hlsl:28](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/RCAS/RCAS.hlsl#L28)                                   | P+V+VR|                     [Unmatched](#hlsl-rcasconfig-rcashlsl)                     |
+|   b0   |       |                   `cbuffer`                  |                  ResolveParams                 |                         [LightLimitFix/ShadowDepthWarp.hlsl:84](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightLimitFix/ShadowDepthWarp.hlsl#L84)                         | P+V+VR|              [Unmatched](#hlsl-resolveparams-shadowdepthwarphlsl)              |
 |   b0   |       |                   `cbuffer`                  |                 ShadowUpdateCB                 |                         [TerrainShadows/ShadowUpdate.cs.hlsl:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/TerrainShadows/ShadowUpdate.cs.hlsl#L4)                         | P+V+VR|              [Unmatched](#hlsl-shadowupdatecb-shadowupdatecshlsl)              |
 |   b0   |       |                   `cbuffer`                  |                    SpdParams                   |                            [GrassOptimizations/SPD/SPD.hlsl:49](https://github.com/doodlum/skyrim-community-shaders/blob/dev/GrassOptimizations/SPD/SPD.hlsl#L49)                            | P+V+VR|                      [Unmatched](#hlsl-spdparams-spdhlsl)                      |
 |   b0   |       |                   `cbuffer`                  |            SpecularMapFilterSettings           |                  [DynamicCubemaps/SpecularIrradianceCS.hlsl:15](https://github.com/doodlum/skyrim-community-shaders/blob/dev/DynamicCubemaps/SpecularIrradianceCS.hlsl#L15)                  | P+V+VR|      [Unmatched](#hlsl-specularmapfiltersettings-specularirradiancecshlsl)     |
@@ -55,6 +57,7 @@ DEBUG INFORMATION (hidden):
 |   b0   |       |                   `cbuffer`                  |                   UpdateData                   |                        [DynamicCubemaps/CaptureCommon.hlsli:29](https://github.com/doodlum/skyrim-community-shaders/blob/dev/DynamicCubemaps/CaptureCommon.hlsli#L29)                        | P+V+VR|                [Unmatched](#hlsl-updatedata-capturecommonhlsli)                |
 |   b0   |       |                   `cbuffer`                  |                  UpscalingData                 |                             [Upscaling/EncodeTexturesCS.hlsl:3](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/EncodeTexturesCS.hlsl#L3)                             | P+V+VR|              [Unmatched](#hlsl-upscalingdata-encodetexturescshlsl)             |
 |   b0   |       |                   `cbuffer`                  |                 VolumetricFogCB                |            [ExponentialHeightFog/VolumetricFogCSCommon.hlsli:8](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ExponentialHeightFog/VolumetricFogCSCommon.hlsli#L8)            | P+V+VR|          [Unmatched](#hlsl-volumetricfogcb-volumetricfogcscommonhlsli)         |
+|   b0   |       |                   `cbuffer`                  |                   WarpParams                   |                         [LightLimitFix/ShadowDepthWarp.hlsl:16](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightLimitFix/ShadowDepthWarp.hlsl#L16)                         | P+V+VR|                [Unmatched](#hlsl-warpparams-shadowdepthwarphlsl)               |
 |   b1   |       |                   `cbuffer`                  |                 AutoExposureCB                 |                 [PostProcessing/Composite/composite.ps.hlsl:88](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/Composite/composite.ps.hlsl#L88)                 | P+V+VR|                [Unmatched](#hlsl-autoexposurecb-compositepshlsl)               |
 |   b1   |       |                   `cbuffer`                  |                 AutoExposureCB                 |           [PostProcessing/HistogramAutoExposure/common.hlsli:1](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/HistogramAutoExposure/common.hlsli#L1)           | P+V+VR|                  [Unmatched](#hlsl-autoexposurecb-commonhlsli)                 |
 |   b1   |       |                   `cbuffer`                  |                     BloomCB                    |                      [PostProcessing/CODBloom/bloom.ps.hlsl:19](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/CODBloom/bloom.ps.hlsl#L19)                      | P+V+VR|                     [Unmatched](#hlsl-bloomcb-bloompshlsl)                     |
@@ -495,6 +498,7 @@ DEBUG INFORMATION (hidden):
 |   t0   |       |              `Texture2D<float4>`             |                     SrcTex                     |               [Upscaling/FoveatedRender/SubrectBlendCS.hlsl:22](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/FoveatedRender/SubrectBlendCS.hlsl#L22)               | P+V+VR|                                                                                |
 |   t0   |       |              `Texture2D<float4>`             |                     SrcTex                     |             [Upscaling/FoveatedRender/SubrectStretchCS.hlsl:24](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/FoveatedRender/SubrectStretchCS.hlsl#L24)             | P+V+VR|                                                                                |
 |   t0   |       |              `Texture2D<float>`              |                   StaticDepth                  |                         [LightLimitFix/ShadowDepthCopy.hlsl:10](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightLimitFix/ShadowDepthCopy.hlsl#L10)                         | P+V+VR|                                                                                |
+|   t0   |       |              `Texture2D<float>`              |                   StaticDepth                  |                         [LightLimitFix/ShadowDepthWarp.hlsl:13](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightLimitFix/ShadowDepthWarp.hlsl#L13)                         | P+V+VR|                                                                                |
 |   t0   |       |              `Texture2D<float2>`             |                     TAAMask                    |                            [Upscaling/EncodeTexturesCS.hlsl:10](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/EncodeTexturesCS.hlsl#L10)                            | P+V+VR|                                                                                |
 |   t0   |       |              `Texture2D<float2>`             |                 TexApertureBase                |               [PostProcessing/PhysicalGlare/tearfilm.cs.hlsl:3](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/PhysicalGlare/tearfilm.cs.hlsl#L3)               | P+V+VR|                                                                                |
 |   t0   |       |              `Texture2D<float4>`             |                 TexBaseSampler                 |                                               [Effect.hlsl:434](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effect.hlsl#L434)                                               | P+V+VR|                                                                                |
@@ -529,6 +533,7 @@ DEBUG INFORMATION (hidden):
 |   t0   |       |              `Texture2D<float>`              |                 UnderwaterMask                 |                     [Upscaling/UnderwaterMaskUpscalePS.hlsl:17](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/UnderwaterMaskUpscalePS.hlsl#L17)                     | P+V+VR|                                                                                |
 |   t0   |       |              `Texture3D<float4>`             |                    VBufferA                    |    [ExponentialHeightFog/VolumetricFogLightScatteringCS.hlsl:3](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ExponentialHeightFog/VolumetricFogLightScatteringCS.hlsl#L3)    | P+V+VR|                                                                                |
 |   t0   |       |              `Texture2D<float4>`             |                   VLSourceTex                  |                [ISCompositeLensFlareVolumetricLighting.hlsl:19](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISCompositeLensFlareVolumetricLighting.hlsl#L19)                | P+V+VR|                                                                                |
+|   t0   |       |               `Texture2D<uint>`              |                     Warped                     |                         [LightLimitFix/ShadowDepthWarp.hlsl:82](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightLimitFix/ShadowDepthWarp.hlsl#L82)                         | P+V+VR|                                                                                |
 |   t0   |       |        `StructuredBuffer<ClusterAABB>`       |                    clusters                    |                        [LightLimitFix/ClusterCullingCS.hlsl:14](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightLimitFix/ClusterCullingCS.hlsl#L14)                        | P+V+VR|                                                                                |
 |   t0   |       |              `Texture2D<float4>`             |                 currentFrameTex                |                                          [ISTemporalAA.hlsl:18](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISTemporalAA.hlsl#L18)                                          | P+V+VR|                                                                                |
 |   t0   |       |              `Texture2D<float4>`             |                    depthTex                    |                                             [ISSnowSSS.hlsl:18](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISSnowSSS.hlsl#L18)                                             | P+V+VR|                                                                                |
@@ -963,6 +968,7 @@ DEBUG INFORMATION (hidden):
 |   u0   |       |             `RWTexture2D<float4>`            |                      SSSRW                     |                    [SubsurfaceScattering/SeparableSSSCS.hlsl:1](https://github.com/doodlum/skyrim-community-shaders/blob/dev/SubsurfaceScattering/SeparableSSSCS.hlsl#L1)                    | P+V+VR|                                                                                |
 |   u0   |       |              `RWTexture2D<uint>`             |                    ScatterRW                   |                  [VRStereoOptimizations/DepthScatterCS.hlsl:13](https://github.com/doodlum/skyrim-community-shaders/blob/dev/VRStereoOptimizations/DepthScatterCS.hlsl#L13)                  | P+V+VR|                                                                                |
 |   u0   |       |             `RWTexture2D<float4>`            |                   SceneColor                   |                      [LinearLighting/SceneGammaDecodeCS.hlsl:5](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LinearLighting/SceneGammaDecodeCS.hlsl#L5)                      | P+V+VR|                                                                                |
+|   u0   |       |              `RWTexture2D<uint>`             |                     Scratch                    |                         [LightLimitFix/ShadowDepthWarp.hlsl:14](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightLimitFix/ShadowDepthWarp.hlsl#L14)                         | P+V+VR|                                                                                |
 |   u0   |       |             `RWTexture2D<float>`             |                     SpdMip1                    |                            [GrassOptimizations/SPD/SPD.hlsl:31](https://github.com/doodlum/skyrim-community-shaders/blob/dev/GrassOptimizations/SPD/SPD.hlsl#L31)                            | P+V+VR|                                                                                |
 |   u0   |       |             `RWTexture2D<float>`             |                  StandardDepth                 |                              [Effects11/StandardDepthCS.hlsl:2](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/StandardDepthCS.hlsl#L2)                              | P+V+VR|                                                                                |
 |   u0   |       |         `RWStructuredBuffer<float2>`         |                 TileDepthRange                 |                    [LightLimitFix/ShadowDepthPyramidCS.hlsl:15](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightLimitFix/ShadowDepthPyramidCS.hlsl#L15)                    | P+V+VR|                                                                                |
@@ -2727,6 +2733,19 @@ DEBUG INFORMATION (hidden):
 
 ***
 
+## HLSL `CopyParams` (ShadowDepthCopy.hlsl)
+
+**HLSL File:** [LightLimitFix/ShadowDepthCopy.hlsl:12](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightLimitFix/ShadowDepthCopy.hlsl#L12)
+
+**No matching C++ struct found**
+
+### Summary:
+
+*   Total HLSL Fields: 1
+*   Status: Unmatched
+
+***
+
 ## HLSL `PerFrame` (ShadowDepthPyramidCS.hlsl)
 
 **HLSL File:** [LightLimitFix/ShadowDepthPyramidCS.hlsl:9](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightLimitFix/ShadowDepthPyramidCS.hlsl#L9)
@@ -2736,6 +2755,32 @@ DEBUG INFORMATION (hidden):
 ### Summary:
 
 *   Total HLSL Fields: 1
+*   Status: Unmatched
+
+***
+
+## HLSL `WarpParams` (ShadowDepthWarp.hlsl)
+
+**HLSL File:** [LightLimitFix/ShadowDepthWarp.hlsl:16](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightLimitFix/ShadowDepthWarp.hlsl#L16)
+
+**No matching C++ struct found**
+
+### Summary:
+
+*   Total HLSL Fields: 7
+*   Status: Unmatched
+
+***
+
+## HLSL `ResolveParams` (ShadowDepthWarp.hlsl)
+
+**HLSL File:** [LightLimitFix/ShadowDepthWarp.hlsl:84](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightLimitFix/ShadowDepthWarp.hlsl#L84)
+
+**No matching C++ struct found**
+
+### Summary:
+
+*   Total HLSL Fields: 2
 *   Status: Unmatched
 
 ***

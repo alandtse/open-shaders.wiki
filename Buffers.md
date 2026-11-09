@@ -2,7 +2,7 @@
 DEBUG INFORMATION (hidden):
 -->
 
-# Buffer Table (generated on 2026-11-08 04:16:35)
+# Buffer Table (generated on 2026-11-09 03:39:05)
 
 |Register|Feature|                     Type                     |                      Name                      |                                                                                             File                                                                                             |Shaders|                             Struct Analysis                             |
 |--------|-------|----------------------------------------------|------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|-------------------------------------------------------------------------|
@@ -33,6 +33,7 @@ DEBUG INFORMATION (hidden):
 |   b0   |       |                   `cbuffer`                  |                  MotionBlurCB                  |[PostProcessing/MotionBlur/motionblur\_horizontalpass.cs.hlsl:16](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/MotionBlur/motionblur_horizontalpass.cs.hlsl#L16)| P+V+VR|     [Unmatched](#hlsl-motionblurcb-motionblur_horizontalpasscshlsl)     |
 |   b0   |       |                   `cbuffer`                  |                  MotionBlurCB                  |  [PostProcessing/MotionBlur/motionblur\_neighborpass.cs.hlsl:17](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/MotionBlur/motionblur_neighborpass.cs.hlsl#L17)  | P+V+VR|      [Unmatched](#hlsl-motionblurcb-motionblur_neighborpasscshlsl)      |
 |   b0   |       |                   `cbuffer`                  |                  MotionBlurCB                  |  [PostProcessing/MotionBlur/motionblur\_verticalpass.cs.hlsl:16](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/MotionBlur/motionblur_verticalpass.cs.hlsl#L16)  | P+V+VR|      [Unmatched](#hlsl-motionblurcb-motionblur_verticalpasscshlsl)      |
+|   b0   |       |                   `cbuffer`                  |                  MotionOffset                  |               [Upscaling/NeuralRendering/MotionOffsetCS.hlsl:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/NeuralRendering/MotionOffsetCS.hlsl#L4)               | P+V+VR|            [Unmatched](#hlsl-motionoffset-motionoffsetcshlsl)           |
 |   b0   |       |                   `cbuffer`                  |                OcclusionCameraCB               |                                [ReverseZ/OccluderBoxVS.hlsl:14](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ReverseZ/OccluderBoxVS.hlsl#L14)                                | P+V+VR|          [Unmatched](#hlsl-occlusioncameracb-occluderboxvshlsl)         |
 |   b0   |       |                   `cbuffer`                  |                    PerFrame                    |                                             [RunGrass.hlsl:506](https://github.com/doodlum/skyrim-community-shaders/blob/dev/RunGrass.hlsl#L506)                                             | P+V+VR|                 [Unmatched](#hlsl-perframe-rungrasshlsl)                |
 |   b0   |       |                   `cbuffer`                  |                    PerFrame                    |                                [HDRDisplay/HDROutputCS.hlsl:15](https://github.com/doodlum/skyrim-community-shaders/blob/dev/HDRDisplay/HDROutputCS.hlsl#L15)                                | P+V+VR|               [Unmatched](#hlsl-perframe-hdroutputcshlsl)               |
@@ -487,6 +488,7 @@ DEBUG INFORMATION (hidden):
 |   t0   |       |              `Texture2D<float2>`             |                  Masks2Texture                 |             [Upscaling/NeuralRendering/CategoryAlphaCS.hlsl:13](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/NeuralRendering/CategoryAlphaCS.hlsl#L13)             | P+V+VR|                                                                         |
 |   t0   |       |               `Texture2D<uint>`              |                   ModeTexture                  |                  [VRStereoOptimizations/StencilWritePS.hlsl:17](https://github.com/doodlum/skyrim-community-shaders/blob/dev/VRStereoOptimizations/StencilWritePS.hlsl#L17)                  | P+V+VR|                                                                         |
 |   t0   |       |               `Texture2D<uint>`              |                   ModeTexture                  |               [VRStereoOptimizations/UnrepairableMaskCS.hlsl:8](https://github.com/doodlum/skyrim-community-shaders/blob/dev/VRStereoOptimizations/UnrepairableMaskCS.hlsl#L8)               | P+V+VR|                                                                         |
+|   t0   |       |              `Texture2D<float2>`             |                   MotionInput                  |               [Upscaling/NeuralRendering/MotionOffsetCS.hlsl:1](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/NeuralRendering/MotionOffsetCS.hlsl#L1)               | P+V+VR|                                                                         |
 |   t0   |       |              `Texture2D<float4>`             |                   NoiseMapTex                  |                                               [ISNoise.hlsl:41](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISNoise.hlsl#L41)                                               | P+V+VR|                                                                         |
 |   t0   |       |              `Texture2D<float4>`             |                    NormalTex                   |                               [ISReflectionsRayTracing.hlsl:25](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISReflectionsRayTracing.hlsl#L25)                               | P+V+VR|                                                                         |
 |   t0   |       |              `Texture2D<float4>`             |                    Original                    |             [Upscaling/NeuralRendering/ColorTransferCS.hlsl:10](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/NeuralRendering/ColorTransferCS.hlsl#L10)             | P+V+VR|                                                                         |
@@ -997,6 +999,7 @@ DEBUG INFORMATION (hidden):
 |   u0   |       |             `RWTexture2D<float4>`            |                     MainRW                     |                   [VRStereoOptimizations/GBufferFillCS.hlsl:30](https://github.com/doodlum/skyrim-community-shaders/blob/dev/VRStereoOptimizations/GBufferFillCS.hlsl#L30)                   | P+V+VR|                                                                         |
 |   u0   |       |              `RWTexture2D<uint>`             |                     MaskRW                     |              [VRStereoOptimizations/UnrepairableMaskCS.hlsl:10](https://github.com/doodlum/skyrim-community-shaders/blob/dev/VRStereoOptimizations/UnrepairableMaskCS.hlsl#L10)              | P+V+VR|                                                                         |
 |   u0   |       |              `RWTexture2D<uint>`             |                  ModeTextureRW                 |                       [VRStereoOptimizations/StencilCS.hlsl:24](https://github.com/doodlum/skyrim-community-shaders/blob/dev/VRStereoOptimizations/StencilCS.hlsl#L24)                       | P+V+VR|                                                                         |
+|   u0   |       |             `RWTexture2D<float2>`            |                  MotionOutput                  |               [Upscaling/NeuralRendering/MotionOffsetCS.hlsl:2](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/NeuralRendering/MotionOffsetCS.hlsl#L2)               | P+V+VR|                                                                         |
 |   u0   |       |             `RWTexture2D<float4>`            |                  MotionTexture                 |               [PostProcessing/Border/border\_clear\_mv.cs.hlsl:7](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/Border/border_clear_mv.cs.hlsl#L7)               | P+V+VR|                                                                         |
 |   u0   |       |             `RWTexture2D<float>`             |                  OutVLTexture                  |                            [ISVolumetricLightingBlurHCS.hlsl:7](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISVolumetricLightingBlurHCS.hlsl#L7)                            | P+V+VR|                                                                         |
 |   u0   |       |             `RWTexture2D<float>`             |                  OutVLTexture                  |                            [ISVolumetricLightingBlurVCS.hlsl:7](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISVolumetricLightingBlurVCS.hlsl#L7)                            | P+V+VR|                                                                         |
@@ -3611,6 +3614,19 @@ DEBUG INFORMATION (hidden):
 ### Summary:
 
 *   Total HLSL Fields: 6
+*   Status: Unmatched
+
+***
+
+## HLSL `MotionOffset` (MotionOffsetCS.hlsl)
+
+**HLSL File:** [Upscaling/NeuralRendering/MotionOffsetCS.hlsl:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/NeuralRendering/MotionOffsetCS.hlsl#L4)
+
+**No matching C++ struct found**
+
+### Summary:
+
+*   Total HLSL Fields: 2
 *   Status: Unmatched
 
 ***

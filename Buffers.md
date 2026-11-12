@@ -2,7 +2,7 @@
 DEBUG INFORMATION (hidden):
 -->
 
-# Buffer Table (generated on 2026-11-11 23:16:29)
+# Buffer Table (generated on 2026-11-12 01:48:17)
 
 |Register|Feature|                     Type                     |                      Name                      |                                                                                             File                                                                                             |Shaders|                             Struct Analysis                             |
 |--------|-------|----------------------------------------------|------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|-------------------------------------------------------------------------|
@@ -3909,7 +3909,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `ThinSurface` (PBR.hlsli)
 
-**HLSL File:** [Common/PBR.hlsli:152](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/PBR.hlsli#L152)
+**HLSL File:** [Common/PBR.hlsli:153](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/PBR.hlsli#L153)
 
 **No matching C++ struct found**
 

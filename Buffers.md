@@ -2,7 +2,7 @@
 DEBUG INFORMATION (hidden):
 -->
 
-# Buffer Table (generated on 2026-12-01 07:59:01)
+# Buffer Table (generated on 2026-12-01 08:07:37)
 
 |Register|Feature|                     Type                     |                      Name                      |                                                                                                File                                                                                                |Shaders|                             Struct Analysis                             |
 |--------|-------|----------------------------------------------|------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|-------------------------------------------------------------------------|
@@ -1431,6 +1431,7 @@ DEBUG INFORMATION (hidden):
 |   u4   |       |         `RWStructuredBuffer<Bundle>`         |                   OutBundles                   |                [PostProcessing/PhysicalLensFlare/flare.cs.hlsl:18](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/PhysicalLensFlare/flare.cs.hlsl#L18)                | P+V+VR|                                                                         |
 |   u4   |       |         `RWStructuredBuffer<float2>`         |               OutPupilCoordinates              |                [PostProcessing/PhysicalLensFlare/flare.cs.hlsl:38](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/PhysicalLensFlare/flare.cs.hlsl#L38)                | P+V+VR|                                                                         |
 |   u4   |       |          `RWStructuredBuffer<uint>`          |                  PlanRequests                  |              [PostProcessing/PhysicalLensFlare/planning.cs.hlsl:6](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/PhysicalLensFlare/planning.cs.hlsl#L6)              | P+V+VR|                                                                         |
+|   u4   |       |  `RWStructuredBuffer<CloudReflectionLayer>`  |             RWCloudReflectionLower             |                             [PhysicalSky/CloudReflection.hlsli:22](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PhysicalSky/CloudReflection.hlsli#L22)                             | P+V+VR|       [Unmatched](#hlsl-cloudreflectionlayer-cloudreflectionhlsli)      |
 |   u4   |       |             `RWTexture2D<float4>`            |               RWLightningChannels              |                               [PhysicalSky/LightningView.hlsli:13](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PhysicalSky/LightningView.hlsli#L13)                               | P+V+VR|                                                                         |
 |   u4   |       |             `RWTexture2D<float4>`            |                RWTexFilteredLum                |                                   [PhysicalSky/CloudBlur.hlsli:10](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PhysicalSky/CloudBlur.hlsli#L10)                                   | P+V+VR|                                                                         |
 |   u4   |       |              `RWTexture2D<uint>`             |                  RWUpperTiles                  |                              [PhysicalSky/UpperCloudTiles.hlsli:5](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PhysicalSky/UpperCloudTiles.hlsli#L5)                              | P+V+VR|                                                                         |
@@ -5311,6 +5312,32 @@ DEBUG INFORMATION (hidden):
 ### Summary:
 
 *   Total HLSL Fields: 7
+*   Status: Unmatched
+
+***
+
+## HLSL `CloudReflectionLayer` (CloudReflection.hlsli)
+
+**HLSL File:** [PhysicalSky/CloudReflection.hlsli:14](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PhysicalSky/CloudReflection.hlsli#L14)
+
+**No matching C++ struct found**
+
+### Summary:
+
+*   Total HLSL Fields: 5
+*   Status: Unmatched
+
+***
+
+## HLSL `CloudReflectionRay` (CloudReflection.hlsli)
+
+**HLSL File:** [PhysicalSky/CloudReflection.hlsli:89](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PhysicalSky/CloudReflection.hlsli#L89)
+
+**No matching C++ struct found**
+
+### Summary:
+
+*   Total HLSL Fields: 6
 *   Status: Unmatched
 
 ***

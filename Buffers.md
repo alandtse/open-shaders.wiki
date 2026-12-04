@@ -2,7 +2,7 @@
 DEBUG INFORMATION (hidden):
 -->
 
-# Buffer Table (generated on 2026-12-03 08:35:48)
+# Buffer Table (generated on 2026-12-04 08:22:46)
 
 |Register|Feature|                     Type                     |                      Name                      |                                                                                                File                                                                                                |Shaders|                             Struct Analysis                             |
 |--------|-------|----------------------------------------------|------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|-------------------------------------------------------------------------|
@@ -1067,6 +1067,7 @@ DEBUG INFORMATION (hidden):
 |   t41  |       |              `Texture3D<float2>`             |             TexCloudAmbientDensity             |                                 [PhysicalSky/CloudAmbient.hlsli:7](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PhysicalSky/CloudAmbient.hlsli#L7)                                 | P+V+VR|                                                                         |
 |   t42  |       |              `Texture2D<float3>`             |                    IceNormal                   |                                     [SnowCover/SnowCover.hlsli:47](https://github.com/doodlum/skyrim-community-shaders/blob/dev/SnowCover/SnowCover.hlsli#L47)                                     | P+V+VR|                                                                         |
 |   t42  |       |              `Texture3D<float4>`             |             TexCloudAmbientSource0             |                                 [PhysicalSky/CloudAmbient.hlsli:8](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PhysicalSky/CloudAmbient.hlsli#L8)                                 | P+V+VR|                                                                         |
+|   t42  |       |              `Texture2D<float>`              |                TexPreWaterDepth                |                              [ViewAtmosphere/Composite.cs.hlsl:18](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ViewAtmosphere/Composite.cs.hlsl#L18)                              | P+V+VR|                                                                         |
 |   t43  |       |              `Texture2D<float4>`             |                    IceRmaos                    |                                     [SnowCover/SnowCover.hlsli:48](https://github.com/doodlum/skyrim-community-shaders/blob/dev/SnowCover/SnowCover.hlsli#L48)                                     | P+V+VR|                                                                         |
 |   t43  |       |              `Texture3D<float4>`             |             TexCloudAmbientSource1             |                                 [PhysicalSky/CloudAmbient.hlsli:9](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PhysicalSky/CloudAmbient.hlsli#L9)                                 | P+V+VR|                                                                         |
 |   t44  |       |              `Texture2D<float>`              |                     SnowMap                    |                                     [SnowCover/SnowCover.hlsli:49](https://github.com/doodlum/skyrim-community-shaders/blob/dev/SnowCover/SnowCover.hlsli#L49)                                     | P+V+VR|                                                                         |
@@ -1249,7 +1250,7 @@ DEBUG INFORMATION (hidden):
 |   u0   |       |             `RWTexture3D<float4>`            |                 LightScattering                |       [ExponentialHeightFog/VolumetricFogLightScatteringCS.hlsl:8](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ExponentialHeightFog/VolumetricFogLightScatteringCS.hlsl#L8)       | P+V+VR|                                                                         |
 |   u0   |       |             `RWTexture2D<float4>`            |                    LowColor                    |                       [Upscaling/NeuralRendering/LowResCS.hlsl:20](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/NeuralRendering/LowResCS.hlsl#L20)                       | P+V+VR|                                                                         |
 |   u0   |       |             `RWTexture2D<float4>`            |                     MainRW                     |                                      [DeferredCompositeCS.hlsl:22](https://github.com/doodlum/skyrim-community-shaders/blob/dev/DeferredCompositeCS.hlsl#L22)                                      | P+V+VR|                                                                         |
-|   u0   |       |             `RWTexture2D<float4>`            |                     MainRW                     |                              [ViewAtmosphere/Composite.cs.hlsl:18](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ViewAtmosphere/Composite.cs.hlsl#L18)                              | P+V+VR|                                                                         |
+|   u0   |       |             `RWTexture2D<float4>`            |                     MainRW                     |                              [ViewAtmosphere/Composite.cs.hlsl:19](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ViewAtmosphere/Composite.cs.hlsl#L19)                              | P+V+VR|                                                                         |
 |   u0   |       |             `RWTexture2D<float4>`            |                     MainRW                     |                      [VRStereoOptimizations/GBufferFillCS.hlsl:30](https://github.com/doodlum/skyrim-community-shaders/blob/dev/VRStereoOptimizations/GBufferFillCS.hlsl#L30)                      | P+V+VR|                                                                         |
 |   u0   |       |              `RWTexture2D<uint>`             |                     MaskRW                     |                 [VRStereoOptimizations/UnrepairableMaskCS.hlsl:10](https://github.com/doodlum/skyrim-community-shaders/blob/dev/VRStereoOptimizations/UnrepairableMaskCS.hlsl#L10)                 | P+V+VR|                                                                         |
 |   u0   |       |             `RWTexture3D<float4>`            |                  MediumSource                  |                        [ViewAtmosphere/LightScattering.cs.hlsl:12](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ViewAtmosphere/LightScattering.cs.hlsl#L12)                        | P+V+VR|                                                                         |
@@ -4447,7 +4448,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `FlowmapData` (Water.hlsl)
 
-**HLSL File:** [Water.hlsl:593](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Water.hlsl#L593)
+**HLSL File:** [Water.hlsl:602](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Water.hlsl#L602)
 
 **No matching C++ struct found**
 
@@ -4460,7 +4461,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `WaterNormalData` (Water.hlsl)
 
-**HLSL File:** [Water.hlsl:807](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Water.hlsl#L807)
+**HLSL File:** [Water.hlsl:816](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Water.hlsl#L816)
 
 **No matching C++ struct found**
 
@@ -4473,7 +4474,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `DiffuseOutput` (Water.hlsl)
 
-**HLSL File:** [Water.hlsl:1095](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Water.hlsl#L1095)
+**HLSL File:** [Water.hlsl:1104](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Water.hlsl#L1104)
 
 **No matching C++ struct found**
 

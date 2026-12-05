@@ -2,7 +2,7 @@
 DEBUG INFORMATION (hidden):
 -->
 
-# Buffer Table (generated on 2026-12-05 06:31:15)
+# Buffer Table (generated on 2026-12-05 06:31:32)
 
 |Register|Feature|                     Type                     |                      Name                      |                                                                                                File                                                                                                |Shaders|                             Struct Analysis                             |
 |--------|-------|----------------------------------------------|------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|-------------------------------------------------------------------------|
@@ -1157,7 +1157,7 @@ DEBUG INFORMATION (hidden):
 |   t7   |       |              `Texture2D<float4>`             |                srcPrevGISpecular               |                                      [ScreenSpaceGI/gi.cs.hlsl:45](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ScreenSpaceGI/gi.cs.hlsl#L45)                                      | P+V+VR|                                                                         |
 |   t7   |       |              `Texture2D<half4>`              |                   srcPrevIlY                   |                          [ScreenSpaceGI/radianceDisocc.cs.hlsl:20](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ScreenSpaceGI/radianceDisocc.cs.hlsl#L20)                          | P+V+VR|                                                                         |
 |   t70  |       |              `Texture2D<float4>`             |            TexCloudDiffuseTransport            |                                     [PhysicalSky/Common.hlsli:771](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PhysicalSky/Common.hlsli#L771)                                     | P+V+VR|                                                                         |
-|   t70  |       |              `Texture2D<float4>`             |               TexPrecipOcclusion               |                           [WetnessEffects/WetnessEffects.hlsli:14](https://github.com/doodlum/skyrim-community-shaders/blob/dev/WetnessEffects/WetnessEffects.hlsli#L14)                           | P+V+VR|                                                                         |
+|   t70  |       |              `Texture2D<float4>`             |               TexPrecipOcclusion               |                           [WetnessEffects/WetnessEffects.hlsli:15](https://github.com/doodlum/skyrim-community-shaders/blob/dev/WetnessEffects/WetnessEffects.hlsli#L15)                           | P+V+VR|                                                                         |
 |   t71  |       |              `Texture2D<float4>`             |               TexSkinExtraSampler              |                                                [Lighting.hlsl:798](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Lighting.hlsl#L798)                                                | P+V+VR|                                                                         |
 |   t72  |       |              `Texture2D<float4>`             |               TexSkinDetailNormal              |                                               [Skin/Skin.hlsli:40](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Skin/Skin.hlsli#L40)                                               | P+V+VR|                                                                         |
 |   t73  |       |              `Texture2D<float>`              |                 TexTangentShift                |                                               [Hair/Hair.hlsli:12](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Hair/Hair.hlsli#L12)                                               | P+V+VR|                                                                         |
@@ -5865,7 +5865,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `WallRainProjection` (WetnessEffects.hlsli)
 
-**HLSL File:** [WetnessEffects/WetnessEffects.hlsli:218](https://github.com/doodlum/skyrim-community-shaders/blob/dev/WetnessEffects/WetnessEffects.hlsli#L218)
+**HLSL File:** [WetnessEffects/WetnessEffects.hlsli:219](https://github.com/doodlum/skyrim-community-shaders/blob/dev/WetnessEffects/WetnessEffects.hlsli#L219)
 
 **No matching C++ struct found**
 
@@ -5878,7 +5878,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `WallRainState` (WetnessEffects.hlsli)
 
-**HLSL File:** [WetnessEffects/WetnessEffects.hlsli:467](https://github.com/doodlum/skyrim-community-shaders/blob/dev/WetnessEffects/WetnessEffects.hlsli#L467)
+**HLSL File:** [WetnessEffects/WetnessEffects.hlsli:468](https://github.com/doodlum/skyrim-community-shaders/blob/dev/WetnessEffects/WetnessEffects.hlsli#L468)
 
 **No matching C++ struct found**
 
@@ -5891,7 +5891,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `SurfaceWetnessState` (WetnessEffects.hlsli)
 
-**HLSL File:** [WetnessEffects/WetnessEffects.hlsli:570](https://github.com/doodlum/skyrim-community-shaders/blob/dev/WetnessEffects/WetnessEffects.hlsli#L570)
+**HLSL File:** [WetnessEffects/WetnessEffects.hlsli:571](https://github.com/doodlum/skyrim-community-shaders/blob/dev/WetnessEffects/WetnessEffects.hlsli#L571)
 
 **No matching C++ struct found**
 

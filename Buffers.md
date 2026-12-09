@@ -2,7 +2,7 @@
 DEBUG INFORMATION (hidden):
 -->
 
-# Buffer Table (generated on 2026-12-08 22:30:40)
+# Buffer Table (generated on 2026-12-09 03:55:39)
 
 |Register|Feature|                     Type                     |                      Name                      |                                                                                                File                                                                                                |Shaders|                             Struct Analysis                             |
 |--------|-------|----------------------------------------------|------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|-------------------------------------------------------------------------|
@@ -792,10 +792,10 @@ DEBUG INFORMATION (hidden):
 |  t101  |       |              `Texture2D<float4>`             |               PreviousDeformation              |                       [GrassCollision/GrassCollisionField.hlsli:9](https://github.com/doodlum/skyrim-community-shaders/blob/dev/GrassCollision/GrassCollisionField.hlsli#L9)                       | P+V+VR|                                                                         |
 |  t101  |       |              `Texture2D<float>`              |                  TexMiddleWarp                 |                                    [PhysicalSky/MidCloud.hlsli:10](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PhysicalSky/MidCloud.hlsli#L10)                                    | P+V+VR|                                                                         |
 |  t102  |       |   `StructuredBuffer<DemandShadowLightData>`  |                  DemandShadows                 |                             [LightLimitFix/ShadowDemandCS.hlsl:49](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightLimitFix/ShadowDemandCS.hlsl#L49)                             | P+V+VR|                                                                         |
-|  t102  |       |      `StructuredBuffer<ShadowLightData>`     |                     Shadows                    |                            [LightLimitFix/LightLimitFix.hlsli:298](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightLimitFix/LightLimitFix.hlsli#L298)                            | P+V+VR|          [Unmatched](#hlsl-shadowlightdata-lightlimitfixhlsli)          |
+|  t102  |       |      `StructuredBuffer<ShadowLightData>`     |                     Shadows                    |                             [LightLimitFix/LightLimitFix.hlsli:93](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightLimitFix/LightLimitFix.hlsli#L93)                             | P+V+VR|          [Unmatched](#hlsl-shadowlightdata-lightlimitfixhlsli)          |
 |  t103  |       |              `Texture2D<float>`              |                  TexMiddleCell                 |                                    [PhysicalSky/MidCloud.hlsli:11](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PhysicalSky/MidCloud.hlsli#L11)                                    | P+V+VR|                                                                         |
 |  t104  |       |              `Texture2D<float>`              |                DemandShadowAtlas               |                             [LightLimitFix/ShadowDemandCS.hlsl:50](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightLimitFix/ShadowDemandCS.hlsl#L50)                             | P+V+VR|                                                                         |
-|  t104  |       |              `Texture2D<float>`              |                 ShadowAtlasTex                 |                            [LightLimitFix/LightLimitFix.hlsli:300](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightLimitFix/LightLimitFix.hlsli#L300)                            | P+V+VR|                                                                         |
+|  t104  |       |              `Texture2D<float>`              |                 ShadowAtlasTex                 |                             [LightLimitFix/LightLimitFix.hlsli:95](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightLimitFix/LightLimitFix.hlsli#L95)                             | P+V+VR|                                                                         |
 |  t105  |       |              `Texture2D<float2>`             |                     Bounds                     |                             [PhysicalSky/MidCloudBounds.cs.hlsl:2](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PhysicalSky/MidCloudBounds.cs.hlsl#L2)                             | P+V+VR|                                                                         |
 |  t105  |       |              `Texture2D<float2>`             |                 TexMiddleBounds                |                               [PhysicalSky/MidCloudBounds.hlsli:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PhysicalSky/MidCloudBounds.hlsli#L4)                               | P+V+VR|                                                                         |
 |  t106  |       |              `Texture2D<float4>`             |                 TexDiskPhaseLut                |                                    [PhysicalSky/DiskPhase.hlsli:6](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PhysicalSky/DiskPhase.hlsli#L6)                                    | P+V+VR|                                                                         |
@@ -5205,9 +5205,9 @@ DEBUG INFORMATION (hidden):
 
 ***
 
-## HLSL `ContactShadowRay` (LightLimitFix.hlsli)
+## HLSL `ContactShadowRay` (ContactShadows.hlsli)
 
-**HLSL File:** [LightLimitFix/LightLimitFix.hlsli:113](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightLimitFix/LightLimitFix.hlsli#L113)
+**HLSL File:** [LightLimitFix/ContactShadows.hlsli:60](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightLimitFix/ContactShadows.hlsli#L60)
 
 **No matching C++ struct found**
 
@@ -5220,7 +5220,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `ShadowLightData` (LightLimitFix.hlsli)
 
-**HLSL File:** [LightLimitFix/LightLimitFix.hlsli:281](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightLimitFix/LightLimitFix.hlsli#L281)
+**HLSL File:** [LightLimitFix/LightLimitFix.hlsli:76](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightLimitFix/LightLimitFix.hlsli#L76)
 
 **No matching C++ struct found**
 

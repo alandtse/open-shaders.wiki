@@ -2,7 +2,7 @@
 DEBUG INFORMATION (hidden):
 -->
 
-# Buffer Table (generated on 2026-12-11 18:04:38)
+# Buffer Table (generated on 2026-12-12 05:15:17)
 
 |Register|Feature|                     Type                     |                      Name                      |                                                                                                File                                                                                                |Shaders|                             Struct Analysis                             |
 |--------|-------|----------------------------------------------|------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|-------------------------------------------------------------------------|
@@ -59,7 +59,7 @@ DEBUG INFORMATION (hidden):
 |   b0   |       |                   `cbuffer`                  |                     PerPass                    |                              [UnderwaterFogToDepthOfField.hlsl:32](https://github.com/doodlum/skyrim-community-shaders/blob/dev/UnderwaterFogToDepthOfField.hlsl#L32)                              | P+V+VR|        [Unmatched](#hlsl-perpass-underwaterfogtodepthoffieldhlsl)       |
 |   b0   |       |                   `cbuffer`                  |                  PerTechnique                  |                                             [DistantTree.hlsl:186](https://github.com/doodlum/skyrim-community-shaders/blob/dev/DistantTree.hlsl#L186)                                             | P+V+VR|             [Unmatched](#hlsl-pertechnique-distanttreehlsl)             |
 |   b0   |       |                   `cbuffer`                  |                  PerTechnique                  |                                                  [Effect.hlsl:487](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effect.hlsl#L487)                                                  | P+V+VR|                [Unmatched](#hlsl-pertechnique-effecthlsl)               |
-|   b0   |       |                   `cbuffer`                  |                  PerTechnique                  |                           [ISVolumetricLightingGenerateCS.hlsl:36](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISVolumetricLightingGenerateCS.hlsl#L36)                           | P+V+VR|    [Unmatched](#hlsl-pertechnique-isvolumetriclightinggeneratecshlsl)   |
+|   b0   |       |                   `cbuffer`                  |                  PerTechnique                  |                           [ISVolumetricLightingGenerateCS.hlsl:35](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISVolumetricLightingGenerateCS.hlsl#L35)                           | P+V+VR|    [Unmatched](#hlsl-pertechnique-isvolumetriclightinggeneratecshlsl)   |
 |   b0   |       |                   `cbuffer`                  |                  PerTechnique                  |                            [ISVolumetricLightingRaymarchCS.hlsl:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISVolumetricLightingRaymarchCS.hlsl#L4)                            | P+V+VR|    [Unmatched](#hlsl-pertechnique-isvolumetriclightingraymarchcshlsl)   |
 |   b0   |       |                   `cbuffer`                  |                  PerTechnique                  |                                                [Lighting.hlsl:804](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Lighting.hlsl#L804)                                                | P+V+VR|               [Unmatched](#hlsl-pertechnique-lightinghlsl)              |
 |   b0   |       |                   `cbuffer`                  |                  PerTechnique                  |                                                [Particle.hlsl:116](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Particle.hlsl#L116)                                                | P+V+VR|               [Unmatched](#hlsl-pertechnique-particlehlsl)              |
@@ -2061,7 +2061,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `PerTechnique` (ISVolumetricLightingGenerateCS.hlsl)
 
-**HLSL File:** [ISVolumetricLightingGenerateCS.hlsl:36](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISVolumetricLightingGenerateCS.hlsl#L36)
+**HLSL File:** [ISVolumetricLightingGenerateCS.hlsl:35](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISVolumetricLightingGenerateCS.hlsl#L35)
 
 **No matching C++ struct found**
 

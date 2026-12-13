@@ -2,7 +2,7 @@
 DEBUG INFORMATION (hidden):
 -->
 
-# Buffer Table (generated on 2026-12-13 00:24:02)
+# Buffer Table (generated on 2026-12-13 00:36:29)
 
 |Register|Feature|                     Type                     |                      Name                      |                                                                                                File                                                                                                |Shaders|                             Struct Analysis                             |
 |--------|-------|----------------------------------------------|------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|-------------------------------------------------------------------------|
@@ -76,7 +76,7 @@ DEBUG INFORMATION (hidden):
 |   b0   |       |                   `cbuffer`                  |                  SunMaskParams                 |                             [Effects11/AdaptationSunMaskPS.hlsl:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Effects11/AdaptationSunMaskPS.hlsl#L4)                             | P+V+VR|         [Unmatched](#hlsl-sunmaskparams-adaptationsunmaskpshlsl)        |
 |   b0   |       |                   `cbuffer`                  |                TemporalSmoothCB                |        [Upscaling/FoveatedRender/PeripheryTemporalSmoothCS.hlsl:9](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/FoveatedRender/PeripheryTemporalSmoothCS.hlsl#L9)        | P+V+VR|    [Unmatched](#hlsl-temporalsmoothcb-peripherytemporalsmoothcshlsl)    |
 |   b0   |       |                   `cbuffer`                  |                   UpdateData                   |                           [DynamicCubemaps/CaptureCommon.hlsli:30](https://github.com/doodlum/skyrim-community-shaders/blob/dev/DynamicCubemaps/CaptureCommon.hlsli#L30)                           | P+V+VR|             [Unmatched](#hlsl-updatedata-capturecommonhlsli)            |
-|   b0   |       |                   `cbuffer`                  |                  UpdateParams                  |                            [SnowDeformation/UpdateParams.hlsli:10](https://github.com/doodlum/skyrim-community-shaders/blob/dev/SnowDeformation/UpdateParams.hlsli#L10)                            | P+V+VR|            [Unmatched](#hlsl-updateparams-updateparamshlsli)            |
+|   b0   |       |                   `cbuffer`                  |                  UpdateParams                  |                             [SnowDeformation/UpdateParams.hlsli:9](https://github.com/doodlum/skyrim-community-shaders/blob/dev/SnowDeformation/UpdateParams.hlsli#L9)                             | P+V+VR|            [Unmatched](#hlsl-updateparams-updateparamshlsli)            |
 |   b0   |       |                   `cbuffer`                  |                  UpscalingData                 |                                [Upscaling/EncodeTexturesCS.hlsl:3](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/EncodeTexturesCS.hlsl#L3)                                | P+V+VR|          [Unmatched](#hlsl-upscalingdata-encodetexturescshlsl)          |
 |   b0   |       |                   `cbuffer`                  |                 VolumetricFogCB                |               [ExponentialHeightFog/VolumetricFogCSCommon.hlsli:8](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ExponentialHeightFog/VolumetricFogCSCommon.hlsli#L8)               | P+V+VR|      [Unmatched](#hlsl-volumetricfogcb-volumetricfogcscommonhlsli)      |
 |   b0   |       |                   `cbuffer`                  |                   WarpParams                   |                            [LightLimitFix/ShadowDepthWarp.hlsl:16](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightLimitFix/ShadowDepthWarp.hlsl#L16)                            | P+V+VR|            [Unmatched](#hlsl-warpparams-shadowdepthwarphlsl)            |
@@ -340,7 +340,7 @@ DEBUG INFORMATION (hidden):
 |   s1   |       |                `SamplerState`                |                  ColorSampler                  |                                  [ISReflectionsRayTracing.hlsl:26](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISReflectionsRayTracing.hlsl#L26)                                  | P+V+VR|                                                                         |
 |   s1   |       |                `SamplerState`                |                  DepthSampler                  |                                               [ISWorldMap.hlsl:14](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISWorldMap.hlsl#L14)                                               | P+V+VR|                                                                         |
 |   s1   |       |                `SamplerState`                |                 DiffuseSampler                 |                                      [ISLightingComposite.hlsl:12](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISLightingComposite.hlsl#L12)                                      | P+V+VR|                                                                         |
-|   s1   |       |                `SamplerState`                |                  FieldSampler                  |                  [SnowDeformation/SnowDeformationUpdateCS.hlsl:14](https://github.com/doodlum/skyrim-community-shaders/blob/dev/SnowDeformation/SnowDeformationUpdateCS.hlsl#L14)                  | P+V+VR|                                                                         |
+|   s1   |       |                `SamplerState`                |                  FieldSampler                  |                  [SnowDeformation/SnowDeformationUpdateCS.hlsl:15](https://github.com/doodlum/skyrim-community-shaders/blob/dev/SnowDeformation/SnowDeformationUpdateCS.hlsl#L15)                  | P+V+VR|                                                                         |
 |   s1   |       |                `SamplerState`                |               HeightMap02Sampler               |                                      [ISWaterDisplacement.hlsl:51](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISWaterDisplacement.hlsl#L51)                                      | P+V+VR|                                                                         |
 |   s1   |       |                `SamplerState`                |               IndLightingSampler               |                                           [ISSILComposite.hlsl:13](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISSILComposite.hlsl#L13)                                           | P+V+VR|                                                                         |
 |   s1   |       |                `SamplerState`                |                 LFSourceSampler                |                   [ISCompositeLensFlareVolumetricLighting.hlsl:22](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISCompositeLensFlareVolumetricLighting.hlsl#L22)                   | P+V+VR|                                                                         |
@@ -992,7 +992,7 @@ DEBUG INFORMATION (hidden):
 |   t3   |       |              `Texture2D<float4>`             |                 TexTintSampler                 |                                                [Lighting.hlsl:742](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Lighting.hlsl#L742)                                                | P+V+VR|                                                                         |
 |   t3   |       |              `Texture2D<float4>`             |                TexUnderwaterMask               |                                                [Particle.hlsl:371](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Particle.hlsl#L371)                                                | P+V+VR|                                                                         |
 |   t3   |       |           `StructuredBuffer<int4>`           |                    TileList                    |                     [SnowDeformation/SnowDeformationCopyCS.hlsl:5](https://github.com/doodlum/skyrim-community-shaders/blob/dev/SnowDeformation/SnowDeformationCopyCS.hlsl#L5)                     | P+V+VR|                                                                         |
-|   t3   |       |           `StructuredBuffer<int4>`           |                    TileList                    |                  [SnowDeformation/SnowDeformationUpdateCS.hlsl:11](https://github.com/doodlum/skyrim-community-shaders/blob/dev/SnowDeformation/SnowDeformationUpdateCS.hlsl#L11)                  | P+V+VR|                                                                         |
+|   t3   |       |           `StructuredBuffer<int4>`           |                    TileList                    |                  [SnowDeformation/SnowDeformationUpdateCS.hlsl:12](https://github.com/doodlum/skyrim-community-shaders/blob/dev/SnowDeformation/SnowDeformationUpdateCS.hlsl#L12)                  | P+V+VR|                                                                         |
 |   t3   |       |              `Texture2D<float4>`             |                  TintMask3Tex                  |                                             [ISAlphaBlend.hlsl:31](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISAlphaBlend.hlsl#L31)                                             | P+V+VR|                                                                         |
 |   t3   |       |          `StructuredBuffer<float4>`          |                  WaveBoundary                  | [PostProcessing/PhysicalLensImaging/diffraction\_boundary.hlsli:86](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/PhysicalLensImaging/diffraction_boundary.hlsli#L86) | P+V+VR|                                                                         |
 |   t3   |       |          `StructuredBuffer<float4>`          |                 WaveTileRegions                | [PostProcessing/PhysicalLensImaging/diffraction\_sources.cs.hlsl:9](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/PhysicalLensImaging/diffraction_sources.cs.hlsl#L9) | P+V+VR|                                                                         |
@@ -1085,7 +1085,7 @@ DEBUG INFORMATION (hidden):
 |   t5   |       |              `Texture2D<float>`              |                  DepthHistory                  |                    [Upscaling/NeuralRendering/GainReuseCS.hlsl:10](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/NeuralRendering/GainReuseCS.hlsl#L10)                    | P+V+VR|                                                                         |
 |   t5   |       |              `Texture2D<float4>`             |                  DirDiffuseTex                 |                                      [ISLightingComposite.hlsl:25](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISLightingComposite.hlsl#L25)                                      | P+V+VR|                                                                         |
 |   t5   |       |           `StructuredBuffer<float>`          |               ExposureAdaptation               |                [PostProcessing/PhysicalLensFlare/exposure.hlsli:4](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/PhysicalLensFlare/exposure.hlsli#L4)                | P+V+VR|                                                                         |
-|   t5   |       |              `Texture2D<float2>`             |                   FieldBefore                  |                  [SnowDeformation/SnowDeformationUpdateCS.hlsl:12](https://github.com/doodlum/skyrim-community-shaders/blob/dev/SnowDeformation/SnowDeformationUpdateCS.hlsl#L12)                  | P+V+VR|                                                                         |
+|   t5   |       |              `Texture2D<float2>`             |                   FieldBefore                  |                  [SnowDeformation/SnowDeformationUpdateCS.hlsl:13](https://github.com/doodlum/skyrim-community-shaders/blob/dev/SnowDeformation/SnowDeformationUpdateCS.hlsl#L13)                  | P+V+VR|                                                                         |
 |   t5   |       |              `Texture2D<float4>`             |                  GhostFresnel                  |                    [PostProcessing/PhysicalLensFlare/ghost.hlsl:6](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/PhysicalLensFlare/ghost.hlsl#L6)                    | P+V+VR|                                                                         |
 |   t5   |       |           `StructuredBuffer<float>`          |            GrassTextureNormalLength            |                                                [RunGrass.hlsl:142](https://github.com/doodlum/skyrim-community-shaders/blob/dev/RunGrass.hlsl#L142)                                                | P+V+VR|                                                                         |
 |   t5   |       |              `Texture2D<float2>`             |                   LocalHeight                  |                               [PhysicalSky/NdfGenerate.cs.hlsl:45](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PhysicalSky/NdfGenerate.cs.hlsl#L45)                               | P+V+VR|                                                                         |
@@ -1125,7 +1125,7 @@ DEBUG INFORMATION (hidden):
 |   t59  |       |              `Texture2D<float2>`             |                TexDeferredMasks2               |                                                [Lighting.hlsl:796](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Lighting.hlsl#L796)                                                | P+V+VR|                                                                         |
 |   t6   |       |              `Texture2D<float2>`             |              ChainedMotionHistory              |                    [Upscaling/NeuralRendering/GainReuseCS.hlsl:11](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/NeuralRendering/GainReuseCS.hlsl#L11)                    | P+V+VR|                                                                         |
 |   t6   |       |              `Texture2D<float2>`             |                   CoarseField                  |                    [SnowDeformation/SnowDeformationProbeCS.hlsl:6](https://github.com/doodlum/skyrim-community-shaders/blob/dev/SnowDeformation/SnowDeformationProbeCS.hlsl#L6)                    | P+V+VR|                                                                         |
-|   t6   |       |              `Texture2D<float2>`             |                   CoarseField                  |                  [SnowDeformation/SnowDeformationUpdateCS.hlsl:13](https://github.com/doodlum/skyrim-community-shaders/blob/dev/SnowDeformation/SnowDeformationUpdateCS.hlsl#L13)                  | P+V+VR|                                                                         |
+|   t6   |       |              `Texture2D<float2>`             |                   CoarseField                  |                  [SnowDeformation/SnowDeformationUpdateCS.hlsl:14](https://github.com/doodlum/skyrim-community-shaders/blob/dev/SnowDeformation/SnowDeformationUpdateCS.hlsl#L14)                  | P+V+VR|                                                                         |
 |   t6   |       |              `Texture2D<float4>`             |                 DirSpecularTex                 |                                      [ISLightingComposite.hlsl:26](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ISLightingComposite.hlsl#L26)                                      | P+V+VR|                                                                         |
 |   t6   |       |             `TextureCube<float3>`            |                   EnvTexture                   |                                      [DeferredCompositeCS.hlsl:36](https://github.com/doodlum/skyrim-community-shaders/blob/dev/DeferredCompositeCS.hlsl#L36)                                      | P+V+VR|                                                                         |
 |   t6   |       |              `Texture2D<float>`              |                    LocalMask                   |                               [PhysicalSky/NdfGenerate.cs.hlsl:46](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PhysicalSky/NdfGenerate.cs.hlsl#L46)                               | P+V+VR|                                                                         |
@@ -1242,7 +1242,7 @@ DEBUG INFORMATION (hidden):
 |   u0   |       |             `RWTexture2D<float4>`            |                     DstTex                     |                  [Upscaling/FoveatedRender/SubrectBlendCS.hlsl:23](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/FoveatedRender/SubrectBlendCS.hlsl#L23)                  | P+V+VR|                                                                         |
 |   u0   |       |             `RWTexture2D<float4>`            |                     DstTex                     |                [Upscaling/FoveatedRender/SubrectStretchCS.hlsl:26](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/FoveatedRender/SubrectStretchCS.hlsl#L26)                | P+V+VR|                                                                         |
 |   u0   |       |          `RWStructuredBuffer<uint4>`         |                   EyeResults                   |                                      [VR/DynamicNearClipCS.hlsl:5](https://github.com/doodlum/skyrim-community-shaders/blob/dev/VR/DynamicNearClipCS.hlsl#L5)                                      | P+V+VR|                                                                         |
-|   u0   |       |             `RWTexture2D<float2>`            |                      Field                     |                  [SnowDeformation/SnowDeformationUpdateCS.hlsl:16](https://github.com/doodlum/skyrim-community-shaders/blob/dev/SnowDeformation/SnowDeformationUpdateCS.hlsl#L16)                  | P+V+VR|                                                                         |
+|   u0   |       |             `RWTexture2D<float2>`            |                      Field                     |                  [SnowDeformation/SnowDeformationUpdateCS.hlsl:17](https://github.com/doodlum/skyrim-community-shaders/blob/dev/SnowDeformation/SnowDeformationUpdateCS.hlsl#L17)                  | P+V+VR|                                                                         |
 |   u0   |       |             `RWTexture2D<float>`             |                      Focus                     |              [PostProcessing/PhysicalLensImaging/focus.cs.hlsl:16](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PostProcessing/PhysicalLensImaging/focus.cs.hlsl#L16)              | P+V+VR|                                                                         |
 |   u0   |       |             `RWTexture2D<float4>`            |                GainHistoryOutput               |                    [Upscaling/NeuralRendering/GainReuseCS.hlsl:14](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Upscaling/NeuralRendering/GainReuseCS.hlsl#L14)                    | P+V+VR|                                                                         |
 |   u0   |       |             `RWTexture2D<float4>`            |                    HDROutput                   |                                   [HDRDisplay/HDROutputCS.hlsl:13](https://github.com/doodlum/skyrim-community-shaders/blob/dev/HDRDisplay/HDROutputCS.hlsl#L13)                                   | P+V+VR|                                                                         |
@@ -4092,7 +4092,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `UpdateParams` (UpdateParams.hlsli)
 
-**HLSL File:** [SnowDeformation/UpdateParams.hlsli:10](https://github.com/doodlum/skyrim-community-shaders/blob/dev/SnowDeformation/UpdateParams.hlsli#L10)
+**HLSL File:** [SnowDeformation/UpdateParams.hlsli:9](https://github.com/doodlum/skyrim-community-shaders/blob/dev/SnowDeformation/UpdateParams.hlsli#L9)
 
 **No matching C++ struct found**
 
@@ -4723,6 +4723,19 @@ DEBUG INFORMATION (hidden):
 ### Summary:
 
 *   Total HLSL Fields: 6
+*   Status: Unmatched
+
+***
+
+## HLSL `NoiseCell` (Random.hlsli)
+
+**HLSL File:** [Common/Random.hlsli:294](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/Random.hlsli#L294)
+
+**No matching C++ struct found**
+
+### Summary:
+
+*   Total HLSL Fields: 3
 *   Status: Unmatched
 
 ***
@@ -5912,7 +5925,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `ControlPoint` (Common.hlsli)
 
-**HLSL File:** [SnowDeformation/Common.hlsli:227](https://github.com/doodlum/skyrim-community-shaders/blob/dev/SnowDeformation/Common.hlsli#L227)
+**HLSL File:** [SnowDeformation/Common.hlsli:305](https://github.com/doodlum/skyrim-community-shaders/blob/dev/SnowDeformation/Common.hlsli#L305)
 
 **No matching C++ struct found**
 
@@ -5925,7 +5938,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `DomainOutput` (Common.hlsli)
 
-**HLSL File:** [SnowDeformation/Common.hlsli:284](https://github.com/doodlum/skyrim-community-shaders/blob/dev/SnowDeformation/Common.hlsli#L284)
+**HLSL File:** [SnowDeformation/Common.hlsli:362](https://github.com/doodlum/skyrim-community-shaders/blob/dev/SnowDeformation/Common.hlsli#L362)
 
 **No matching C++ struct found**
 
@@ -5938,7 +5951,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `PatchConstants` (Common.hlsli)
 
-**HLSL File:** [SnowDeformation/Common.hlsli:295](https://github.com/doodlum/skyrim-community-shaders/blob/dev/SnowDeformation/Common.hlsli#L295)
+**HLSL File:** [SnowDeformation/Common.hlsli:373](https://github.com/doodlum/skyrim-community-shaders/blob/dev/SnowDeformation/Common.hlsli#L373)
 
 **No matching C++ struct found**
 
@@ -5951,7 +5964,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `SDMaterial` (MaterialCoverage.hlsli)
 
-**HLSL File:** [SnowDeformation/MaterialCoverage.hlsli:13](https://github.com/doodlum/skyrim-community-shaders/blob/dev/SnowDeformation/MaterialCoverage.hlsli#L13)
+**HLSL File:** [SnowDeformation/MaterialCoverage.hlsli:16](https://github.com/doodlum/skyrim-community-shaders/blob/dev/SnowDeformation/MaterialCoverage.hlsli#L16)
 
 **No matching C++ struct found**
 

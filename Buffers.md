@@ -2,7 +2,7 @@
 DEBUG INFORMATION (hidden):
 -->
 
-# Buffer Table (generated on 2026-12-13 21:37:45)
+# Buffer Table (generated on 2026-12-15 03:03:15)
 
 |Register|Feature|                     Type                     |                      Name                      |                                                                                                           File                                                                                                           |Shaders|                                 Struct Analysis                                |
 |--------|-------|----------------------------------------------|------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|--------------------------------------------------------------------------------|
@@ -1179,7 +1179,6 @@ DEBUG INFORMATION (hidden):
 |   t31  |       |             `TextureCube<float3>`            |                   EnvTexture                   |                                    [DynamicCubemaps/DynamicCubemaps.hlsli:17](https://github.com/doodlum/skyrim-community-shaders/blob/dev/DynamicCubemaps/DynamicCubemaps.hlsli#L17)                                    | P+V+VR|                                                                                |
 |   t31  |       |             `TextureCube<float3>`            |                MediumEnvironment               |                                   [ViewAtmosphere/LightScattering.cs.hlsl:59](https://github.com/doodlum/skyrim-community-shaders/blob/dev/ViewAtmosphere/LightScattering.cs.hlsl#L59)                                   | P+V+VR|                                                                                |
 |   t31  |       |              `Texture2D<float4>`             |                TexCloudResultAux               |                                               [PhysicalSky/CloudBlur.hlsli:8](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PhysicalSky/CloudBlur.hlsli#L8)                                               | P+V+VR|                                                                                |
-|   t33  |       |       `StructuredBuffer<OccluderLight>`      |                     Lights                     |                                        [LightBleedFix/LightBleedFix.hlsli:20](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightBleedFix/LightBleedFix.hlsli#L20)                                        | P+V+VR|               [Unmatched](#hlsl-occluderlight-lightbleedfixhlsli)              |
 |   t35  |       |          `StructuredBuffer<float4>`          |                 LocalNdfWeights                |                                         [PhysicalSky/Volumetrics.cs.hlsl:224](https://github.com/doodlum/skyrim-community-shaders/blob/dev/PhysicalSky/Volumetrics.cs.hlsl#L224)                                         | P+V+VR|                                                                                |
 |   t35  |       |           `StructuredBuffer<Light>`          |                     lights                     |                                        [LightLimitFix/LightLimitFix.hlsli:26](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightLimitFix/LightLimitFix.hlsli#L26)                                        | P+V+VR|                                                                                |
 |   t36  |       |           `StructuredBuffer<uint>`           |                    lightList                   |                                        [LightLimitFix/LightLimitFix.hlsli:27](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightLimitFix/LightLimitFix.hlsli#L27)                                        | P+V+VR|                                                                                |
@@ -6274,19 +6273,6 @@ DEBUG INFORMATION (hidden):
 ## HLSL `PaneVertex` (WindowShadow.hlsl)
 
 **HLSL File:** [InteriorSun/WindowShadow.hlsl:14](https://github.com/doodlum/skyrim-community-shaders/blob/dev/InteriorSun/WindowShadow.hlsl#L14)
-
-**No matching C++ struct found**
-
-### Summary:
-
-*   Total HLSL Fields: 4
-*   Status: Unmatched
-
-***
-
-## HLSL `OccluderLight` (LightBleedFix.hlsli)
-
-**HLSL File:** [LightBleedFix/LightBleedFix.hlsli:8](https://github.com/doodlum/skyrim-community-shaders/blob/dev/LightBleedFix/LightBleedFix.hlsli#L8)
 
 **No matching C++ struct found**
 

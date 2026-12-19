@@ -2,7 +2,7 @@
 DEBUG INFORMATION (hidden):
 -->
 
-# Buffer Table (generated on 2026-12-19 08:09:13)
+# Buffer Table (generated on 2026-12-19 10:03:57)
 
 |Register|Feature|                     Type                     |                      Name                      |                                                                                                           File                                                                                                           |Shaders|                                 Struct Analysis                                |
 |--------|-------|----------------------------------------------|------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|--------------------------------------------------------------------------------|
@@ -4170,7 +4170,7 @@ DEBUG INFORMATION (hidden):
 
 ### Summary:
 
-*   Total HLSL Fields: 27
+*   Total HLSL Fields: 28
 *   Status: Unmatched
 
 ***
@@ -4183,7 +4183,7 @@ DEBUG INFORMATION (hidden):
 
 ### Summary:
 
-*   Total HLSL Fields: 27
+*   Total HLSL Fields: 28
 *   Status: Unmatched
 
 ***
@@ -5639,14 +5639,14 @@ DEBUG INFORMATION (hidden):
 
 ### Summary:
 
-*   Total HLSL Fields: 14
+*   Total HLSL Fields: 15
 *   Status: Unmatched
 
 ***
 
 ## HLSL `IndirectContext` (LightingCommon.hlsli)
 
-**HLSL File:** [Common/LightingCommon.hlsli:38](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/LightingCommon.hlsli#L38)
+**HLSL File:** [Common/LightingCommon.hlsli:39](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/LightingCommon.hlsli#L39)
 
 **No matching C++ struct found**
 
@@ -5659,7 +5659,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `DirectLightingOutput` (LightingCommon.hlsli)
 
-**HLSL File:** [Common/LightingCommon.hlsli:45](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/LightingCommon.hlsli#L45)
+**HLSL File:** [Common/LightingCommon.hlsli:46](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/LightingCommon.hlsli#L46)
 
 **No matching C++ struct found**
 
@@ -5672,7 +5672,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `IndirectLobeWeights` (LightingCommon.hlsli)
 
-**HLSL File:** [Common/LightingCommon.hlsli:55](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/LightingCommon.hlsli#L55)
+**HLSL File:** [Common/LightingCommon.hlsli:56](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/LightingCommon.hlsli#L56)
 
 **No matching C++ struct found**
 
@@ -5685,7 +5685,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `MaterialProperties` (LightingCommon.hlsli)
 
-**HLSL File:** [Common/LightingCommon.hlsli:77](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/LightingCommon.hlsli#L77)
+**HLSL File:** [Common/LightingCommon.hlsli:78](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/LightingCommon.hlsli#L78)
 
 **No matching C++ struct found**
 
@@ -5750,7 +5750,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `FuzzLTC` (PBRMath.hlsli)
 
-**HLSL File:** [Common/PBRMath.hlsli:335](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/PBRMath.hlsli#L335)
+**HLSL File:** [Common/PBRMath.hlsli:350](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/PBRMath.hlsli#L350)
 
 **No matching C++ struct found**
 
@@ -5763,7 +5763,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `FuzzLayer` (PBRMath.hlsli)
 
-**HLSL File:** [Common/PBRMath.hlsli:345](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/PBRMath.hlsli#L345)
+**HLSL File:** [Common/PBRMath.hlsli:360](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Common/PBRMath.hlsli#L360)
 
 **No matching C++ struct found**
 

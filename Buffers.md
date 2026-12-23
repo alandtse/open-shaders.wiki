@@ -2,7 +2,7 @@
 DEBUG INFORMATION (hidden):
 -->
 
-# Buffer Table (generated on 2026-12-23 09:55:50)
+# Buffer Table (generated on 2026-12-23 10:09:01)
 
 |Register|Feature|                     Type                     |                      Name                      |                                                                                                           File                                                                                                           |Shaders|                                 Struct Analysis                                |
 |--------|-------|----------------------------------------------|------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|--------------------------------------------------------------------------------|
@@ -7799,7 +7799,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `WallRainProjection` (WetnessEffects.hlsli)
 
-**HLSL File:** [WetnessEffects/WetnessEffects.hlsli:219](https://github.com/doodlum/skyrim-community-shaders/blob/dev/WetnessEffects/WetnessEffects.hlsli#L219)
+**HLSL File:** [WetnessEffects/WetnessEffects.hlsli:220](https://github.com/doodlum/skyrim-community-shaders/blob/dev/WetnessEffects/WetnessEffects.hlsli#L220)
 
 **No matching C++ struct found**
 
@@ -7812,7 +7812,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `WallRainState` (WetnessEffects.hlsli)
 
-**HLSL File:** [WetnessEffects/WetnessEffects.hlsli:468](https://github.com/doodlum/skyrim-community-shaders/blob/dev/WetnessEffects/WetnessEffects.hlsli#L468)
+**HLSL File:** [WetnessEffects/WetnessEffects.hlsli:469](https://github.com/doodlum/skyrim-community-shaders/blob/dev/WetnessEffects/WetnessEffects.hlsli#L469)
 
 **No matching C++ struct found**
 
@@ -7825,7 +7825,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `SurfaceWetnessState` (WetnessEffects.hlsli)
 
-**HLSL File:** [WetnessEffects/WetnessEffects.hlsli:571](https://github.com/doodlum/skyrim-community-shaders/blob/dev/WetnessEffects/WetnessEffects.hlsli#L571)
+**HLSL File:** [WetnessEffects/WetnessEffects.hlsli:572](https://github.com/doodlum/skyrim-community-shaders/blob/dev/WetnessEffects/WetnessEffects.hlsli#L572)
 
 **No matching C++ struct found**
 

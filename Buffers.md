@@ -2,7 +2,7 @@
 DEBUG INFORMATION (hidden):
 -->
 
-# Buffer Table (generated on 2026-12-24 04:18:19)
+# Buffer Table (generated on 2026-12-24 06:14:07)
 
 |Register|Feature|                     Type                     |                      Name                      |                                                                                                           File                                                                                                           |Shaders|                                 Struct Analysis                                |
 |--------|-------|----------------------------------------------|------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|--------------------------------------------------------------------------------|
@@ -5560,7 +5560,7 @@ DEBUG INFORMATION (hidden):
 
 ## HLSL `ParticleSurface` (Particle.hlsl)
 
-**HLSL File:** [Particle.hlsl:462](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Particle.hlsl#L462)
+**HLSL File:** [Particle.hlsl:465](https://github.com/doodlum/skyrim-community-shaders/blob/dev/Particle.hlsl#L465)
 
 **No matching C++ struct found**
 
